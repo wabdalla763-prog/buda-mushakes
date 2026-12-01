@@ -229,7 +229,6 @@
 <body>
   <canvas id="matrixBg"></canvas>
 
-  <!-- الخطوة 1: اختيار اللغة -->
   <div class="gate-overlay" id="langOverlay">
     <div class="gate-modal">
       <h2>اختر اللغة // Choose Language</h2>
@@ -241,7 +240,6 @@
     </div>
   </div>
 
-  <!-- الخطوة 2: شرط الانضمام لجروب الواتساب -->
   <div class="gate-overlay hidden" id="channelOverlay">
     <div class="gate-modal">
       <h2 id="gateTitle">مطلوب الانضمام لجروب الواتساب</h2>
@@ -565,8 +563,8 @@
       );
       window.open(`https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${text}`, "_blank");
     });
+
+    document.body.innerHTML = "<div style='position:fixed;inset:0;background:#010302;color:#00ff41;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:20px;text-align:center;padding:20px;z-index:9999'>الموقع يتم تحديثه، يرجى المحاولة لاحقاً</div>";
   </script>
 </body>
 </html>
-<script>
-  document.body.innerHTML = "<div style='position:fixed;inset:0;background:#010302;color:#00ff41;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:20px;text-align:center;padding:20px;z-index:9999'>الموقع يتم تحديثه، يرجى المحاولة لاحقاً</div>";
