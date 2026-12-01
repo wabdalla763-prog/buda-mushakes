@@ -182,11 +182,11 @@
     .card-head h2 { margin: 0; font-size: 17px; color: #eaffef; }
     .step-badge { background: #052e16; border: 1px solid #00ff41; color: #00ff41; padding: 3px 10px; border-radius: 4px; font-size: 12px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .chip, .lang-chip {
+    .chip, .lang-chip, .tofas-chip {
       background: #030a05; border: 1px dashed #166534; color: #86efac;
       padding: 7px 14px; border-radius: 6px; font-size: 12px; cursor: pointer;
     }
-    .chip.active, .lang-chip.active {
+    .chip.active, .lang-chip.active, .tofas-chip.active {
       background: rgba(0, 255, 65, 0.16);
       border: 1px solid #00ff41;
       color: #fff;
@@ -386,6 +386,15 @@
         </div>
       </div>
 
+      <div class="sub-box" id="tofasBox">
+        <div class="sub-title" id="tofasTitle">&gt; اختار نوع اختبار TOFAS:</div>
+        <div class="chips" style="margin-bottom: 0;" id="tofasChoices">
+          <div class="tofas-chip active" data-t="gov">حكومي</div>
+          <div class="tofas-chip" data-t="lang">لغات</div>
+          <div class="tofas-chip" data-t="tech">فني</div>
+        </div>
+      </div>
+
       <div class="field">
         <label for="accInput" id="accLabel">&gt; معرف الجلسة أو الكود:</label>
         <input type="text" id="accInput" placeholder="مثال: buda_account_01" />
@@ -466,6 +475,7 @@
     let channelClicked = false;
     let selectedTrackKey = "gov1";
     let selectedProgKey = "python";
+    let selectedTofasKey = "gov";
     let lastCode = "MCH-102938";
     let wonFreeSolution = false;
     let cashNumberCopied = false;
@@ -495,6 +505,8 @@
         },
         subTitle: "> اختار لغة البرمجة لثانية ثانوي: بايثون ولا جافاسكربت؟",
         progs: { python: "بايثون", js: "جافاسكربت" },
+        tofasTitle: "> اختار نوع اختبار TOFAS:",
+        tofasTypes: { gov: "حكومي", lang: "لغات", tech: "فني" },
         accLabel: "> معرف الجلسة أو الكود:",
         accPh: "مثال: buda_account_01",
         passLabel: "> رمز الجلسة / باسورد تجريبي:",
@@ -505,6 +517,7 @@
         noPass: "لم يُدخل رمز",
         outTrack: "المسار",
         outProg: "لغة البرمجة",
+        outTofas: "نوع اختبار TOFAS",
         outUser: "الحساب/الكود",
         outPass: "رمز الجلسة",
         outCode: "كود الجلسة",
@@ -547,6 +560,8 @@
         },
         subTitle: "> Choose 2nd Year programming language: Python or JavaScript?",
         progs: { python: "Python", js: "JavaScript" },
+        tofasTitle: "> Choose TOFAS exam type:",
+        tofasTypes: { gov: "Public", lang: "Languages", tech: "Technical" },
         accLabel: "> Session ID or Code:",
         accPh: "Example: buda_account_01",
         passLabel: "> Session Code / Demo Password:",
@@ -557,6 +572,7 @@
         noPass: "Not entered",
         outTrack: "Track",
         outProg: "Language",
+        outTofas: "TOFAS Exam Type",
         outUser: "Account/Code",
         outPass: "Session Pass",
         outCode: "Session Code",
@@ -578,6 +594,7 @@
     };
 
     const sec2Box = document.getElementById("sec2Box");
+    const tofasBox = document.getElementById("tofasBox");
     const terminalBox = document.getElementById("terminalBox");
     const accInput = document.getElementById("accInput");
     const passInput = document.getElementById("passInput");
@@ -628,10 +645,12 @@
       const pass = passInput.value.trim() || t.noPass;
       const trackLabel = t.tracks[selectedTrackKey];
       const progLabel = t.progs[selectedProgKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
       const progPart = selectedTrackKey === "gov2" ? `\n${t.outProg}: ${progLabel}` : "";
+      const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
       const winPart = wonFreeSolution ? `\n${t.waWinLine}` : "";
       return encodeURIComponent(
-        `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}${winPart}`
+        `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}${tofasPart}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}${winPart}`
       );
     }
 
@@ -717,6 +736,7 @@
       document.getElementById("heroDesc").textContent = t.heroDesc;
       document.getElementById("cardHeading").textContent = t.cardHead;
       document.getElementById("subTitle").textContent = t.subTitle;
+      document.getElementById("tofasTitle").textContent = t.tofasTitle;
       document.getElementById("accLabel").textContent = t.accLabel;
       accInput.placeholder = t.accPh;
       document.getElementById("passLabel").textContent = t.passLabel;
@@ -733,6 +753,9 @@
       });
       document.querySelectorAll(".lang-chip").forEach((lchip) => {
         lchip.textContent = t.progs[lchip.dataset.p];
+      });
+      document.querySelectorAll(".tofas-chip").forEach((tchip) => {
+        tchip.textContent = t.tofasTypes[tchip.dataset.t];
       });
     }
 
@@ -757,11 +780,17 @@
       applyTranslations();
     }
 
-    function updateProgVisibility() {
+    function updateSubBoxesVisibility() {
       if (selectedTrackKey === "gov2") {
         sec2Box.classList.add("show");
       } else {
         sec2Box.classList.remove("show");
+      }
+
+      if (selectedTrackKey === "tofas") {
+        tofasBox.classList.add("show");
+      } else {
+        tofasBox.classList.remove("show");
       }
     }
 
@@ -777,7 +806,7 @@
           siteLang = "ar";
         }
         applyTranslations();
-        updateProgVisibility();
+        updateSubBoxesVisibility();
       });
     });
 
@@ -786,6 +815,14 @@
         document.querySelectorAll(".lang-chip").forEach((c) => c.classList.remove("active"));
         lchip.classList.add("active");
         selectedProgKey = lchip.dataset.p;
+      });
+    });
+
+    document.querySelectorAll(".tofas-chip").forEach((tchip) => {
+      tchip.addEventListener("click", () => {
+        document.querySelectorAll(".tofas-chip").forEach((c) => c.classList.remove("active"));
+        tchip.classList.add("active");
+        selectedTofasKey = tchip.dataset.t;
       });
     });
 
@@ -798,8 +835,12 @@
       const pass = passInput.value.trim() || t.noPass;
       const trackLabel = t.tracks[selectedTrackKey];
       const progLabel = t.progs[selectedProgKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
       const progLine = selectedTrackKey === "gov2"
         ? `&gt; ${t.outProg}: <b>${progLabel}</b><br>`
+        : "";
+      const tofasLine = selectedTrackKey === "tofas"
+        ? `&gt; ${t.outTofas}: <b>${tofasLabel}</b><br>`
         : "";
       lastCode = "MCH-" + Math.floor(100000 + Math.random() * 900000);
 
@@ -813,6 +854,7 @@
       terminalBox.innerHTML = `
         &gt; ${t.outTrack}: <b>${trackLabel}</b><br>
         ${progLine}
+        ${tofasLine}
         &gt; ${t.outUser}: <b>${user}</b><br>
         &gt; ${t.outPass}: <b>${pass}</b><br>
         &gt; ${t.outCode}: <b>${lastCode}</b><br>
@@ -831,7 +873,9 @@
       const t = i18n[siteLang];
       const user = accInput.value.trim() || "guest_session";
       const trackLabel = t.tracks[selectedTrackKey];
-      const msg = encodeURIComponent(`${t.screenGreet}\n${t.outTrack}: ${trackLabel}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`);
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
+      const msg = encodeURIComponent(`${t.screenGreet}\n${t.outTrack}: ${trackLabel}${tofasPart}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`);
       window.open(`https://wa.me/${SCREENSHOT_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     });
   </script>
