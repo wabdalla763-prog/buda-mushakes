@@ -229,6 +229,7 @@
 <body>
   <canvas id="matrixBg"></canvas>
 
+  <!-- الخطوة 1: اختيار اللغة -->
   <div class="gate-overlay" id="langOverlay">
     <div class="gate-modal">
       <h2>اختر اللغة // Choose Language</h2>
@@ -240,6 +241,7 @@
     </div>
   </div>
 
+  <!-- الخطوة 2: شرط الانضمام لجروب الواتساب -->
   <div class="gate-overlay hidden" id="channelOverlay">
     <div class="gate-modal">
       <h2 id="gateTitle">مطلوب الانضمام لجروب الواتساب</h2>
@@ -539,32 +541,4 @@
       const progLine = selectedTrackKey === "gov2"
         ? `&gt; ${t.outProg}: <b>${progLabel}</b><br>`
         : "";
-      lastCode = "MCH-" + Math.floor(100000 + Math.random() * 900000);
-      terminalBox.style.display = "block";
-      terminalBox.innerHTML = `
-        &gt; ${t.outTrack}: <b>${trackLabel}</b><br>
-        ${progLine}
-        &gt; ${t.outUser}: <b>${user}</b><br>
-        &gt; ${t.outPass}: <b>${pass}</b><br>
-        &gt; ${t.outCode}: <b>${lastCode}</b><br>
-        &gt; ${t.outPhone}: <b dir="ltr">+${DEMO_WHATSAPP_NUMBER}</b>
-      `;
-    });
-
-    document.getElementById("waBtn").addEventListener("click", () => {
-      const t = i18n[siteLang];
-      const user = document.getElementById("accInput").value.trim() || "guest_session";
-      const pass = document.getElementById("passInput").value.trim() || t.noPass;
-      const trackLabel = t.tracks[selectedTrackKey];
-      const progLabel = t.progs[selectedProgKey];
-      const progPart = selectedTrackKey === "gov2" ? `\n${t.outProg}: ${progLabel}` : "";
-      const text = encodeURIComponent(
-        `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}`
-      );
-      window.open(`https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${text}`, "_blank");
-    });
-
-    document.body.innerHTML = "<div style='position:fixed;inset:0;background:#010302;color:#00ff41;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:20px;text-align:center;padding:20px;z-index:9999'>الموقع يتم تحديثه، يرجى المحاولة لاحقاً</div>";
-  </script>
-</body>
-</html>
+      lastCode = "MCH-" 
