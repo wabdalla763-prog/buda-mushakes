@@ -211,6 +211,8 @@
     }
     .field input:focus { border-color: #00ff41; box-shadow: 0 0 8px rgba(0, 255, 65, 0.25); }
     .actions { display: flex; flex-direction: column; gap: 10px; }
+    .wa-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .wa-row .btn-wa, .wa-row .btn-screen { flex: 1; min-width: 200px; }
     .btn-main {
       width: 100%; border: 1px solid #00ff41; border-radius: 8px; padding: 12px;
       font-size: 14px; font-weight: bold; color: #020503; cursor: pointer; background: #00ff41;
@@ -219,6 +221,14 @@
       width: 100%; border: 1px solid #22c55e; border-radius: 8px; padding: 12px;
       font-size: 14px; font-weight: bold; color: #00ff41; cursor: pointer;
       background: rgba(34, 197, 94, 0.12);
+    }
+    .btn-screen {
+      width: 100%; border: 1px solid #00ff41; border-radius: 8px; padding: 12px;
+      font-size: 13px; font-weight: bold; color: #eaffef; cursor: pointer;
+      background: rgba(0, 255, 65, 0.08);
+    }
+    .btn-screen:hover {
+      background: rgba(0, 255, 65, 0.2);
     }
     .terminal {
       margin-top: 14px; background: #010402; border: 1px solid #00ff41;
@@ -238,15 +248,14 @@
       font-weight: bold;
     }
     .cash-notice {
-      margin-top: 10px;
-      padding: 10px 12px;
+      padding: 12px;
       border: 1px solid #00ff41;
       background: rgba(0, 255, 65, 0.08);
       border-radius: 8px;
       color: #eaffef;
     }
     .cash-row {
-      margin-top: 6px;
+      margin-top: 8px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -256,15 +265,36 @@
       background: rgba(0, 255, 65, 0.18);
       border: 1px solid #00ff41;
       color: #00ff41;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 5px;
       font-size: 12px;
       font-weight: bold;
       cursor: pointer;
     }
-    .copy-link-btn:hover {
+    .copy-link-btn:hover, .send-after-copy-btn:hover {
       background: #00ff41;
       color: #020503;
+    }
+    .send-after-copy-btn {
+      margin-top: 10px;
+      background: #00ff41;
+      border: 1px solid #00ff41;
+      color: #020503;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .send-after-copy-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .copy-feedback {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #86efac;
+      min-height: 18px;
     }
   </style>
 </head>
@@ -349,7 +379,10 @@
 
       <div class="actions">
         <button class="btn-main" type="button" id="startBtn">[ تجهيز بيانات الجلسة ]</button>
-        <button class="btn-wa" type="button" id="waBtn">[ إرسال التفاصيل على واتساب ]</button>
+        <div class="wa-row">
+          <button class="btn-wa" type="button" id="waBtn">[ إرسال التفاصيل على واتساب ]</button>
+          <button class="btn-screen" type="button" id="screenBtn">[ إرسال سكرين التحويل ]</button>
+        </div>
       </div>
 
       <div class="terminal" id="terminalBox"></div>
@@ -359,7 +392,8 @@
   <script>
     const WHATSAPP_CHANNEL_URL = "https://chat.whatsapp.com/Dx6QJfeFaJYH2DixWXYrhm?s=cl&p=a&iam=2";
     const DEMO_WHATSAPP_NUMBER = "201224183343";
-    const ORANGE_CASH_NUMBER = "201224183343";
+    const SCREENSHOT_WHATSAPP_NUMBER = "201224183343";
+    const ORANGE_CASH_NUMBER = "01224183343";
     const SECRET_WIN_CODE = "77";
     const MAX_WINNERS = 2;
     const WIN_COUNT_STORAGE_KEY = "buda_code77_discount20_winners_v1";
@@ -407,6 +441,7 @@
     let selectedProgKey = "python";
     let lastCode = "MCH-102938";
     let wonFreeSolution = false;
+    let cashNumberCopied = false;
 
     const i18n = {
       ar: {
@@ -438,6 +473,7 @@
         passPh: "مثال: demo_pass_123",
         startBtn: "[ تجهيز بيانات الجلسة ]",
         waBtn: "[ إرسال التفاصيل على واتساب ]",
+        screenBtn: "[ إرسال سكرين التحويل ]",
         noPass: "لم يُدخل رمز",
         outTrack: "المسار",
         outProg: "لغة البرمجة",
@@ -446,12 +482,15 @@
         outCode: "كود الجلسة",
         outPhone: "رقم التواصل المهيأ",
         waGreet: "مرحباً بودا المشاكس،",
+        screenGreet: "مرحباً بودا المشاكس، هذه سكرين التحويل الخاصة بي:",
         arabicErr: "حدث خطأ يرجى اعاده المحاوله",
         winMsg: "مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
         waWinLine: "العرض: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
         payCashMsg: "يرجى دفع الكاش",
+        mustCopyFirst: "لا يمكن إرسال أي شيء على واتساب قبل نسخ الرقم أولاً!",
         copyText: "نسخ",
-        copiedText: "تم النسخ"
+        copiedText: "تم النسخ",
+        sendNowText: "[ إرسال على واتساب الآن ]"
       },
       en: {
         dir: "ltr",
@@ -482,6 +521,7 @@
         passPh: "Example: demo_pass_123",
         startBtn: "[ Prepare Session Data ]",
         waBtn: "[ Send Details on WhatsApp ]",
+        screenBtn: "[ Send Transfer Screenshot ]",
         noPass: "Not entered",
         outTrack: "Track",
         outProg: "Language",
@@ -490,12 +530,15 @@
         outCode: "Session Code",
         outPhone: "Configured Contact",
         waGreet: "Hello Buda Al-Mushakes,",
+        screenGreet: "Hello Buda Al-Mushakes, here is my transfer screenshot:",
         arabicErr: "حدث خطأ يرجى اعاده المحاوله",
         winMsg: "مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
         waWinLine: "Offer: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
         payCashMsg: "يرجى دفع الكاش",
+        mustCopyFirst: "Cannot send anything on WhatsApp until you copy the number first!",
         copyText: "نسخ",
-        copiedText: "تم النسخ"
+        copiedText: "تم النسخ",
+        sendNowText: "[ Send on WhatsApp Now ]"
       }
     };
 
@@ -523,15 +566,88 @@
     accInput.addEventListener("input", () => sanitizeNoArabic(accInput));
     passInput.addEventListener("input", () => sanitizeNoArabic(passInput));
 
-    function copyCashNumber(btnEl) {
-      const t = i18n[siteLang];
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(ORANGE_CASH_NUMBER).catch(() => {});
+    function copyViaTextarea(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(temp);
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => copyViaTextarea(text));
       }
-      btnEl.textContent = t.copiedText;
-      setTimeout(() => {
-        btnEl.textContent = i18n[siteLang].copyText;
-      }, 1500);
+      return Promise.resolve(copyViaTextarea(text));
+    }
+
+    function buildDetailsMessage() {
+      const t = i18n[siteLang];
+      const user = accInput.value.trim() || "guest_session";
+      const pass = passInput.value.trim() || t.noPass;
+      const trackLabel = t.tracks[selectedTrackKey];
+      const progLabel = t.progs[selectedProgKey];
+      const progPart = selectedTrackKey === "gov2" ? `\n${t.outProg}: ${progLabel}` : "";
+      const winPart = wonFreeSolution ? `\n${t.waWinLine}` : "";
+      return encodeURIComponent(
+        `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}${winPart}`
+      );
+    }
+
+    function openDetailsWhatsapp() {
+      if (!cashNumberCopied) {
+        const fb = document.getElementById("copyFeedback");
+        if (fb) fb.textContent = `> ${i18n[siteLang].mustCopyFirst}`;
+        return;
+      }
+      const text = buildDetailsMessage();
+      window.open(`https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    }
+
+    function renderCashPromptBox() {
+      const t = i18n[siteLang];
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `
+        <div class="cash-notice">
+          <div>&gt; <b>${t.payCashMsg}</b></div>
+          <div class="cash-row">
+            <b dir="ltr" id="cashNumberText">${ORANGE_CASH_NUMBER}</b>
+            <button type="button" class="copy-link-btn" id="copyCashBtn">${cashNumberCopied ? t.copiedText : t.copyText}</button>
+          </div>
+          <div class="copy-feedback" id="copyFeedback">${cashNumberCopied ? `> ${ORANGE_CASH_NUMBER}` : `> ${t.mustCopyFirst}`}</div>
+          <button type="button" class="send-after-copy-btn" id="sendAfterCopyBtn" ${cashNumberCopied ? "" : "disabled"}>${t.sendNowText}</button>
+        </div>
+      `;
+
+      const copyBtn = document.getElementById("copyCashBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+      const sendAfterCopyBtn = document.getElementById("sendAfterCopyBtn");
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          copyTextFallback(ORANGE_CASH_NUMBER).then(() => {
+            cashNumberCopied = true;
+            copyBtn.textContent = i18n[siteLang].copiedText;
+            if (copyFeedback) {
+              copyFeedback.textContent = `> ${ORANGE_CASH_NUMBER}`;
+            }
+            if (sendAfterCopyBtn) {
+              sendAfterCopyBtn.disabled = false;
+            }
+          });
+        });
+      }
+
+      if (sendAfterCopyBtn) {
+        sendAfterCopyBtn.addEventListener("click", openDetailsWhatsapp);
+      }
     }
 
     function checkCode77Offer(enteredCode) {
@@ -572,6 +688,7 @@
       passInput.placeholder = t.passPh;
       document.getElementById("startBtn").textContent = t.startBtn;
       document.getElementById("waBtn").textContent = t.waBtn;
+      document.getElementById("screenBtn").textContent = t.screenBtn;
 
       document.querySelectorAll(".chip").forEach((chip) => {
         chip.textContent = t.tracks[chip.dataset.key];
@@ -670,31 +787,15 @@
 
     document.getElementById("waBtn").addEventListener("click", () => {
       if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
+      renderCashPromptBox();
+    });
 
+    document.getElementById("screenBtn").addEventListener("click", () => {
+      if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
       const t = i18n[siteLang];
       const user = accInput.value.trim() || "guest_session";
-      const pass = passInput.value.trim() || t.noPass;
-      const trackLabel = t.tracks[selectedTrackKey];
-      const progLabel = t.progs[selectedProgKey];
-      const progPart = selectedTrackKey === "gov2" ? `\n${t.outProg}: ${progLabel}` : "";
-      const winPart = wonFreeSolution ? `\n${t.waWinLine}` : "";
-
-      terminalBox.classList.remove("error");
-      terminalBox.style.display = "block";
-      terminalBox.innerHTML = `
-        <div class="cash-notice">
-          <div>&gt; <b>${t.payCashMsg}</b></div>
-          <div class="cash-row">
-            <b dir="ltr">${ORANGE_CASH_NUMBER}</b>
-            <button type="button" class="copy-link-btn" onclick="copyCashNumber(this)">${t.copyText}</button>
-          </div>
-        </div>
-      `;
-
-      const text = encodeURIComponent(
-        `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}${winPart}`
-      );
-      window.open(`https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${text}`, "_blank");
+      const msg = encodeURIComponent(`${t.screenGreet}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`);
+      window.open(`https://wa.me/${SCREENSHOT_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     });
   </script>
 </body>
