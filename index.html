@@ -110,9 +110,8 @@
       cursor: pointer;
       width: 100%;
     }
-    .gate-btn-confirm:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .gate-btn-confirm:hover {
+      background: rgba(34, 197, 94, 0.28);
     }
     .gate-status {
       margin-top: 10px;
@@ -339,11 +338,11 @@
         <a id="joinChannelLink" href="https://chat.whatsapp.com/Dx6QJfeFaJYH2DixWXYrhm?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="gate-btn-primary" onclick="markChannelClicked()">
           [ الانضمام إلى جروب الواتساب ]
         </a>
-        <button type="button" id="confirmJoinBtn" class="gate-btn-confirm" onclick="unlockTerminal()" disabled>
+        <button type="button" id="confirmJoinBtn" class="gate-btn-confirm" onclick="unlockTerminal()">
           [ لقد انضممت // فتح التيرمنال ]
         </button>
       </div>
-      <div class="gate-status" id="gateStatus">اضغط على زر الانضمام أولاً لتفعيل زر الفتح.</div>
+      <div class="gate-status" id="gateStatus">لو منضم بالفعل اضغط على "لقد انضممت" للدخول فوراً.</div>
     </div>
   </div>
 
@@ -376,6 +375,7 @@
         <div class="chip" data-key="lang1">لغات · أولى</div>
         <div class="chip" data-key="tech1">فني · أولى</div>
         <div class="chip" data-key="gov2">تانيه · حكومي</div>
+        <div class="chip" data-key="tofas">اختبارات TOFAS</div>
       </div>
 
       <div class="sub-box" id="sec2Box">
@@ -480,7 +480,7 @@
         gateDesc: "لا يمكنك فتح الواجهة إلا بعد الانضمام لجروب بودا المشاكس على واتساب أولاً.",
         joinBtn: "[ الانضمام إلى جروب الواتساب ]",
         confirmBtn: "[ لقد انضممت // فتح التيرمنال ]",
-        statusLocked: "اضغط على زر الانضمام أولاً لتفعيل زر الفتح.",
+        statusLocked: "لو منضم بالفعل اضغط على \"لقد انضممت\" للدخول فوراً.",
         statusReady: "تم فتح رابط الجروب. اضغط على زر التأكيد لدخول التيرمنال.",
         welcome: "[ مرحباً بك في بودا المشاكس ]",
         heroHtml: "واجهة الجلسات. <span>تحكم سريع.</span> وتواصل مباشر.",
@@ -490,7 +490,8 @@
           gov1: "حكومي · أولى",
           lang1: "لغات · أولى",
           tech1: "فني · أولى",
-          gov2: "تانيه · حكومي"
+          gov2: "تانيه · حكومي",
+          tofas: "اختبارات TOFAS"
         },
         subTitle: "> اختار لغة البرمجة لثانية ثانوي: بايثون ولا جافاسكربت؟",
         progs: { python: "بايثون", js: "جافاسكربت" },
@@ -531,7 +532,7 @@
         gateDesc: "You cannot open the interface until you join Buda Al-Mushakes WhatsApp group first.",
         joinBtn: "[ Join WhatsApp Group ]",
         confirmBtn: "[ I Joined // Open Terminal ]",
-        statusLocked: "Tap the join button first to unlock the open button.",
+        statusLocked: "Already joined? Tap \"I Joined\" to enter immediately.",
         statusReady: "Group link opened. Tap confirm to enter the terminal.",
         welcome: "[ Welcome to Buda Al-Mushakes ]",
         heroHtml: "Session Interface. <span>Fast Control.</span> Direct Contact.",
@@ -541,7 +542,8 @@
           gov1: "Public · 1st Year",
           lang1: "Languages · 1st Year",
           tech1: "Technical · 1st Year",
-          gov2: "Public · 2nd Year"
+          gov2: "Public · 2nd Year",
+          tofas: "TOFAS Exams"
         },
         subTitle: "> Choose 2nd Year programming language: Python or JavaScript?",
         progs: { python: "Python", js: "JavaScript" },
@@ -743,12 +745,10 @@
 
     function markChannelClicked() {
       channelClicked = true;
-      document.getElementById("confirmJoinBtn").disabled = false;
       document.getElementById("gateStatus").textContent = i18n[siteLang].statusReady;
     }
 
     function unlockTerminal() {
-      if (!channelClicked) return;
       document.getElementById("channelOverlay").classList.add("hidden");
     }
 
@@ -830,7 +830,8 @@
       if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
       const t = i18n[siteLang];
       const user = accInput.value.trim() || "guest_session";
-      const msg = encodeURIComponent(`${t.screenGreet}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`);
+      const trackLabel = t.tracks[selectedTrackKey];
+      const msg = encodeURIComponent(`${t.screenGreet}\n${t.outTrack}: ${trackLabel}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`);
       window.open(`https://wa.me/${SCREENSHOT_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     });
   </script>
