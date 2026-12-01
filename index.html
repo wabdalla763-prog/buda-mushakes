@@ -228,6 +228,15 @@
       border-color: #ef4444;
       color: #fca5a5;
     }
+    .win-banner {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid #00ff41;
+      background: rgba(0, 255, 65, 0.14);
+      color: #eaffef;
+      border-radius: 6px;
+      font-weight: bold;
+    }
   </style>
 </head>
 <body>
@@ -300,7 +309,7 @@
       </div>
 
       <div class="field">
-        <label for="accInput" id="accLabel">&gt; معرف الجلسة أو الحساب التجريبي:</label>
+        <label for="accInput" id="accLabel">&gt; معرف الجلسة أو الكود:</label>
         <input type="text" id="accInput" placeholder="مثال: buda_account_01" />
       </div>
 
@@ -321,6 +330,9 @@
   <script>
     const WHATSAPP_CHANNEL_URL = "https://chat.whatsapp.com/Dx6QJfeFaJYH2DixWXYrhm?s=cl&p=a&iam=2";
     const DEMO_WHATSAPP_NUMBER = "201224183343";
+    const SECRET_WIN_CODE = "77";
+    const MAX_WINNERS = 2;
+    const WIN_COUNT_STORAGE_KEY = "buda_code77_discount20_winners_v1";
 
     const joinLinkEl = document.getElementById("joinChannelLink");
     joinLinkEl.href = WHATSAPP_CHANNEL_URL;
@@ -364,6 +376,7 @@
     let selectedTrackKey = "gov1";
     let selectedProgKey = "python";
     let lastCode = "MCH-102938";
+    let wonFreeSolution = false;
 
     const i18n = {
       ar: {
@@ -389,7 +402,7 @@
         },
         subTitle: "> اختار لغة البرمجة لثانية ثانوي: بايثون ولا جافاسكربت؟",
         progs: { python: "بايثون", js: "جافاسكربت" },
-        accLabel: "> معرف الجلسة أو الحساب التجريبي:",
+        accLabel: "> معرف الجلسة أو الكود:",
         accPh: "مثال: buda_account_01",
         passLabel: "> رمز الجلسة / باسورد تجريبي:",
         passPh: "مثال: demo_pass_123",
@@ -398,12 +411,14 @@
         noPass: "لم يُدخل رمز",
         outTrack: "المسار",
         outProg: "لغة البرمجة",
-        outUser: "الحساب/المعرف",
+        outUser: "الحساب/الكود",
         outPass: "رمز الجلسة",
         outCode: "كود الجلسة",
         outPhone: "رقم التواصل المهيأ",
         waGreet: "مرحباً بودا المشاكس،",
-        arabicErr: "حدث خطأ يرجى اعاده المحاوله"
+        arabicErr: "حدث خطأ يرجى اعاده المحاوله",
+        winMsg: "مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
+        waWinLine: "العرض: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج"
       },
       en: {
         dir: "ltr",
@@ -428,7 +443,7 @@
         },
         subTitle: "> Choose 2nd Year programming language: Python or JavaScript?",
         progs: { python: "Python", js: "JavaScript" },
-        accLabel: "> Session ID or Demo Account:",
+        accLabel: "> Session ID or Code:",
         accPh: "Example: buda_account_01",
         passLabel: "> Session Code / Demo Password:",
         passPh: "Example: demo_pass_123",
@@ -437,12 +452,14 @@
         noPass: "Not entered",
         outTrack: "Track",
         outProg: "Language",
-        outUser: "Account/ID",
+        outUser: "Account/Code",
         outPass: "Session Pass",
         outCode: "Session Code",
         outPhone: "Configured Contact",
         waGreet: "Hello Buda Al-Mushakes,",
-        arabicErr: "حدث خطأ يرجى اعاده المحاوله"
+        arabicErr: "حدث خطأ يرجى اعاده المحاوله",
+        winMsg: "مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
+        waWinLine: "Offer: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج"
       }
     };
 
@@ -469,6 +486,21 @@
 
     accInput.addEventListener("input", () => sanitizeNoArabic(accInput));
     passInput.addEventListener("input", () => sanitizeNoArabic(passInput));
+
+    function checkCode77Offer(enteredCode) {
+      if (enteredCode.trim() !== SECRET_WIN_CODE) {
+        wonFreeSolution = false;
+        return false;
+      }
+      const currentWinners = parseInt(localStorage.getItem(WIN_COUNT_STORAGE_KEY) || "0", 10);
+      if (currentWinners >= MAX_WINNERS) {
+        wonFreeSolution = false;
+        return false;
+      }
+      localStorage.setItem(WIN_COUNT_STORAGE_KEY, String(currentWinners + 1));
+      wonFreeSolution = true;
+      return true;
+    }
 
     function applyTranslations() {
       const t = i18n[siteLang];
@@ -561,7 +593,8 @@
       if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
 
       const t = i18n[siteLang];
-      const user = accInput.value.trim() || "guest_session";
+      const rawUser = accInput.value.trim();
+      const user = rawUser || "guest_session";
       const pass = passInput.value.trim() || t.noPass;
       const trackLabel = t.tracks[selectedTrackKey];
       const progLabel = t.progs[selectedProgKey];
@@ -569,6 +602,12 @@
         ? `&gt; ${t.outProg}: <b>${progLabel}</b><br>`
         : "";
       lastCode = "MCH-" + Math.floor(100000 + Math.random() * 900000);
+
+      const isWinner = checkCode77Offer(rawUser);
+      const offerHtml = isWinner
+        ? `<div class="win-banner">&gt; ${t.winMsg}</div>`
+        : "";
+
       terminalBox.classList.remove("error");
       terminalBox.style.display = "block";
       terminalBox.innerHTML = `
@@ -578,6 +617,7 @@
         &gt; ${t.outPass}: <b>${pass}</b><br>
         &gt; ${t.outCode}: <b>${lastCode}</b><br>
         &gt; ${t.outPhone}: <b dir="ltr">+${DEMO_WHATSAPP_NUMBER}</b>
+        ${offerHtml}
       `;
     });
 
@@ -590,8 +630,9 @@
       const trackLabel = t.tracks[selectedTrackKey];
       const progLabel = t.progs[selectedProgKey];
       const progPart = selectedTrackKey === "gov2" ? `\n${t.outProg}: ${progLabel}` : "";
+      const winPart = wonFreeSolution ? `\n${t.waWinLine}` : "";
       const text = encodeURIComponent(
-        `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}`
+        `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}${winPart}`
       );
       window.open(`https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${text}`, "_blank");
     });
