@@ -224,6 +224,10 @@
       margin-top: 14px; background: #010402; border: 1px solid #00ff41;
       border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.8; display: none; color: #4ade80;
     }
+    .terminal.error {
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
   </style>
 </head>
 <body>
@@ -398,7 +402,8 @@
         outPass: "رمز الجلسة",
         outCode: "كود الجلسة",
         outPhone: "رقم التواصل المهيأ",
-        waGreet: "مرحباً بودا المشاكس،"
+        waGreet: "مرحباً بودا المشاكس،",
+        arabicErr: "حدث خطأ يرجى اعاده المحاوله"
       },
       en: {
         dir: "ltr",
@@ -436,12 +441,34 @@
         outPass: "Session Pass",
         outCode: "Session Code",
         outPhone: "Configured Contact",
-        waGreet: "Hello Buda Al-Mushakes,"
+        waGreet: "Hello Buda Al-Mushakes,",
+        arabicErr: "حدث خطأ يرجى اعاده المحاوله"
       }
     };
 
     const sec2Box = document.getElementById("sec2Box");
     const terminalBox = document.getElementById("terminalBox");
+    const accInput = document.getElementById("accInput");
+    const passInput = document.getElementById("passInput");
+    const arabicRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
+
+    function showArabicError() {
+      terminalBox.classList.add("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `&gt; ${i18n[siteLang].arabicErr}`;
+    }
+
+    function sanitizeNoArabic(inputEl) {
+      if (arabicRegex.test(inputEl.value)) {
+        inputEl.value = inputEl.value.replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+/g, "");
+        showArabicError();
+        return true;
+      }
+      return false;
+    }
+
+    accInput.addEventListener("input", () => sanitizeNoArabic(accInput));
+    passInput.addEventListener("input", () => sanitizeNoArabic(passInput));
 
     function applyTranslations() {
       const t = i18n[siteLang];
@@ -461,9 +488,9 @@
       document.getElementById("cardHeading").textContent = t.cardHead;
       document.getElementById("subTitle").textContent = t.subTitle;
       document.getElementById("accLabel").textContent = t.accLabel;
-      document.getElementById("accInput").placeholder = t.accPh;
+      accInput.placeholder = t.accPh;
       document.getElementById("passLabel").textContent = t.passLabel;
-      document.getElementById("passInput").placeholder = t.passPh;
+      passInput.placeholder = t.passPh;
       document.getElementById("startBtn").textContent = t.startBtn;
       document.getElementById("waBtn").textContent = t.waBtn;
 
@@ -531,15 +558,18 @@
     });
 
     document.getElementById("startBtn").addEventListener("click", () => {
+      if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
+
       const t = i18n[siteLang];
-      const user = document.getElementById("accInput").value.trim() || "guest_session";
-      const pass = document.getElementById("passInput").value.trim() || t.noPass;
+      const user = accInput.value.trim() || "guest_session";
+      const pass = passInput.value.trim() || t.noPass;
       const trackLabel = t.tracks[selectedTrackKey];
       const progLabel = t.progs[selectedProgKey];
       const progLine = selectedTrackKey === "gov2"
         ? `&gt; ${t.outProg}: <b>${progLabel}</b><br>`
         : "";
       lastCode = "MCH-" + Math.floor(100000 + Math.random() * 900000);
+      terminalBox.classList.remove("error");
       terminalBox.style.display = "block";
       terminalBox.innerHTML = `
         &gt; ${t.outTrack}: <b>${trackLabel}</b><br>
@@ -552,9 +582,11 @@
     });
 
     document.getElementById("waBtn").addEventListener("click", () => {
+      if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
+
       const t = i18n[siteLang];
-      const user = document.getElementById("accInput").value.trim() || "guest_session";
-      const pass = document.getElementById("passInput").value.trim() || t.noPass;
+      const user = accInput.value.trim() || "guest_session";
+      const pass = passInput.value.trim() || t.noPass;
       const trackLabel = t.tracks[selectedTrackKey];
       const progLabel = t.progs[selectedProgKey];
       const progPart = selectedTrackKey === "gov2" ? `\n${t.outProg}: ${progLabel}` : "";
