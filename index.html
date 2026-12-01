@@ -166,7 +166,7 @@
       font-size: 12px;
       display: inline-block;
     }
-    .hero, .card {
+    .hero, .card, .exams-box {
       background: rgba(4, 11, 6, 0.9);
       border: 1px solid #12481f;
       box-shadow: 0 0 22px rgba(0, 255, 65, 0.06);
@@ -296,6 +296,25 @@
       color: #86efac;
       min-height: 18px;
     }
+    .exams-box {
+      border-style: dashed;
+      border-color: #166534;
+    }
+    .exams-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #eaffef;
+    }
+    .exams-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #86efac;
+    }
+    .exams-item b {
+      color: #00ff41;
+    }
   </style>
 </head>
 <body>
@@ -386,6 +405,14 @@
       </div>
 
       <div class="terminal" id="terminalBox"></div>
+    </div>
+
+    <div class="exams-box" id="examsBox">
+      <h3 class="exams-title" id="examsTitle">&gt;_ الاختبارات</h3>
+      <div class="exams-list">
+        <div class="exams-item" id="examGovPrice">&gt; سعر الحكومة: <b>30 جنيه</b></div>
+        <div class="exams-item" id="examLangPrice">&gt; سعر مدارس اللغات: <b>35 جنيه</b></div>
+      </div>
     </div>
   </div>
 
@@ -490,7 +517,10 @@
         mustCopyFirst: "لا يمكن إرسال أي شيء على واتساب قبل نسخ الرقم أولاً!",
         copyText: "نسخ",
         copiedText: "تم النسخ",
-        sendNowText: "[ إرسال على واتساب الآن ]"
+        sendNowText: "[ إرسال على واتساب الآن ]",
+        examsTitle: ">_ الاختبارات",
+        examGov: "> سعر الحكومة: <b>30 جنيه</b>",
+        examLang: "> سعر مدارس اللغات: <b>35 جنيه</b>"
       },
       en: {
         dir: "ltr",
@@ -538,7 +568,10 @@
         mustCopyFirst: "Cannot send anything on WhatsApp until you copy the number first!",
         copyText: "نسخ",
         copiedText: "تم النسخ",
-        sendNowText: "[ Send on WhatsApp Now ]"
+        sendNowText: "[ Send on WhatsApp Now ]",
+        examsTitle: ">_ Exams",
+        examGov: "> Public Schools Price: <b>30 EGP</b>",
+        examLang: "> Language Schools Price: <b>35 EGP</b>"
       }
     };
 
@@ -689,6 +722,9 @@
       document.getElementById("startBtn").textContent = t.startBtn;
       document.getElementById("waBtn").textContent = t.waBtn;
       document.getElementById("screenBtn").textContent = t.screenBtn;
+      document.getElementById("examsTitle").textContent = t.examsTitle;
+      document.getElementById("examGovPrice").innerHTML = t.examGov;
+      document.getElementById("examLangPrice").innerHTML = t.examLang;
 
       document.querySelectorAll(".chip").forEach((chip) => {
         chip.textContent = t.tracks[chip.dataset.key];
