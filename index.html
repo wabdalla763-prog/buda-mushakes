@@ -19,6 +19,42 @@
       display: flex;
       justify-content: center;
     }
+    .lang-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 3, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .lang-overlay.hidden { display: none; }
+    .lang-modal {
+      width: 100%;
+      max-width: 440px;
+      background: #060f08;
+      border: 1px solid #00ff41;
+      box-shadow: 0 0 24px rgba(0, 255, 65, 0.2);
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .lang-modal h2 { margin: 0 0 8px; color: #eaffef; font-size: 20px; }
+    .lang-modal p { margin: 0 0 18px; color: #74b884; font-size: 13px; }
+    .lang-btns { display: flex; gap: 10px; }
+    .lang-select-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #00ff41;
+      background: rgba(0, 255, 65, 0.14);
+      color: #eaffef;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .lang-select-btn:hover { background: #00ff41; color: #020503; }
     .wrap { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 16px; }
     .topbar {
       background: rgba(5, 14, 7, 0.92);
@@ -29,12 +65,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 18px; }
     .logo-box {
       width: 34px; height: 34px; border-radius: 6px;
       background: #00ff41; color: #020503;
       display: flex; align-items: center; justify-content: center; font-weight: bold;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .switch-lang {
+      background: #040d06;
+      border: 1px solid #00ff41;
+      color: #00ff41;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
     }
     .pill {
       background: rgba(0, 255, 65, 0.1);
@@ -43,6 +90,7 @@
       padding: 5px 12px;
       border-radius: 4px;
       font-size: 12px;
+      display: inline-block;
     }
     .hero, .card {
       background: rgba(6, 15, 8, 0.94);
@@ -60,11 +108,21 @@
     .card-head h2 { margin: 0; font-size: 17px; color: #eaffef; }
     .step-badge { background: #052e16; border: 1px solid #00ff41; color: #00ff41; padding: 3px 10px; border-radius: 4px; font-size: 12px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .chip {
+    .chip, .lang-chip {
       background: #040d06; border: 1px dashed #166534; color: #86efac;
       padding: 7px 14px; border-radius: 6px; font-size: 12px; cursor: pointer;
     }
-    .chip.active { background: rgba(0, 255, 65, 0.16); border: 1px solid #00ff41; color: #fff; }
+    .chip.active, .lang-chip.active { background: rgba(0, 255, 65, 0.16); border: 1px solid #00ff41; color: #fff; }
+    .sub-box {
+      display: none;
+      background: #020804;
+      border: 1px dashed #166534;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .sub-box.show { display: block; }
+    .sub-title { font-size: 12px; color: #86efac; margin-bottom: 8px; }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 12px; color: #86efac; margin-bottom: 6px; }
     .field input {
@@ -88,40 +146,63 @@
   </style>
 </head>
 <body>
+  <div class="lang-overlay" id="langOverlay">
+    <div class="lang-modal">
+      <h2>اختر اللغة // Choose Language</h2>
+      <p>حدد لغة عرض الواجهة للمتابعة<br>Select interface language to continue</p>
+      <div class="lang-btns">
+        <button type="button" class="lang-select-btn" onclick="setSiteLang('ar')">العربية</button>
+        <button type="button" class="lang-select-btn" onclick="setSiteLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+
   <div class="wrap">
     <div class="topbar">
       <div class="brand">
         <div class="logo-box">&gt;_</div>
-        <span>بودا المشاكس</span>
+        <span id="brandTitle">بودا المشاكس</span>
       </div>
-      <span class="pill">ONLINE</span>
+      <div class="top-actions">
+        <button type="button" class="switch-lang" id="toggleLangBtn" onclick="toggleSiteLang()">EN</button>
+        <span class="pill">ONLINE</span>
+      </div>
     </div>
 
     <div class="hero">
-      <div class="pill">[ مرحباً بك في بودا المشاكس ]</div>
-      <h1>واجهة الجلسات. <span>تحكم سريع.</span> وتواصل مباشر.</h1>
-      <p>&gt; اختر المسار، اكتب معرف الجلسة ورمزها التجريبي، وجهّز رسالة واتساب بضغطة واحدة.</p>
+      <div class="pill" id="welcomePill">[ مرحباً بك في بودا المشاكس ]</div>
+      <h1 id="heroHeading">واجهة الجلسات. <span>تحكم سريع.</span> وتواصل مباشر.</h1>
+      <p id="heroDesc">&gt; اختر المسار، اكتب معرف الجلسة ورمزها التجريبي، وجهّز رسالة واتساب بضغطة واحدة.</p>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <h2>&gt;_ إعداد الجلسة والتواصل</h2>
+        <h2 id="cardHeading">&gt;_ إعداد الجلسة والتواصل</h2>
         <span class="step-badge">STEP 01</span>
       </div>
 
       <div class="chips" id="tracks">
-        <div class="chip active" data-track="حكومي · أولى">حكومي · أولى</div>
-        <div class="chip" data-track="بكالوريا · أولى">بكالوريا · أولى</div>
-        <div class="chip" data-track="عام · تدريب">عام · تدريب</div>
+        <div class="chip active" data-key="gov1">حكومي · أولى</div>
+        <div class="chip" data-key="lang1">لغات · أولى</div>
+        <div class="chip" data-key="tech1">فني · أولى</div>
+        <div class="chip" data-key="gov2">تانيه · حكومي</div>
+      </div>
+
+      <div class="sub-box" id="sec2Box">
+        <div class="sub-title" id="subTitle">&gt; اختار لغة البرمجة لثانية ثانوي: بايثون ولا جافاسكربت؟</div>
+        <div class="chips" style="margin-bottom: 0;" id="langChoices">
+          <div class="lang-chip active" data-p="python">بايثون</div>
+          <div class="lang-chip" data-p="js">جافاسكربت</div>
+        </div>
       </div>
 
       <div class="field">
-        <label for="accInput">&gt; معرف الجلسة أو الحساب التجريبي:</label>
+        <label for="accInput" id="accLabel">&gt; معرف الجلسة أو الحساب التجريبي:</label>
         <input type="text" id="accInput" placeholder="مثال: buda_account_01" />
       </div>
 
       <div class="field">
-        <label for="passInput">&gt; رمز الجلسة / باسورد تجريبي (غير حقيقي):</label>
+        <label for="passInput" id="passLabel">&gt; رمز الجلسة / باسورد تجريبي (غير حقيقي):</label>
         <input type="password" id="passInput" placeholder="مثال: demo_pass_123" />
       </div>
 
@@ -136,37 +217,174 @@
 
   <script>
     const DEMO_WHATSAPP_NUMBER = "201224183343";
-    let selectedTrack = "حكومي · أولى";
+    let siteLang = "ar";
+    let selectedTrackKey = "gov1";
+    let selectedProgKey = "python";
     let lastCode = "MCH-102938";
+
+    const i18n = {
+      ar: {
+        dir: "rtl",
+        title: "بودا المشاكس // TERMINAL",
+        brand: "بودا المشاكس",
+        toggleBtn: "EN",
+        welcome: "[ مرحباً بك في بودا المشاكس ]",
+        heroHtml: "واجهة الجلسات. <span>تحكم سريع.</span> وتواصل مباشر.",
+        heroDesc: "> اختر المسار، اكتب معرف الجلسة ورمزها التجريبي، وجهّز رسالة واتساب بضغطة واحدة.",
+        cardHead: ">_ إعداد الجلسة والتواصل",
+        tracks: {
+          gov1: "حكومي · أولى",
+          lang1: "لغات · أولى",
+          tech1: "فني · أولى",
+          gov2: "تانيه · حكومي"
+        },
+        subTitle: "> اختار لغة البرمجة لثانية ثانوي: بايثون ولا جافاسكربت؟",
+        progs: { python: "بايثون", js: "جافاسكربت" },
+        accLabel: "> معرف الجلسة أو الحساب التجريبي:",
+        accPh: "مثال: buda_account_01",
+        passLabel: "> رمز الجلسة / باسورد تجريبي (غير حقيقي):",
+        passPh: "مثال: demo_pass_123",
+        startBtn: "[ تجهيز بيانات الجلسة ]",
+        waBtn: "[ إرسال التفاصيل على واتساب ]",
+        noPass: "لم يُدخل رمز",
+        outTrack: "المسار",
+        outProg: "لغة البرمجة",
+        outUser: "الحساب/المعرف",
+        outPass: "رمز الجلسة",
+        outCode: "كود الجلسة",
+        outPhone: "رقم التواصل المهيأ",
+        waGreet: "مرحباً بودا المشاكس،"
+      },
+      en: {
+        dir: "ltr",
+        title: "Buda Al-Mushakes // TERMINAL",
+        brand: "Buda Al-Mushakes",
+        toggleBtn: "عربي",
+        welcome: "[ Welcome to Buda Al-Mushakes ]",
+        heroHtml: "Session Interface. <span>Fast Control.</span> Direct Contact.",
+        heroDesc: "> Select your track, enter your session ID and demo pass, and prepare a WhatsApp message in one click.",
+        cardHead: ">_ Session Setup & Contact",
+        tracks: {
+          gov1: "Public · 1st Year",
+          lang1: "Languages · 1st Year",
+          tech1: "Technical · 1st Year",
+          gov2: "Public · 2nd Year"
+        },
+        subTitle: "> Choose 2nd Year programming language: Python or JavaScript?",
+        progs: { python: "Python", js: "JavaScript" },
+        accLabel: "> Session ID or Demo Account:",
+        accPh: "Example: buda_account_01",
+        passLabel: "> Session Code / Demo Password (Non-real):",
+        passPh: "Example: demo_pass_123",
+        startBtn: "[ Prepare Session Data ]",
+        waBtn: "[ Send Details on WhatsApp ]",
+        noPass: "Not entered",
+        outTrack: "Track",
+        outProg: "Language",
+        outUser: "Account/ID",
+        outPass: "Session Pass",
+        outCode: "Session Code",
+        outPhone: "Configured Contact",
+        waGreet: "Hello Buda Al-Mushakes,"
+      }
+    };
+
+    const sec2Box = document.getElementById("sec2Box");
     const terminalBox = document.getElementById("terminalBox");
+
+    function applyTranslations() {
+      const t = i18n[siteLang];
+      document.documentElement.lang = siteLang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+      document.getElementById("brandTitle").textContent = t.brand;
+      document.getElementById("toggleLangBtn").textContent = t.toggleBtn;
+      document.getElementById("welcomePill").textContent = t.welcome;
+      document.getElementById("heroHeading").innerHTML = t.heroHtml;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("cardHeading").textContent = t.cardHead;
+      document.getElementById("subTitle").textContent = t.subTitle;
+      document.getElementById("accLabel").textContent = t.accLabel;
+      document.getElementById("accInput").placeholder = t.accPh;
+      document.getElementById("passLabel").textContent = t.passLabel;
+      document.getElementById("passInput").placeholder = t.passPh;
+      document.getElementById("startBtn").textContent = t.startBtn;
+      document.getElementById("waBtn").textContent = t.waBtn;
+
+      document.querySelectorAll(".chip").forEach((chip) => {
+        chip.textContent = t.tracks[chip.dataset.key];
+      });
+      document.querySelectorAll(".lang-chip").forEach((lchip) => {
+        lchip.textContent = t.progs[lchip.dataset.p];
+      });
+    }
+
+    function setSiteLang(lang) {
+      siteLang = lang;
+      applyTranslations();
+      document.getElementById("langOverlay").classList.add("hidden");
+    }
+
+    function toggleSiteLang() {
+      siteLang = siteLang === "ar" ? "en" : "ar";
+      applyTranslations();
+    }
+
+    function updateProgVisibility() {
+      if (selectedTrackKey === "gov2") {
+        sec2Box.classList.add("show");
+      } else {
+        sec2Box.classList.remove("show");
+      }
+    }
 
     document.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
-        selectedTrack = chip.dataset.track;
+        selectedTrackKey = chip.dataset.key;
+        updateProgVisibility();
+      });
+    });
+
+    document.querySelectorAll(".lang-chip").forEach((lchip) => {
+      lchip.addEventListener("click", () => {
+        document.querySelectorAll(".lang-chip").forEach((c) => c.classList.remove("active"));
+        lchip.classList.add("active");
+        selectedProgKey = lchip.dataset.p;
       });
     });
 
     document.getElementById("startBtn").addEventListener("click", () => {
+      const t = i18n[siteLang];
       const user = document.getElementById("accInput").value.trim() || "guest_session";
-      const pass = document.getElementById("passInput").value.trim() || "لم يُدخل رمز";
+      const pass = document.getElementById("passInput").value.trim() || t.noPass;
+      const trackLabel = t.tracks[selectedTrackKey];
+      const progLabel = t.progs[selectedProgKey];
+      const progLine = selectedTrackKey === "gov2"
+        ? `&gt; ${t.outProg}: <b>${progLabel}</b><br>`
+        : "";
       lastCode = "MCH-" + Math.floor(100000 + Math.random() * 900000);
       terminalBox.style.display = "block";
       terminalBox.innerHTML = `
-        &gt; المسار: <b>${selectedTrack}</b><br>
-        &gt; الحساب/المعرف: <b>${user}</b><br>
-        &gt; رمز الجلسة: <b>${pass}</b><br>
-        &gt; كود الجلسة: <b>${lastCode}</b><br>
-        &gt; رقم التواصل المهيأ: <b dir="ltr">+${DEMO_WHATSAPP_NUMBER}</b>
+        &gt; ${t.outTrack}: <b>${trackLabel}</b><br>
+        ${progLine}
+        &gt; ${t.outUser}: <b>${user}</b><br>
+        &gt; ${t.outPass}: <b>${pass}</b><br>
+        &gt; ${t.outCode}: <b>${lastCode}</b><br>
+        &gt; ${t.outPhone}: <b dir="ltr">+${DEMO_WHATSAPP_NUMBER}</b>
       `;
     });
 
     document.getElementById("waBtn").addEventListener("click", () => {
+      const t = i18n[siteLang];
       const user = document.getElementById("accInput").value.trim() || "guest_session";
-      const pass = document.getElementById("passInput").value.trim() || "لم يُدخل رمز";
+      const pass = document.getElementById("passInput").value.trim() || t.noPass;
+      const trackLabel = t.tracks[selectedTrackKey];
+      const progLabel = t.progs[selectedProgKey];
+      const progPart = selectedTrackKey === "gov2" ? `\n${t.outProg}: ${progLabel}` : "";
       const text = encodeURIComponent(
-        `مرحباً بودا المشاكس،\nالمسار: ${selectedTrack}\nالمعرف: ${user}\nرمز الجلسة: ${pass}\nكود الجلسة: ${lastCode}`
+        `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}`
       );
       window.open(`https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${text}`, "_blank");
     });
