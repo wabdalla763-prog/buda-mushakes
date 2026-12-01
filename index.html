@@ -237,6 +237,35 @@
       border-radius: 6px;
       font-weight: bold;
     }
+    .cash-notice {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid #00ff41;
+      background: rgba(0, 255, 65, 0.08);
+      border-radius: 8px;
+      color: #eaffef;
+    }
+    .cash-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .copy-link-btn {
+      background: rgba(0, 255, 65, 0.18);
+      border: 1px solid #00ff41;
+      color: #00ff41;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .copy-link-btn:hover {
+      background: #00ff41;
+      color: #020503;
+    }
   </style>
 </head>
 <body>
@@ -330,6 +359,7 @@
   <script>
     const WHATSAPP_CHANNEL_URL = "https://chat.whatsapp.com/Dx6QJfeFaJYH2DixWXYrhm?s=cl&p=a&iam=2";
     const DEMO_WHATSAPP_NUMBER = "201224183343";
+    const ORANGE_CASH_NUMBER = "201224183343";
     const SECRET_WIN_CODE = "77";
     const MAX_WINNERS = 2;
     const WIN_COUNT_STORAGE_KEY = "buda_code77_discount20_winners_v1";
@@ -418,7 +448,10 @@
         waGreet: "مرحباً بودا المشاكس،",
         arabicErr: "حدث خطأ يرجى اعاده المحاوله",
         winMsg: "مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
-        waWinLine: "العرض: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج"
+        waWinLine: "العرض: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
+        payCashMsg: "يرجى دفع الكاش",
+        copyText: "نسخ",
+        copiedText: "تم النسخ"
       },
       en: {
         dir: "ltr",
@@ -459,7 +492,10 @@
         waGreet: "Hello Buda Al-Mushakes,",
         arabicErr: "حدث خطأ يرجى اعاده المحاوله",
         winMsg: "مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
-        waWinLine: "Offer: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج"
+        waWinLine: "Offer: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
+        payCashMsg: "يرجى دفع الكاش",
+        copyText: "نسخ",
+        copiedText: "تم النسخ"
       }
     };
 
@@ -486,6 +522,17 @@
 
     accInput.addEventListener("input", () => sanitizeNoArabic(accInput));
     passInput.addEventListener("input", () => sanitizeNoArabic(passInput));
+
+    function copyCashNumber(btnEl) {
+      const t = i18n[siteLang];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ORANGE_CASH_NUMBER).catch(() => {});
+      }
+      btnEl.textContent = t.copiedText;
+      setTimeout(() => {
+        btnEl.textContent = i18n[siteLang].copyText;
+      }, 1500);
+    }
 
     function checkCode77Offer(enteredCode) {
       if (enteredCode.trim() !== SECRET_WIN_CODE) {
@@ -631,6 +678,19 @@
       const progLabel = t.progs[selectedProgKey];
       const progPart = selectedTrackKey === "gov2" ? `\n${t.outProg}: ${progLabel}` : "";
       const winPart = wonFreeSolution ? `\n${t.waWinLine}` : "";
+
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `
+        <div class="cash-notice">
+          <div>&gt; <b>${t.payCashMsg}</b></div>
+          <div class="cash-row">
+            <b dir="ltr">${ORANGE_CASH_NUMBER}</b>
+            <button type="button" class="copy-link-btn" onclick="copyCashNumber(this)">${t.copyText}</button>
+          </div>
+        </div>
+      `;
+
       const text = encodeURIComponent(
         `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}${winPart}`
       );
