@@ -343,6 +343,13 @@
         document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
         selectedTrackKey = chip.dataset.key;
+
+        if (selectedTrackKey === "lang1") {
+          siteLang = "en";
+        } else {
+          siteLang = "ar";
+        }
+        applyTranslations();
         updateProgVisibility();
       });
     });
