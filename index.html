@@ -3,47 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بودا المشاكس // TERMINAL</title>
+  <title>بودا المشاكس // ROOT TERMINAL</title>
   <style>
     * { box-sizing: border-box; font-family: 'Courier New', Tahoma, monospace; }
     body {
       margin: 0;
       min-height: 100vh;
-      background-color: #030704;
+      background-color: #010302;
       background-image:
-        linear-gradient(rgba(0, 255, 65, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 65, 0.04) 1px, transparent 1px);
-      background-size: 26px 26px;
+        radial-gradient(circle at 50% 0%, rgba(0, 255, 65, 0.11), transparent 55%),
+        linear-gradient(rgba(0, 255, 65, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 65, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
       color: #00ff41;
       padding: 20px 14px;
       display: flex;
       justify-content: center;
+      position: relative;
+      overflow-x: hidden;
     }
-    .lang-overlay {
+
+    #matrixBg {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 3, 0.96);
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 255, 65, 0.025) 0px,
+        rgba(0, 255, 65, 0.025) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 4, 2, 0.96);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 999;
     }
-    .lang-overlay.hidden { display: none; }
-    .lang-modal {
+    .gate-overlay.hidden { display: none; }
+    .gate-modal {
       width: 100%;
-      max-width: 440px;
-      background: #060f08;
+      max-width: 450px;
+      background: rgba(4, 12, 6, 0.97);
       border: 1px solid #00ff41;
-      box-shadow: 0 0 24px rgba(0, 255, 65, 0.2);
+      box-shadow: 0 0 28px rgba(0, 255, 65, 0.25);
       border-radius: 12px;
       padding: 24px 20px;
       text-align: center;
     }
-    .lang-modal h2 { margin: 0 0 8px; color: #eaffef; font-size: 20px; }
-    .lang-modal p { margin: 0 0 18px; color: #74b884; font-size: 13px; }
-    .lang-btns { display: flex; gap: 10px; }
-    .lang-select-btn {
+    .gate-modal h2 { margin: 0 0 8px; color: #eaffef; font-size: 20px; }
+    .gate-modal p { margin: 0 0 18px; color: #74b884; font-size: 13px; line-height: 1.7; }
+    .gate-btns { display: flex; gap: 10px; }
+    .gate-stack { display: flex; flex-direction: column; gap: 10px; }
+    .gate-btn {
       flex: 1;
       padding: 12px;
       border-radius: 8px;
@@ -53,13 +83,56 @@
       font-weight: bold;
       font-size: 14px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
     }
-    .lang-select-btn:hover { background: #00ff41; color: #020503; }
-    .wrap { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 16px; }
-    .topbar {
-      background: rgba(5, 14, 7, 0.92);
+    .gate-btn:hover { background: #00ff41; color: #020503; }
+    .gate-btn-primary {
+      padding: 12px;
+      border-radius: 8px;
       border: 1px solid #00ff41;
-      box-shadow: 0 0 15px rgba(0, 255, 65, 0.15);
+      background: #00ff41;
+      color: #020503;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+    .gate-btn-confirm {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #22c55e;
+      background: rgba(34, 197, 94, 0.14);
+      color: #00ff41;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .gate-btn-confirm:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .gate-status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #86efac;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .topbar {
+      background: rgba(4, 12, 6, 0.9);
+      border: 1px solid #00ff41;
+      box-shadow: 0 0 18px rgba(0, 255, 65, 0.16);
       border-radius: 10px;
       padding: 14px 18px;
       display: flex;
@@ -72,6 +145,7 @@
       width: 34px; height: 34px; border-radius: 6px;
       background: #00ff41; color: #020503;
       display: flex; align-items: center; justify-content: center; font-weight: bold;
+      box-shadow: 0 0 12px rgba(0, 255, 65, 0.5);
     }
     .top-actions { display: flex; align-items: center; gap: 8px; }
     .switch-lang {
@@ -93,13 +167,14 @@
       display: inline-block;
     }
     .hero, .card {
-      background: rgba(6, 15, 8, 0.94);
-      border: 1px solid #0f3d19;
+      background: rgba(4, 11, 6, 0.9);
+      border: 1px solid #12481f;
+      box-shadow: 0 0 22px rgba(0, 255, 65, 0.06);
       border-radius: 12px;
       padding: 20px;
     }
     .hero h1 { margin: 10px 0; font-size: 22px; color: #eaffef; }
-    .hero h1 span { color: #00ff41; }
+    .hero h1 span { color: #00ff41; text-shadow: 0 0 10px rgba(0, 255, 65, 0.45); }
     .hero p { margin: 0; color: #74b884; font-size: 13px; line-height: 1.7; }
     .card-head {
       display: flex; justify-content: space-between; align-items: center;
@@ -109,10 +184,15 @@
     .step-badge { background: #052e16; border: 1px solid #00ff41; color: #00ff41; padding: 3px 10px; border-radius: 4px; font-size: 12px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip, .lang-chip {
-      background: #040d06; border: 1px dashed #166534; color: #86efac;
+      background: #030a05; border: 1px dashed #166534; color: #86efac;
       padding: 7px 14px; border-radius: 6px; font-size: 12px; cursor: pointer;
     }
-    .chip.active, .lang-chip.active { background: rgba(0, 255, 65, 0.16); border: 1px solid #00ff41; color: #fff; }
+    .chip.active, .lang-chip.active {
+      background: rgba(0, 255, 65, 0.16);
+      border: 1px solid #00ff41;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(0, 255, 65, 0.18);
+    }
     .sub-box {
       display: none;
       background: #020804;
@@ -129,6 +209,7 @@
       width: 100%; background: #020603; border: 1px solid #166534; color: #00ff41;
       padding: 11px 14px; border-radius: 8px; font-size: 14px; outline: none;
     }
+    .field input:focus { border-color: #00ff41; box-shadow: 0 0 8px rgba(0, 255, 65, 0.25); }
     .actions { display: flex; flex-direction: column; gap: 10px; }
     .btn-main {
       width: 100%; border: 1px solid #00ff41; border-radius: 8px; padding: 12px;
@@ -146,14 +227,34 @@
   </style>
 </head>
 <body>
-  <div class="lang-overlay" id="langOverlay">
-    <div class="lang-modal">
+  <canvas id="matrixBg"></canvas>
+
+  <!-- الخطوة 1: اختيار اللغة -->
+  <div class="gate-overlay" id="langOverlay">
+    <div class="gate-modal">
       <h2>اختر اللغة // Choose Language</h2>
       <p>حدد لغة عرض الواجهة للمتابعة<br>Select interface language to continue</p>
-      <div class="lang-btns">
-        <button type="button" class="lang-select-btn" onclick="setSiteLang('ar')">العربية</button>
-        <button type="button" class="lang-select-btn" onclick="setSiteLang('en')">English</button>
+      <div class="gate-btns">
+        <button type="button" class="gate-btn" onclick="chooseInitialLang('ar')">العربية</button>
+        <button type="button" class="gate-btn" onclick="chooseInitialLang('en')">English</button>
       </div>
+    </div>
+  </div>
+
+  <!-- الخطوة 2: شرط الانضمام لجروب الواتساب -->
+  <div class="gate-overlay hidden" id="channelOverlay">
+    <div class="gate-modal">
+      <h2 id="gateTitle">مطلوب الانضمام لجروب الواتساب</h2>
+      <p id="gateDesc">لا يمكنك فتح الواجهة إلا بعد الانضمام لجروب بودا المشاكس على واتساب أولاً.</p>
+      <div class="gate-stack">
+        <a id="joinChannelLink" href="https://chat.whatsapp.com/Dx6QJfeFaJYH2DixWXYrhm?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="gate-btn-primary" onclick="markChannelClicked()">
+          [ الانضمام إلى جروب الواتساب ]
+        </a>
+        <button type="button" id="confirmJoinBtn" class="gate-btn-confirm" onclick="unlockTerminal()" disabled>
+          [ لقد انضممت // فتح التيرمنال ]
+        </button>
+      </div>
+      <div class="gate-status" id="gateStatus">اضغط على زر الانضمام أولاً لتفعيل زر الفتح.</div>
     </div>
   </div>
 
@@ -165,7 +266,7 @@
       </div>
       <div class="top-actions">
         <button type="button" class="switch-lang" id="toggleLangBtn" onclick="toggleSiteLang()">EN</button>
-        <span class="pill">ONLINE</span>
+        <span class="pill">ROOT // ONLINE</span>
       </div>
     </div>
 
@@ -216,8 +317,48 @@
   </div>
 
   <script>
+    const WHATSAPP_CHANNEL_URL = "https://chat.whatsapp.com/Dx6QJfeFaJYH2DixWXYrhm?s=cl&p=a&iam=2";
     const DEMO_WHATSAPP_NUMBER = "201224183343";
+
+    const joinLinkEl = document.getElementById("joinChannelLink");
+    joinLinkEl.href = WHATSAPP_CHANNEL_URL;
+
+    const canvas = document.getElementById("matrixBg");
+    const ctx = canvas.getContext("2d");
+    const glyphs = "01<>/{}[]$#@*+=-";
+    const fontSize = 14;
+    let columns = 0;
+    let drops = [];
+
+    function initMatrix() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      columns = Math.floor(canvas.width / fontSize);
+      drops = Array.from({ length: columns }, () => Math.random() * -50);
+    }
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(1, 3, 2, 0.08)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#00ff41";
+      ctx.font = `${fontSize}px monospace`;
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = glyphs[Math.floor(Math.random() * glyphs.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i] += 0.65;
+      }
+    }
+
+    initMatrix();
+    window.addEventListener("resize", initMatrix);
+    setInterval(drawMatrix, 45);
+
     let siteLang = "ar";
+    let channelClicked = false;
     let selectedTrackKey = "gov1";
     let selectedProgKey = "python";
     let lastCode = "MCH-102938";
@@ -225,9 +366,15 @@
     const i18n = {
       ar: {
         dir: "rtl",
-        title: "بودا المشاكس // TERMINAL",
+        title: "بودا المشاكس // ROOT TERMINAL",
         brand: "بودا المشاكس",
         toggleBtn: "EN",
+        gateTitle: "مطلوب الانضمام لجروب الواتساب",
+        gateDesc: "لا يمكنك فتح الواجهة إلا بعد الانضمام لجروب بودا المشاكس على واتساب أولاً.",
+        joinBtn: "[ الانضمام إلى جروب الواتساب ]",
+        confirmBtn: "[ لقد انضممت // فتح التيرمنال ]",
+        statusLocked: "اضغط على زر الانضمام أولاً لتفعيل زر الفتح.",
+        statusReady: "تم فتح رابط الجروب. اضغط على زر التأكيد لدخول التيرمنال.",
         welcome: "[ مرحباً بك في بودا المشاكس ]",
         heroHtml: "واجهة الجلسات. <span>تحكم سريع.</span> وتواصل مباشر.",
         heroDesc: "> اختر المسار، اكتب معرف الجلسة ورمزها التجريبي، وجهّز رسالة واتساب بضغطة واحدة.",
@@ -257,9 +404,15 @@
       },
       en: {
         dir: "ltr",
-        title: "Buda Al-Mushakes // TERMINAL",
+        title: "Buda Al-Mushakes // ROOT TERMINAL",
         brand: "Buda Al-Mushakes",
         toggleBtn: "عربي",
+        gateTitle: "WhatsApp Group Required",
+        gateDesc: "You cannot open the interface until you join Buda Al-Mushakes WhatsApp group first.",
+        joinBtn: "[ Join WhatsApp Group ]",
+        confirmBtn: "[ I Joined // Open Terminal ]",
+        statusLocked: "Tap the join button first to unlock the open button.",
+        statusReady: "Group link opened. Tap confirm to enter the terminal.",
         welcome: "[ Welcome to Buda Al-Mushakes ]",
         heroHtml: "Session Interface. <span>Fast Control.</span> Direct Contact.",
         heroDesc: "> Select your track, enter your session ID and demo pass, and prepare a WhatsApp message in one click.",
@@ -299,6 +452,11 @@
       document.title = t.title;
       document.getElementById("brandTitle").textContent = t.brand;
       document.getElementById("toggleLangBtn").textContent = t.toggleBtn;
+      document.getElementById("gateTitle").textContent = t.gateTitle;
+      document.getElementById("gateDesc").textContent = t.gateDesc;
+      document.getElementById("joinChannelLink").textContent = t.joinBtn;
+      document.getElementById("confirmJoinBtn").textContent = t.confirmBtn;
+      document.getElementById("gateStatus").textContent = channelClicked ? t.statusReady : t.statusLocked;
       document.getElementById("welcomePill").textContent = t.welcome;
       document.getElementById("heroHeading").innerHTML = t.heroHtml;
       document.getElementById("heroDesc").textContent = t.heroDesc;
@@ -319,10 +477,22 @@
       });
     }
 
-    function setSiteLang(lang) {
+    function chooseInitialLang(lang) {
       siteLang = lang;
       applyTranslations();
       document.getElementById("langOverlay").classList.add("hidden");
+      document.getElementById("channelOverlay").classList.remove("hidden");
+    }
+
+    function markChannelClicked() {
+      channelClicked = true;
+      document.getElementById("confirmJoinBtn").disabled = false;
+      document.getElementById("gateStatus").textContent = i18n[siteLang].statusReady;
+    }
+
+    function unlockTerminal() {
+      if (!channelClicked) return;
+      document.getElementById("channelOverlay").classList.add("hidden");
     }
 
     function toggleSiteLang() {
