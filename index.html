@@ -9,13 +9,13 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background-color: #080c10;
+      background-color: #0b1017;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.08), transparent 55%),
-        linear-gradient(rgba(52, 211, 153, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(52, 211, 153, 0.025) 1px, transparent 1px);
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 55%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
       background-size: 100% 100%, 24px 24px, 24px 24px;
-      color: #6ee7b7;
+      color: #cbd5e1;
       padding: 20px 14px;
       display: flex;
       justify-content: center;
@@ -29,7 +29,7 @@
       width: 100%;
       height: 100%;
       z-index: 0;
-      opacity: 0.1;
+      opacity: 0.18;
       pointer-events: none;
     }
 
@@ -39,8 +39,8 @@
       inset: 0;
       background: repeating-linear-gradient(
         to bottom,
-        rgba(110, 231, 183, 0.015) 0px,
-        rgba(110, 231, 183, 0.015) 1px,
+        rgba(226, 232, 240, 0.015) 0px,
+        rgba(226, 232, 240, 0.015) 1px,
         transparent 1px,
         transparent 4px
       );
@@ -51,7 +51,7 @@
     .gate-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(8, 12, 16, 0.95);
+      background: rgba(11, 16, 23, 0.95);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -62,14 +62,14 @@
     .gate-modal {
       width: 100%;
       max-width: 450px;
-      background: rgba(14, 21, 28, 0.98);
-      border: 1px solid #34d399;
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.14);
+      background: #151f2c;
+      border: 1px solid #38bdf8;
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.16);
       border-radius: 12px;
       padding: 24px 20px;
       text-align: center;
     }
-    .gate-modal h2 { margin: 0 0 8px; color: #ecfdf5; font-size: 20px; }
+    .gate-modal h2 { margin: 0 0 8px; color: #f8fafc; font-size: 20px; }
     .gate-modal p { margin: 0 0 18px; color: #94a3b8; font-size: 13px; line-height: 1.7; }
     .gate-btns { display: flex; gap: 10px; }
     .gate-stack { display: flex; flex-direction: column; gap: 10px; }
@@ -77,22 +77,22 @@
       flex: 1;
       padding: 12px;
       border-radius: 8px;
-      border: 1px solid #34d399;
-      background: rgba(16, 185, 129, 0.12);
-      color: #ecfdf5;
+      border: 1px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      color: #f8fafc;
       font-weight: bold;
       font-size: 14px;
       cursor: pointer;
       text-decoration: none;
       display: inline-block;
     }
-    .gate-btn:hover { background: #34d399; color: #080c10; }
+    .gate-btn:hover { background: #38bdf8; color: #0b1017; }
     .gate-btn-primary {
       padding: 12px;
       border-radius: 8px;
-      border: 1px solid #34d399;
-      background: #34d399;
-      color: #080c10;
+      border: 1px solid #38bdf8;
+      background: #38bdf8;
+      color: #0b1017;
       font-weight: bold;
       font-size: 14px;
       cursor: pointer;
@@ -102,21 +102,21 @@
     .gate-btn-confirm {
       padding: 12px;
       border-radius: 8px;
-      border: 1px solid #10b981;
-      background: rgba(16, 185, 129, 0.12);
-      color: #6ee7b7;
+      border: 1px solid #2dd4bf;
+      background: rgba(45, 212, 191, 0.14);
+      color: #5eead4;
       font-weight: bold;
       font-size: 14px;
       cursor: pointer;
       width: 100%;
     }
     .gate-btn-confirm:hover {
-      background: rgba(16, 185, 129, 0.24);
+      background: rgba(45, 212, 191, 0.25);
     }
     .gate-status {
       margin-top: 10px;
       font-size: 12px;
-      color: #a7f3d0;
+      color: #cbd5e1;
     }
 
     .wrap {
@@ -129,9 +129,9 @@
       z-index: 2;
     }
     .topbar {
-      background: rgba(14, 21, 28, 0.92);
-      border: 1px solid #234e40;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.08);
+      background: #151f2c;
+      border: 1px solid #334b66;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
       border-radius: 10px;
       padding: 14px 18px;
       display: flex;
@@ -139,105 +139,105 @@
       align-items: center;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 18px; color: #ecfdf5; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 18px; color: #f8fafc; }
     .logo-box {
       width: 34px; height: 34px; border-radius: 6px;
-      background: #34d399; color: #080c10;
+      background: #38bdf8; color: #0b1017;
       display: flex; align-items: center; justify-content: center; font-weight: bold;
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.25);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
     }
     .top-actions { display: flex; align-items: center; gap: 8px; }
     .switch-lang {
-      background: #0b1117;
-      border: 1px solid #2dd4bf;
-      color: #5eead4;
+      background: #0d141e;
+      border: 1px solid #38bdf8;
+      color: #7dd3fc;
       padding: 5px 10px;
       border-radius: 4px;
       font-size: 12px;
       cursor: pointer;
     }
     .pill {
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid #1f5c48;
-      color: #6ee7b7;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid #0284c7;
+      color: #7dd3fc;
       padding: 5px 12px;
       border-radius: 4px;
       font-size: 12px;
       display: inline-block;
     }
     .hero, .card, .exams-box {
-      background: rgba(14, 21, 28, 0.92);
-      border: 1px solid #1e3a34;
-      box-shadow: 0 0 18px rgba(0, 0, 0, 0.25);
+      background: #151f2c;
+      border: 1px solid #2b3f56;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
       border-radius: 12px;
       padding: 20px;
     }
-    .hero h1 { margin: 10px 0; font-size: 22px; color: #ecfdf5; }
-    .hero h1 span { color: #34d399; }
+    .hero h1 { margin: 10px 0; font-size: 22px; color: #f8fafc; }
+    .hero h1 span { color: #38bdf8; }
     .hero p { margin: 0; color: #94a3b8; font-size: 13px; line-height: 1.7; }
     .card-head {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; border-bottom: 1px dashed #1f463d; padding-bottom: 10px;
+      margin-bottom: 14px; border-bottom: 1px dashed #334b66; padding-bottom: 10px;
     }
-    .card-head h2 { margin: 0; font-size: 17px; color: #ecfdf5; }
-    .step-badge { background: #0d2922; border: 1px solid #2dd4bf; color: #5eead4; padding: 3px 10px; border-radius: 4px; font-size: 12px; }
+    .card-head h2 { margin: 0; font-size: 17px; color: #f8fafc; }
+    .step-badge { background: #0f293a; border: 1px solid #38bdf8; color: #7dd3fc; padding: 3px 10px; border-radius: 4px; font-size: 12px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip, .lang-chip, .tofas-chip {
-      background: #0b1117; border: 1px dashed #234941; color: #a7f3d0;
+      background: #0d141e; border: 1px dashed #334b66; color: #cbd5e1;
       padding: 7px 14px; border-radius: 6px; font-size: 12px; cursor: pointer;
     }
     .chip.active, .lang-chip.active, .tofas-chip.active {
-      background: rgba(52, 211, 153, 0.15);
-      border: 1px solid #34d399;
-      color: #ecfdf5;
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.12);
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.16);
     }
     .sub-box {
       display: none;
-      background: #0b1117;
-      border: 1px dashed #234941;
+      background: #0d141e;
+      border: 1px dashed #334b66;
       border-radius: 8px;
       padding: 12px;
       margin-bottom: 14px;
     }
     .sub-box.show { display: block; }
-    .sub-title { font-size: 12px; color: #a7f3d0; margin-bottom: 8px; }
+    .sub-title { font-size: 12px; color: #bae6fd; margin-bottom: 8px; }
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; color: #a7f3d0; margin-bottom: 6px; }
+    .field label { display: block; font-size: 12px; color: #bae6fd; margin-bottom: 6px; }
     .field input {
-      width: 100%; background: #090e13; border: 1px solid #234941; color: #a7f3d0;
+      width: 100%; background: #0b1017; border: 1px solid #334b66; color: #e2e8f0;
       padding: 11px 14px; border-radius: 8px; font-size: 14px; outline: none;
     }
-    .field input:focus { border-color: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, 0.18); }
+    .field input:focus { border-color: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.2); }
     .actions { display: flex; flex-direction: column; gap: 10px; }
     .wa-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .wa-row .btn-wa, .wa-row .btn-screen { flex: 1; min-width: 200px; }
     .btn-main {
-      width: 100%; border: 1px solid #34d399; border-radius: 8px; padding: 12px;
-      font-size: 14px; font-weight: bold; color: #080c10; cursor: pointer; background: #34d399;
+      width: 100%; border: 1px solid #38bdf8; border-radius: 8px; padding: 12px;
+      font-size: 14px; font-weight: bold; color: #0b1017; cursor: pointer; background: #38bdf8;
     }
-    .btn-main:hover { background: #6ee7b7; }
+    .btn-main:hover { background: #7dd3fc; }
     .btn-wa {
-      width: 100%; border: 1px solid #10b981; border-radius: 8px; padding: 12px;
-      font-size: 14px; font-weight: bold; color: #6ee7b7; cursor: pointer;
-      background: rgba(16, 185, 129, 0.12);
-    }
-    .btn-wa:hover { background: rgba(16, 185, 129, 0.22); }
-    .btn-screen {
       width: 100%; border: 1px solid #2dd4bf; border-radius: 8px; padding: 12px;
-      font-size: 13px; font-weight: bold; color: #ecfdf5; cursor: pointer;
-      background: rgba(45, 212, 191, 0.08);
+      font-size: 14px; font-weight: bold; color: #5eead4; cursor: pointer;
+      background: rgba(45, 212, 191, 0.14);
+    }
+    .btn-wa:hover { background: rgba(45, 212, 191, 0.24); }
+    .btn-screen {
+      width: 100%; border: 1px solid #38bdf8; border-radius: 8px; padding: 12px;
+      font-size: 13px; font-weight: bold; color: #f8fafc; cursor: pointer;
+      background: rgba(56, 189, 248, 0.12);
     }
     .btn-screen:hover {
-      background: rgba(45, 212, 191, 0.16);
+      background: rgba(56, 189, 248, 0.22);
     }
     .approval-box {
       display: none;
       margin-top: 6px;
       padding: 12px;
-      border: 1px dashed #2dd4bf;
+      border: 1px dashed #38bdf8;
       border-radius: 8px;
-      background: #0b1117;
+      background: #0d141e;
     }
     .approval-box.show {
       display: flex;
@@ -245,18 +245,18 @@
       gap: 10px;
     }
     .btn-request {
-      width: 100%; border: 1px solid #10b981; border-radius: 8px; padding: 11px;
-      font-size: 13px; font-weight: bold; color: #6ee7b7; cursor: pointer;
-      background: rgba(16, 185, 129, 0.12);
+      width: 100%; border: 1px solid #2dd4bf; border-radius: 8px; padding: 11px;
+      font-size: 13px; font-weight: bold; color: #5eead4; cursor: pointer;
+      background: rgba(45, 212, 191, 0.14);
     }
     .btn-solver {
-      width: 100%; border: 1px solid #34d399; border-radius: 8px; padding: 12px;
-      font-size: 13px; font-weight: bold; color: #080c10; cursor: pointer;
-      background: #6ee7b7;
+      width: 100%; border: 1px solid #38bdf8; border-radius: 8px; padding: 12px;
+      font-size: 13px; font-weight: bold; color: #0b1017; cursor: pointer;
+      background: #7dd3fc;
     }
     .terminal {
-      margin-top: 14px; background: #090e13; border: 1px solid #2dd4bf;
-      border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.8; display: none; color: #a7f3d0;
+      margin-top: 14px; background: #0b1017; border: 1px solid #38bdf8;
+      border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.8; display: none; color: #e2e8f0;
     }
     .terminal.error {
       border-color: #f87171;
@@ -265,18 +265,18 @@
     .win-banner {
       margin-top: 8px;
       padding: 8px 10px;
-      border: 1px solid #34d399;
-      background: rgba(52, 211, 153, 0.12);
-      color: #ecfdf5;
+      border: 1px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+      color: #f8fafc;
       border-radius: 6px;
       font-weight: bold;
     }
     .cash-notice {
       padding: 12px;
-      border: 1px solid #2dd4bf;
-      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
       border-radius: 8px;
-      color: #ecfdf5;
+      color: #f8fafc;
     }
     .cash-row {
       margin-top: 8px;
@@ -286,9 +286,9 @@
       flex-wrap: wrap;
     }
     .copy-link-btn {
-      background: rgba(52, 211, 153, 0.15);
-      border: 1px solid #34d399;
-      color: #6ee7b7;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid #38bdf8;
+      color: #7dd3fc;
       padding: 4px 12px;
       border-radius: 5px;
       font-size: 12px;
@@ -296,14 +296,14 @@
       cursor: pointer;
     }
     .copy-link-btn:hover, .send-after-copy-btn:hover {
-      background: #34d399;
-      color: #080c10;
+      background: #38bdf8;
+      color: #0b1017;
     }
     .send-after-copy-btn {
       margin-top: 10px;
-      background: #34d399;
-      border: 1px solid #34d399;
-      color: #080c10;
+      background: #38bdf8;
+      border: 1px solid #38bdf8;
+      color: #0b1017;
       padding: 7px 14px;
       border-radius: 6px;
       font-size: 12px;
@@ -322,12 +322,12 @@
     }
     .exams-box {
       border-style: dashed;
-      border-color: #234941;
+      border-color: #334b66;
     }
     .exams-title {
       margin: 0 0 10px;
       font-size: 15px;
-      color: #ecfdf5;
+      color: #f8fafc;
     }
     .exams-list {
       display: flex;
@@ -337,7 +337,7 @@
       color: #94a3b8;
     }
     .exams-item b {
-      color: #6ee7b7;
+      color: #7dd3fc;
     }
   </style>
 </head>
@@ -501,9 +501,9 @@
     }
 
     function drawMatrix() {
-      ctx.fillStyle = "rgba(8, 12, 16, 0.12)";
+      ctx.fillStyle = "rgba(11, 16, 23, 0.12)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#34d399";
+      ctx.fillStyle = "#38bdf8";
       ctx.font = `${fontSize}px monospace`;
 
       for (let i = 0; i < drops.length; i++) {
