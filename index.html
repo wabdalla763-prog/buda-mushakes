@@ -201,6 +201,22 @@
       color: #ffffff;
       box-shadow: 0 0 12px rgba(139, 92, 246, 0.28);
     }
+    .price-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b0e19;
+      border: 1px solid #374168;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #c4b5fd;
+    }
+    .price-strip b {
+      color: #22d3ee;
+      font-size: 14px;
+    }
     .sub-box {
       display: none;
       background: #0b0e19;
@@ -219,6 +235,9 @@
     }
     .field input:focus { border-color: #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, 0.25); }
     .actions { display: flex; flex-direction: column; gap: 10px; }
+    .top-action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .top-action-row .btn-main { flex: 2; min-width: 200px; }
+    .top-action-row .btn-reset { flex: 1; min-width: 130px; }
     .wa-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .wa-row .btn-wa, .wa-row .btn-screen { flex: 1; min-width: 200px; }
     .btn-main {
@@ -227,6 +246,16 @@
       box-shadow: 0 0 14px rgba(124, 58, 237, 0.3);
     }
     .btn-main:hover { background: #8b5cf6; }
+    .btn-reset {
+      border: 1px solid #475569; border-radius: 8px; padding: 12px;
+      font-size: 13px; font-weight: bold; color: #cbd5e1; cursor: pointer;
+      background: rgba(30, 41, 59, 0.65);
+    }
+    .btn-reset:hover {
+      border-color: #a78bfa;
+      color: #ffffff;
+      background: rgba(139, 92, 246, 0.16);
+    }
     .btn-wa {
       width: 100%; border: 1px solid #22d3ee; border-radius: 8px; padding: 12px;
       font-size: 14px; font-weight: bold; color: #67e8f9; cursor: pointer;
@@ -241,24 +270,6 @@
     .btn-screen:hover {
       background: rgba(139, 92, 246, 0.28);
     }
-    .approval-box {
-      display: none;
-      margin-top: 6px;
-      padding: 12px;
-      border: 1px dashed #22d3ee;
-      border-radius: 8px;
-      background: #0b0e19;
-    }
-    .approval-box.show {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .btn-request {
-      width: 100%; border: 1px solid #22d3ee; border-radius: 8px; padding: 11px;
-      font-size: 13px; font-weight: bold; color: #67e8f9; cursor: pointer;
-      background: rgba(34, 211, 238, 0.14);
-    }
     .btn-solver {
       width: 100%; border: 1px solid #22d3ee; border-radius: 8px; padding: 12px;
       font-size: 13px; font-weight: bold; color: #06070d; cursor: pointer;
@@ -266,6 +277,10 @@
     }
     .btn-solver:hover {
       background: #67e8f9;
+    }
+    .btn-solver:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
     .terminal {
       margin-top: 14px; background: #080a12; border: 1px solid #8b5cf6;
@@ -275,14 +290,21 @@
       border-color: #f43f5e;
       color: #fecdd3;
     }
-    .win-banner {
-      margin-top: 8px;
+    .summary-actions {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .screen-badge {
+      margin-top: 10px;
       padding: 8px 10px;
-      border: 1px solid #22d3ee;
-      background: rgba(34, 211, 238, 0.15);
-      color: #ffffff;
       border-radius: 6px;
-      font-weight: bold;
+      border: 1px solid #22d3ee;
+      background: rgba(34, 211, 238, 0.1);
+      color: #f8fafc;
+      font-size: 12px;
     }
     .cash-notice {
       padding: 12px;
@@ -416,6 +438,11 @@
         <div class="chip" data-key="tofas">اختبارات TOFAS</div>
       </div>
 
+      <div class="price-strip" id="priceStrip">
+        <span id="priceLabel">&gt; السعر المقدر للجلسة الحالية:</span>
+        <b id="priceValue">30 جنيه</b>
+      </div>
+
       <div class="sub-box" id="sec2Box">
         <div class="sub-title" id="subTitle">&gt; اختار لغة البرمجة لثانية ثانوي: بايثون ولا جافاسكربت؟</div>
         <div class="chips" style="margin-bottom: 0;" id="langChoices">
@@ -444,20 +471,15 @@
       </div>
 
       <div class="actions">
-        <button class="btn-main" type="button" id="startBtn">[ تجهيز بيانات الجلسة ]</button>
+        <div class="top-action-row">
+          <button class="btn-main" type="button" id="startBtn">[ تجهيز بيانات الجلسة ]</button>
+          <button class="btn-reset" type="button" id="resetBtn">[ جلسة جديدة ]</button>
+        </div>
         <div class="wa-row">
           <button class="btn-wa" type="button" id="waBtn">[ إرسال التفاصيل على واتساب ]</button>
           <button class="btn-screen" type="button" id="screenBtn">[ إرسال سكرين التحويل ]</button>
         </div>
-
-        <div class="approval-box" id="approvalBox">
-          <button class="btn-request" type="button" id="requestApprovalBtn">[ طلب كود الدخول بعد إرسال السكرين ]</button>
-          <div class="field" style="margin-bottom: 0;">
-            <label for="approvalCodeInput" id="approvalCodeLabel">&gt; أدخل كود الدخول لمرة واحدة الذي أرسله لك 3MK_Shedid:</label>
-            <input type="text" id="approvalCodeInput" placeholder="مثال: 3MK-918472" />
-          </div>
-          <button class="btn-solver" type="button" id="solverBtn">[ تأكيد الكود وفتح الحل ]</button>
-        </div>
+        <button class="btn-solver" type="button" id="solverBtn" disabled>[ طلب الحل بعد إرسال السكرين ]</button>
       </div>
 
       <div class="terminal" id="terminalBox"></div>
@@ -478,23 +500,6 @@
     const SCREENSHOT_WHATSAPP_NUMBER = "201224183343";
     const ORANGE_CASH_NUMBER = "01224183343";
     const SOLVER_URL = atob("aHR0cHM6Ly9xdXJlb3NvbHZlci5uZXQv");
-    const SECRET_WIN_CODE = "77";
-    const MAX_WINNERS = 2;
-    const WIN_COUNT_STORAGE_KEY = "3mk_shedid_code77_discount20_winners_v1";
-    const USED_CODES_STORAGE_KEY = "3mk_shedid_used_single_codes_v1";
-
-    const SINGLE_USE_CODES = [
-      "3MK-918472",
-      "3MK-504819",
-      "3MK-736291",
-      "3MK-284910",
-      "3MK-651938",
-      "3MK-829104",
-      "3MK-419283",
-      "3MK-950182",
-      "3MK-372819",
-      "3MK-604917"
-    ];
 
     const joinLinkEl = document.getElementById("joinChannelLink");
     joinLinkEl.href = WHATSAPP_CHANNEL_URL;
@@ -533,31 +538,12 @@
     window.addEventListener("resize", initMatrix);
     setInterval(drawMatrix, 48);
 
-    function getUsedCodes() {
-      try {
-        const raw = localStorage.getItem(USED_CODES_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function markCodeAsUsed(code) {
-      const used = getUsedCodes();
-      if (!used.includes(code)) {
-        used.push(code);
-        localStorage.setItem(USED_CODES_STORAGE_KEY, JSON.stringify(used));
-      }
-    }
-
     let siteLang = "ar";
     let channelClicked = false;
     let selectedTrackKey = "gov1";
     let selectedProgKey = "python";
     let selectedTofasKey = "gov";
     let lastCode = "3MK-102938";
-    let wonFreeSolution = false;
     let cashNumberCopied = false;
     let screenshotSent = false;
 
@@ -584,6 +570,9 @@
           gov2: "تانيه · حكومي",
           tofas: "اختبارات TOFAS"
         },
+        priceLabel: "> السعر المقدر للجلسة الحالية:",
+        priceGov: "30 جنيه",
+        priceLang: "35 جنيه",
         subTitle: "> اختار لغة البرمجة لثانية ثانوي: بايثون ولا جافاسكربت؟",
         progs: { python: "بايثون", js: "جافاسكربت" },
         tofasTitle: "> اختار نوع اختبار TOFAS:",
@@ -593,32 +582,30 @@
         passLabel: "> رمز الجلسة / باسورد تجريبي:",
         passPh: "مثال: demo_pass_123",
         startBtn: "[ تجهيز بيانات الجلسة ]",
+        resetBtn: "[ جلسة جديدة ]",
         waBtn: "[ إرسال التفاصيل على واتساب ]",
         screenBtn: "[ إرسال سكرين التحويل ]",
-        requestApprovalBtn: "[ طلب كود الدخول بعد إرسال السكرين ]",
-        approvalCodeLabel: "> أدخل كود الدخول لمرة واحدة الذي أرسله لك 3MK_Shedid:",
-        approvalCodePh: "مثال: 3MK-918472",
-        solverBtn: "[ تأكيد الكود وفتح الحل ]",
-        reqGreet: "طلب كود دخول لمرة واحدة بعد إرسال السكرين:",
-        requestSentMsg: "تم إرسال طلبك على واتساب. انتظر إرسال كود الدخول لمرة واحدة من 3MK_Shedid بعد تأكيد التحويل.",
-        codeAlreadyUsed: "هذا الكود مستخدم من قبل ولا يعمل إلا لمرة واحدة فقط!",
-        badApproval: "الكود غير صحيح! راجع 3MK_Shedid بعد تأكيد التحويل.",
+        solverBtn: "[ طلب الحل بعد إرسال السكرين ]",
+        missingCredsErr: "لا يمكنك الإرسال على واتساب قبل كتابة معرف الجلسة/الكود والرمز/الباسورد معاً!",
         noPass: "لم يُدخل رمز",
         outTrack: "المسار",
         outProg: "لغة البرمجة",
         outTofas: "نوع اختبار TOFAS",
+        outPrice: "السعر المقرر",
         outUser: "الحساب/الكود",
         outPass: "رمز الجلسة",
         outCode: "كود الجلسة",
         outPhone: "رقم التواصل المهيأ",
         waGreet: "مرحباً 3MK_Shedid،",
         screenGreet: "مرحباً 3MK_Shedid، هذه سكرين التحويل الخاصة بي:",
+        screenDoneMsg: "تم فتح واتساب لإرسال السكرين. زرار «طلب الحل بعد إرسال السكرين» أصبح مفعّلاً الآن.",
+        copySummaryBtn: "[ نسخ الملخص ]",
+        summaryCopiedMsg: "تم نسخ ملخص الجلسة بالكامل.",
+        resetDoneMsg: "تم بدء جلسة جديدة وتوليد كود جلسة جديد.",
         arabicErr: "حدث خطأ يرجى اعاده المحاوله",
-        winMsg: "مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
-        waWinLine: "العرض: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
         payCashMsg: "يرجى دفع الكاش",
         mustCopyFirst: "لا يمكن إرسال أي شيء على واتساب قبل نسخ الرقم أولاً!",
-        solverSentMsg: "تم تفعيل الكود لمرة واحدة وفتح الحل للبيانات التالية:",
+        solverSentMsg: "تم إرسال طلب الحل للبيانات التالية:",
         copyText: "نسخ",
         copiedText: "تم النسخ",
         sendNowText: "[ إرسال على واتساب الآن ]",
@@ -648,6 +635,9 @@
           gov2: "Public · 2nd Year",
           tofas: "TOFAS Exams"
         },
+        priceLabel: "> Estimated Price for Selected Session:",
+        priceGov: "30 EGP",
+        priceLang: "35 EGP",
         subTitle: "> Choose 2nd Year programming language: Python or JavaScript?",
         progs: { python: "Python", js: "JavaScript" },
         tofasTitle: "> Choose TOFAS exam type:",
@@ -657,32 +647,30 @@
         passLabel: "> Session Code / Demo Password:",
         passPh: "Example: demo_pass_123",
         startBtn: "[ Prepare Session Data ]",
+        resetBtn: "[ New Session ]",
         waBtn: "[ Send Details on WhatsApp ]",
         screenBtn: "[ Send Transfer Screenshot ]",
-        requestApprovalBtn: "[ Request One-Time Code After Screenshot ]",
-        approvalCodeLabel: "> Enter the one-time access code sent by 3MK_Shedid:",
-        approvalCodePh: "Example: 3MK-918472",
-        solverBtn: "[ Verify Code & Open Solution ]",
-        reqGreet: "One-time access code request after sending screenshot:",
-        requestSentMsg: "Your request was sent on WhatsApp. Wait for your one-time code from 3MK_Shedid after payment check.",
-        codeAlreadyUsed: "This code has already been used and is valid for one use only!",
-        badApproval: "Invalid code! Contact 3MK_Shedid after payment verification.",
+        solverBtn: "[ Request Solution After Screenshot ]",
+        missingCredsErr: "You cannot send anything on WhatsApp until both the ID/code and password fields are filled!",
         noPass: "Not entered",
         outTrack: "Track",
         outProg: "Language",
         outTofas: "TOFAS Exam Type",
+        outPrice: "Session Price",
         outUser: "Account/Code",
         outPass: "Session Pass",
         outCode: "Session Code",
         outPhone: "Configured Contact",
         waGreet: "Hello 3MK_Shedid,",
         screenGreet: "Hello 3MK_Shedid, here is my transfer screenshot:",
+        screenDoneMsg: "WhatsApp opened for your screenshot. \"Request Solution After Screenshot\" is now enabled.",
+        copySummaryBtn: "[ Copy Summary ]",
+        summaryCopiedMsg: "Full session summary copied.",
+        resetDoneMsg: "Started a fresh session with a new session code.",
         arabicErr: "حدث خطأ يرجى اعاده المحاوله",
-        winMsg: "مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
-        waWinLine: "Offer: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
         payCashMsg: "يرجى دفع الكاش",
         mustCopyFirst: "Cannot send anything on WhatsApp until you copy the number first!",
-        solverSentMsg: "One-time code activated and solution opened for:",
+        solverSentMsg: "Solution request submitted for:",
         copyText: "نسخ",
         copiedText: "تم النسخ",
         sendNowText: "[ Send on WhatsApp Now ]",
@@ -697,16 +685,40 @@
     const terminalBox = document.getElementById("terminalBox");
     const accInput = document.getElementById("accInput");
     const passInput = document.getElementById("passInput");
-    const approvalBox = document.getElementById("approvalBox");
-    const approvalCodeInput = document.getElementById("approvalCodeInput");
-    const requestApprovalBtn = document.getElementById("requestApprovalBtn");
     const solverBtn = document.getElementById("solverBtn");
+    const priceValueEl = document.getElementById("priceValue");
     const arabicRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
 
-    function showArabicError() {
+    function getCurrentPriceText() {
+      const t = i18n[siteLang];
+      const isLanguage =
+        selectedTrackKey === "lang1" ||
+        (selectedTrackKey === "tofas" && selectedTofasKey === "lang");
+      return isLanguage ? t.priceLang : t.priceGov;
+    }
+
+    function updatePriceDisplay() {
+      priceValueEl.textContent = getCurrentPriceText();
+    }
+
+    function showErrorMessage(msg) {
       terminalBox.classList.add("error");
       terminalBox.style.display = "block";
-      terminalBox.innerHTML = `&gt; ${i18n[siteLang].arabicErr}`;
+      terminalBox.innerHTML = `&gt; ${msg}`;
+    }
+
+    function showArabicError() {
+      showErrorMessage(i18n[siteLang].arabicErr);
+    }
+
+    function hasRequiredCredentials() {
+      const hasAcc = accInput.value.trim().length > 0;
+      const hasPass = passInput.value.trim().length > 0;
+      if (!hasAcc || !hasPass) {
+        showErrorMessage(i18n[siteLang].missingCredsErr);
+        return false;
+      }
+      return true;
     }
 
     function sanitizeNoArabic(inputEl) {
@@ -742,22 +754,43 @@
       return Promise.resolve(copyViaTextarea(text));
     }
 
-    function buildDetailsMessage() {
+    function buildPlainSummary() {
       const t = i18n[siteLang];
       const user = accInput.value.trim() || "guest_session";
       const pass = passInput.value.trim() || t.noPass;
       const trackLabel = t.tracks[selectedTrackKey];
       const progLabel = t.progs[selectedProgKey];
       const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const priceText = getCurrentPriceText();
+      const lines = [
+        `${t.outTrack}: ${trackLabel}`
+      ];
+      if (selectedTrackKey === "gov2") lines.push(`${t.outProg}: ${progLabel}`);
+      if (selectedTrackKey === "tofas") lines.push(`${t.outTofas}: ${tofasLabel}`);
+      lines.push(`${t.outPrice}: ${priceText}`);
+      lines.push(`${t.outUser}: ${user}`);
+      lines.push(`${t.outPass}: ${pass}`);
+      lines.push(`${t.outCode}: ${lastCode}`);
+      return lines.join("\n");
+    }
+
+    function buildDetailsMessage() {
+      const t = i18n[siteLang];
+      const user = accInput.value.trim();
+      const pass = passInput.value.trim();
+      const trackLabel = t.tracks[selectedTrackKey];
+      const progLabel = t.progs[selectedProgKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const priceText = getCurrentPriceText();
       const progPart = selectedTrackKey === "gov2" ? `\n${t.outProg}: ${progLabel}` : "";
       const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
-      const winPart = wonFreeSolution ? `\n${t.waWinLine}` : "";
       return encodeURIComponent(
-        `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}${tofasPart}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}${winPart}`
+        `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}${tofasPart}\n${t.outPrice}: ${priceText}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}`
       );
     }
 
     function openDetailsWhatsapp() {
+      if (!hasRequiredCredentials()) return;
       if (!cashNumberCopied) {
         const fb = document.getElementById("copyFeedback");
         if (fb) fb.textContent = `> ${i18n[siteLang].mustCopyFirst}`;
@@ -769,11 +802,12 @@
 
     function renderCashPromptBox() {
       const t = i18n[siteLang];
+      const priceText = getCurrentPriceText();
       terminalBox.classList.remove("error");
       terminalBox.style.display = "block";
       terminalBox.innerHTML = `
         <div class="cash-notice">
-          <div>&gt; <b>${t.payCashMsg}</b></div>
+          <div>&gt; <b>${t.payCashMsg} (${priceText})</b></div>
           <div class="cash-row">
             <b dir="ltr" id="cashNumberText">${ORANGE_CASH_NUMBER}</b>
             <button type="button" class="copy-link-btn" id="copyCashBtn">${cashNumberCopied ? t.copiedText : t.copyText}</button>
@@ -807,21 +841,6 @@
       }
     }
 
-    function checkCode77Offer(enteredCode) {
-      if (enteredCode.trim() !== SECRET_WIN_CODE) {
-        wonFreeSolution = false;
-        return false;
-      }
-      const currentWinners = parseInt(localStorage.getItem(WIN_COUNT_STORAGE_KEY) || "0", 10);
-      if (currentWinners >= MAX_WINNERS) {
-        wonFreeSolution = false;
-        return false;
-      }
-      localStorage.setItem(WIN_COUNT_STORAGE_KEY, String(currentWinners + 1));
-      wonFreeSolution = true;
-      return true;
-    }
-
     function applyTranslations() {
       const t = i18n[siteLang];
       document.documentElement.lang = siteLang;
@@ -838,6 +857,7 @@
       document.getElementById("heroHeading").innerHTML = t.heroHtml;
       document.getElementById("heroDesc").textContent = t.heroDesc;
       document.getElementById("cardHeading").textContent = t.cardHead;
+      document.getElementById("priceLabel").textContent = t.priceLabel;
       document.getElementById("subTitle").textContent = t.subTitle;
       document.getElementById("tofasTitle").textContent = t.tofasTitle;
       document.getElementById("accLabel").textContent = t.accLabel;
@@ -845,11 +865,9 @@
       document.getElementById("passLabel").textContent = t.passLabel;
       passInput.placeholder = t.passPh;
       document.getElementById("startBtn").textContent = t.startBtn;
+      document.getElementById("resetBtn").textContent = t.resetBtn;
       document.getElementById("waBtn").textContent = t.waBtn;
       document.getElementById("screenBtn").textContent = t.screenBtn;
-      requestApprovalBtn.textContent = t.requestApprovalBtn;
-      document.getElementById("approvalCodeLabel").textContent = t.approvalCodeLabel;
-      approvalCodeInput.placeholder = t.approvalCodePh;
       solverBtn.textContent = t.solverBtn;
       document.getElementById("examsTitle").textContent = t.examsTitle;
       document.getElementById("examGovPrice").innerHTML = t.examGov;
@@ -864,6 +882,8 @@
       document.querySelectorAll(".tofas-chip").forEach((tchip) => {
         tchip.textContent = t.tofasTypes[tchip.dataset.t];
       });
+
+      updatePriceDisplay();
     }
 
     function chooseInitialLang(lang) {
@@ -899,6 +919,7 @@
       } else {
         tofasBox.classList.remove("show");
       }
+      updatePriceDisplay();
     }
 
     document.querySelectorAll(".chip").forEach((chip) => {
@@ -930,8 +951,21 @@
         document.querySelectorAll(".tofas-chip").forEach((c) => c.classList.remove("active"));
         tchip.classList.add("active");
         selectedTofasKey = tchip.dataset.t;
+        updatePriceDisplay();
       });
     });
+
+    function bindSummaryCopyButton() {
+      const copyBtn = document.getElementById("copySummaryBtn");
+      const statusEl = document.getElementById("summaryCopyStatus");
+      if (!copyBtn) return;
+      copyBtn.addEventListener("click", () => {
+        copyTextFallback(buildPlainSummary()).then(() => {
+          copyBtn.textContent = i18n[siteLang].copiedText;
+          if (statusEl) statusEl.textContent = `> ${i18n[siteLang].summaryCopiedMsg}`;
+        });
+      });
+    }
 
     document.getElementById("startBtn").addEventListener("click", () => {
       if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
@@ -943,6 +977,7 @@
       const trackLabel = t.tracks[selectedTrackKey];
       const progLabel = t.progs[selectedProgKey];
       const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const priceText = getCurrentPriceText();
       const progLine = selectedTrackKey === "gov2"
         ? `&gt; ${t.outProg}: <b>${progLabel}</b><br>`
         : "";
@@ -951,85 +986,73 @@
         : "";
       lastCode = "3MK-" + Math.floor(100000 + Math.random() * 900000);
 
-      const isWinner = checkCode77Offer(rawUser);
-      const offerHtml = isWinner
-        ? `<div class="win-banner">&gt; ${t.winMsg}</div>`
-        : "";
-
       terminalBox.classList.remove("error");
       terminalBox.style.display = "block";
       terminalBox.innerHTML = `
         &gt; ${t.outTrack}: <b>${trackLabel}</b><br>
         ${progLine}
         ${tofasLine}
+        &gt; ${t.outPrice}: <b>${priceText}</b><br>
         &gt; ${t.outUser}: <b>${user}</b><br>
         &gt; ${t.outPass}: <b>${pass}</b><br>
         &gt; ${t.outCode}: <b>${lastCode}</b><br>
         &gt; ${t.outPhone}: <b dir="ltr">+${DEMO_WHATSAPP_NUMBER}</b>
-        ${offerHtml}
+        <div class="summary-actions">
+          <button type="button" class="copy-link-btn" id="copySummaryBtn">${t.copySummaryBtn}</button>
+          <span id="summaryCopyStatus" style="font-size:12px;color:#c4b5fd;"></span>
+        </div>
       `;
+      bindSummaryCopyButton();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const t = i18n[siteLang];
+      accInput.value = "";
+      passInput.value = "";
+      cashNumberCopied = false;
+      screenshotSent = false;
+      solverBtn.disabled = true;
+      lastCode = "3MK-" + Math.floor(100000 + Math.random() * 900000);
+
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `&gt; <b>${t.resetDoneMsg}</b><br>&gt; ${t.outCode}: <b>${lastCode}</b>`;
     });
 
     document.getElementById("waBtn").addEventListener("click", () => {
       if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
+      if (!hasRequiredCredentials()) return;
       renderCashPromptBox();
     });
 
     document.getElementById("screenBtn").addEventListener("click", () => {
       if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
+      if (!hasRequiredCredentials()) return;
       const t = i18n[siteLang];
-      const user = accInput.value.trim() || "guest_session";
+      const user = accInput.value.trim();
       const trackLabel = t.tracks[selectedTrackKey];
       const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const priceText = getCurrentPriceText();
       const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
-      const msg = encodeURIComponent(`${t.screenGreet}\n${t.outTrack}: ${trackLabel}${tofasPart}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`);
-      screenshotSent = true;
-      approvalBox.classList.add("show");
-      window.open(`https://wa.me/${SCREENSHOT_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
-    });
+      const msg = encodeURIComponent(`${t.screenGreet}\n${t.outTrack}: ${trackLabel}${tofasPart}\n${t.outPrice}: ${priceText}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`);
 
-    requestApprovalBtn.addEventListener("click", () => {
-      if (!screenshotSent) return;
-      const t = i18n[siteLang];
-      const user = accInput.value.trim() || "guest_session";
-      const trackLabel = t.tracks[selectedTrackKey];
-      const tofasLabel = t.tofasTypes[selectedTofasKey];
-      const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
+      screenshotSent = true;
+      solverBtn.disabled = false;
 
       terminalBox.classList.remove("error");
       terminalBox.style.display = "block";
-      terminalBox.innerHTML = `&gt; <b>${t.requestSentMsg}</b>`;
+      terminalBox.innerHTML = `
+        <div class="screen-badge">&gt; <b>${t.screenDoneMsg}</b></div>
+      `;
 
-      const reqMsg = encodeURIComponent(
-        `${t.reqGreet}\n${t.outTrack}: ${trackLabel}${tofasPart}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`
-      );
-      window.open(`https://wa.me/${SCREENSHOT_WHATSAPP_NUMBER}?text=${reqMsg}`, "_blank");
+      window.open(`https://wa.me/${SCREENSHOT_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     });
 
     solverBtn.addEventListener("click", () => {
-      const t = i18n[siteLang];
       if (!screenshotSent) return;
-      const enteredApproval = approvalCodeInput.value.trim().toUpperCase();
-      const usedCodes = getUsedCodes();
-
-      if (!SINGLE_USE_CODES.includes(enteredApproval)) {
-        terminalBox.classList.add("error");
-        terminalBox.style.display = "block";
-        terminalBox.innerHTML = `&gt; ${t.badApproval}`;
-        return;
-      }
-
-      if (usedCodes.includes(enteredApproval)) {
-        terminalBox.classList.add("error");
-        terminalBox.style.display = "block";
-        terminalBox.innerHTML = `&gt; ${t.codeAlreadyUsed}`;
-        return;
-      }
-
-      markCodeAsUsed(enteredApproval);
-      approvalCodeInput.value = "";
-
-      const user = accInput.value.trim() || "guest_session";
+      if (!hasRequiredCredentials()) return;
+      const t = i18n[siteLang];
+      const user = accInput.value.trim();
       const trackLabel = t.tracks[selectedTrackKey];
       const tofasLabel = t.tofasTypes[selectedTofasKey];
       const extraInfo = selectedTrackKey === "tofas" ? ` (${tofasLabel})` : "";
@@ -1044,6 +1067,8 @@
       `;
       window.open(SOLVER_URL, "_blank", "noopener,noreferrer");
     });
+
+    updatePriceDisplay();
   </script>
 </body>
 </html>
