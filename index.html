@@ -249,7 +249,7 @@
       box-shadow: 0 0 8px var(--cyan);
     }
 
-    .hero, .card, .exams-box {
+    .hero, .card {
       background: linear-gradient(180deg, rgba(20, 27, 48, 0.94), rgba(14, 19, 34, 0.96));
       border: 1px solid var(--border-subtle);
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
@@ -640,32 +640,6 @@
       color: var(--violet-bright);
       min-height: 18px;
     }
-
-    .exams-box {
-      border-style: dashed;
-      border-color: rgba(148, 163, 184, 0.25);
-    }
-    .exams-title {
-      margin: 0 0 12px;
-      font-size: 15px;
-      color: var(--text-main);
-    }
-    .exams-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-    }
-    .exams-item {
-      background: rgba(8, 11, 20, 0.65);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .exams-item b {
-      color: var(--cyan-soft);
-    }
   </style>
 </head>
 <body>
@@ -781,14 +755,6 @@
 
       <div class="terminal" id="terminalBox"></div>
     </div>
-
-    <div class="exams-box" id="examsBox">
-      <h3 class="exams-title" id="examsTitle">&gt;_ الاختبارات</h3>
-      <div class="exams-grid">
-        <div class="exams-item" id="examGovPrice">&gt; سعر الحكومة: <b>30 جنيه</b></div>
-        <div class="exams-item" id="examLangPrice">&gt; سعر مدارس اللغات: <b>35 جنيه</b></div>
-      </div>
-    </div>
   </div>
 
   <script>
@@ -869,8 +835,17 @@
           tofas: "اختبارات TOFAS"
         },
         priceLabel: "> السعر المقدر للجلسة الحالية:",
-        priceGov: "30 جنيه",
-        priceLang: "35 جنيه",
+        prices: {
+          gov1: "30 جنيه",
+          lang1: "35 جنيه",
+          tech1: "30 جنيه",
+          gov2: "40 جنيه",
+          tofas: {
+            gov: "25 جنيه",
+            lang: "30 جنيه",
+            tech: "25 جنيه"
+          }
+        },
         subTitle: "> اختار لغة البرمجة لثانية ثانوي: بايثون ولا جافاسكربت؟",
         progs: { python: "بايثون", js: "جافاسكربت" },
         tofasTitle: "> اختار نوع اختبار TOFAS:",
@@ -906,10 +881,7 @@
         solverSentMsg: "تم إرسال طلب الحل للبيانات التالية:",
         copyText: "نسخ",
         copiedText: "تم النسخ",
-        sendNowText: "[ إرسال على واتساب الآن ]",
-        examsTitle: ">_ الاختبارات",
-        examGov: "> سعر الحكومة: <b>30 جنيه</b>",
-        examLang: "> سعر مدارس اللغات: <b>35 جنيه</b>"
+        sendNowText: "[ إرسال على واتساب الآن ]"
       },
       en: {
         dir: "ltr",
@@ -935,8 +907,17 @@
           tofas: "TOFAS Exams"
         },
         priceLabel: "> Estimated Price for Selected Session:",
-        priceGov: "30 EGP",
-        priceLang: "35 EGP",
+        prices: {
+          gov1: "30 EGP",
+          lang1: "35 EGP",
+          tech1: "30 EGP",
+          gov2: "40 EGP",
+          tofas: {
+            gov: "25 EGP",
+            lang: "30 EGP",
+            tech: "25 EGP"
+          }
+        },
         subTitle: "> Choose 2nd Year programming language: Python or JavaScript?",
         progs: { python: "Python", js: "JavaScript" },
         tofasTitle: "> Choose TOFAS exam type:",
@@ -972,10 +953,7 @@
         solverSentMsg: "Solution request submitted for:",
         copyText: "نسخ",
         copiedText: "تم النسخ",
-        sendNowText: "[ Send on WhatsApp Now ]",
-        examsTitle: ">_ Exams",
-        examGov: "> Public Schools Price: <b>30 EGP</b>",
-        examLang: "> Language Schools Price: <b>35 EGP</b>"
+        sendNowText: "[ Send on WhatsApp Now ]"
       }
     };
 
@@ -990,10 +968,10 @@
 
     function getCurrentPriceText() {
       const t = i18n[siteLang];
-      const isLanguage =
-        selectedTrackKey === "lang1" ||
-        (selectedTrackKey === "tofas" && selectedTofasKey === "lang");
-      return isLanguage ? t.priceLang : t.priceGov;
+      if (selectedTrackKey === "tofas") {
+        return t.prices.tofas[selectedTofasKey] || t.prices.tofas.gov;
+      }
+      return t.prices[selectedTrackKey] || t.prices.gov1;
     }
 
     function updatePriceDisplay() {
@@ -1169,9 +1147,6 @@
       document.getElementById("waBtn").textContent = t.waBtn;
       document.getElementById("screenBtn").textContent = t.screenBtn;
       solverBtn.textContent = t.solverBtn;
-      document.getElementById("examsTitle").textContent = t.examsTitle;
-      document.getElementById("examGovPrice").innerHTML = t.examGov;
-      document.getElementById("examLangPrice").innerHTML = t.examLang;
 
       document.querySelectorAll(".chip").forEach((chip) => {
         chip.textContent = t.tracks[chip.dataset.key];
