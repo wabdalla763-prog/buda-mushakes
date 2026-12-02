@@ -9,13 +9,13 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background-color: #010302;
+      background-color: #080c10;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(0, 255, 65, 0.11), transparent 55%),
-        linear-gradient(rgba(0, 255, 65, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 65, 0.035) 1px, transparent 1px);
+        radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.08), transparent 55%),
+        linear-gradient(rgba(52, 211, 153, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(52, 211, 153, 0.025) 1px, transparent 1px);
       background-size: 100% 100%, 24px 24px, 24px 24px;
-      color: #00ff41;
+      color: #6ee7b7;
       padding: 20px 14px;
       display: flex;
       justify-content: center;
@@ -29,7 +29,7 @@
       width: 100%;
       height: 100%;
       z-index: 0;
-      opacity: 0.22;
+      opacity: 0.1;
       pointer-events: none;
     }
 
@@ -39,8 +39,8 @@
       inset: 0;
       background: repeating-linear-gradient(
         to bottom,
-        rgba(0, 255, 65, 0.025) 0px,
-        rgba(0, 255, 65, 0.025) 1px,
+        rgba(110, 231, 183, 0.015) 0px,
+        rgba(110, 231, 183, 0.015) 1px,
         transparent 1px,
         transparent 4px
       );
@@ -51,7 +51,7 @@
     .gate-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(1, 4, 2, 0.96);
+      background: rgba(8, 12, 16, 0.95);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -62,37 +62,37 @@
     .gate-modal {
       width: 100%;
       max-width: 450px;
-      background: rgba(4, 12, 6, 0.97);
-      border: 1px solid #00ff41;
-      box-shadow: 0 0 28px rgba(0, 255, 65, 0.25);
+      background: rgba(14, 21, 28, 0.98);
+      border: 1px solid #34d399;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.14);
       border-radius: 12px;
       padding: 24px 20px;
       text-align: center;
     }
-    .gate-modal h2 { margin: 0 0 8px; color: #eaffef; font-size: 20px; }
-    .gate-modal p { margin: 0 0 18px; color: #74b884; font-size: 13px; line-height: 1.7; }
+    .gate-modal h2 { margin: 0 0 8px; color: #ecfdf5; font-size: 20px; }
+    .gate-modal p { margin: 0 0 18px; color: #94a3b8; font-size: 13px; line-height: 1.7; }
     .gate-btns { display: flex; gap: 10px; }
     .gate-stack { display: flex; flex-direction: column; gap: 10px; }
     .gate-btn {
       flex: 1;
       padding: 12px;
       border-radius: 8px;
-      border: 1px solid #00ff41;
-      background: rgba(0, 255, 65, 0.14);
-      color: #eaffef;
+      border: 1px solid #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      color: #ecfdf5;
       font-weight: bold;
       font-size: 14px;
       cursor: pointer;
       text-decoration: none;
       display: inline-block;
     }
-    .gate-btn:hover { background: #00ff41; color: #020503; }
+    .gate-btn:hover { background: #34d399; color: #080c10; }
     .gate-btn-primary {
       padding: 12px;
       border-radius: 8px;
-      border: 1px solid #00ff41;
-      background: #00ff41;
-      color: #020503;
+      border: 1px solid #34d399;
+      background: #34d399;
+      color: #080c10;
       font-weight: bold;
       font-size: 14px;
       cursor: pointer;
@@ -102,21 +102,21 @@
     .gate-btn-confirm {
       padding: 12px;
       border-radius: 8px;
-      border: 1px solid #22c55e;
-      background: rgba(34, 197, 94, 0.14);
-      color: #00ff41;
+      border: 1px solid #10b981;
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
       font-weight: bold;
       font-size: 14px;
       cursor: pointer;
       width: 100%;
     }
     .gate-btn-confirm:hover {
-      background: rgba(34, 197, 94, 0.28);
+      background: rgba(16, 185, 129, 0.24);
     }
     .gate-status {
       margin-top: 10px;
       font-size: 12px;
-      color: #86efac;
+      color: #a7f3d0;
     }
 
     .wrap {
@@ -129,9 +129,9 @@
       z-index: 2;
     }
     .topbar {
-      background: rgba(4, 12, 6, 0.9);
-      border: 1px solid #00ff41;
-      box-shadow: 0 0 18px rgba(0, 255, 65, 0.16);
+      background: rgba(14, 21, 28, 0.92);
+      border: 1px solid #234e40;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.08);
       border-radius: 10px;
       padding: 14px 18px;
       display: flex;
@@ -139,119 +139,144 @@
       align-items: center;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 18px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 18px; color: #ecfdf5; }
     .logo-box {
       width: 34px; height: 34px; border-radius: 6px;
-      background: #00ff41; color: #020503;
+      background: #34d399; color: #080c10;
       display: flex; align-items: center; justify-content: center; font-weight: bold;
-      box-shadow: 0 0 12px rgba(0, 255, 65, 0.5);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.25);
     }
     .top-actions { display: flex; align-items: center; gap: 8px; }
     .switch-lang {
-      background: #040d06;
-      border: 1px solid #00ff41;
-      color: #00ff41;
+      background: #0b1117;
+      border: 1px solid #2dd4bf;
+      color: #5eead4;
       padding: 5px 10px;
       border-radius: 4px;
       font-size: 12px;
       cursor: pointer;
     }
     .pill {
-      background: rgba(0, 255, 65, 0.1);
-      border: 1px solid #00aa2b;
-      color: #4ade80;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid #1f5c48;
+      color: #6ee7b7;
       padding: 5px 12px;
       border-radius: 4px;
       font-size: 12px;
       display: inline-block;
     }
     .hero, .card, .exams-box {
-      background: rgba(4, 11, 6, 0.9);
-      border: 1px solid #12481f;
-      box-shadow: 0 0 22px rgba(0, 255, 65, 0.06);
+      background: rgba(14, 21, 28, 0.92);
+      border: 1px solid #1e3a34;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.25);
       border-radius: 12px;
       padding: 20px;
     }
-    .hero h1 { margin: 10px 0; font-size: 22px; color: #eaffef; }
-    .hero h1 span { color: #00ff41; text-shadow: 0 0 10px rgba(0, 255, 65, 0.45); }
-    .hero p { margin: 0; color: #74b884; font-size: 13px; line-height: 1.7; }
+    .hero h1 { margin: 10px 0; font-size: 22px; color: #ecfdf5; }
+    .hero h1 span { color: #34d399; }
+    .hero p { margin: 0; color: #94a3b8; font-size: 13px; line-height: 1.7; }
     .card-head {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; border-bottom: 1px dashed #14532d; padding-bottom: 10px;
+      margin-bottom: 14px; border-bottom: 1px dashed #1f463d; padding-bottom: 10px;
     }
-    .card-head h2 { margin: 0; font-size: 17px; color: #eaffef; }
-    .step-badge { background: #052e16; border: 1px solid #00ff41; color: #00ff41; padding: 3px 10px; border-radius: 4px; font-size: 12px; }
+    .card-head h2 { margin: 0; font-size: 17px; color: #ecfdf5; }
+    .step-badge { background: #0d2922; border: 1px solid #2dd4bf; color: #5eead4; padding: 3px 10px; border-radius: 4px; font-size: 12px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip, .lang-chip, .tofas-chip {
-      background: #030a05; border: 1px dashed #166534; color: #86efac;
+      background: #0b1117; border: 1px dashed #234941; color: #a7f3d0;
       padding: 7px 14px; border-radius: 6px; font-size: 12px; cursor: pointer;
     }
     .chip.active, .lang-chip.active, .tofas-chip.active {
-      background: rgba(0, 255, 65, 0.16);
-      border: 1px solid #00ff41;
-      color: #fff;
-      box-shadow: 0 0 10px rgba(0, 255, 65, 0.18);
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid #34d399;
+      color: #ecfdf5;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.12);
     }
     .sub-box {
       display: none;
-      background: #020804;
-      border: 1px dashed #166534;
+      background: #0b1117;
+      border: 1px dashed #234941;
       border-radius: 8px;
       padding: 12px;
       margin-bottom: 14px;
     }
     .sub-box.show { display: block; }
-    .sub-title { font-size: 12px; color: #86efac; margin-bottom: 8px; }
+    .sub-title { font-size: 12px; color: #a7f3d0; margin-bottom: 8px; }
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; color: #86efac; margin-bottom: 6px; }
+    .field label { display: block; font-size: 12px; color: #a7f3d0; margin-bottom: 6px; }
     .field input {
-      width: 100%; background: #020603; border: 1px solid #166534; color: #00ff41;
+      width: 100%; background: #090e13; border: 1px solid #234941; color: #a7f3d0;
       padding: 11px 14px; border-radius: 8px; font-size: 14px; outline: none;
     }
-    .field input:focus { border-color: #00ff41; box-shadow: 0 0 8px rgba(0, 255, 65, 0.25); }
+    .field input:focus { border-color: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, 0.18); }
     .actions { display: flex; flex-direction: column; gap: 10px; }
     .wa-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .wa-row .btn-wa, .wa-row .btn-screen { flex: 1; min-width: 200px; }
     .btn-main {
-      width: 100%; border: 1px solid #00ff41; border-radius: 8px; padding: 12px;
-      font-size: 14px; font-weight: bold; color: #020503; cursor: pointer; background: #00ff41;
+      width: 100%; border: 1px solid #34d399; border-radius: 8px; padding: 12px;
+      font-size: 14px; font-weight: bold; color: #080c10; cursor: pointer; background: #34d399;
     }
+    .btn-main:hover { background: #6ee7b7; }
     .btn-wa {
-      width: 100%; border: 1px solid #22c55e; border-radius: 8px; padding: 12px;
-      font-size: 14px; font-weight: bold; color: #00ff41; cursor: pointer;
-      background: rgba(34, 197, 94, 0.12);
+      width: 100%; border: 1px solid #10b981; border-radius: 8px; padding: 12px;
+      font-size: 14px; font-weight: bold; color: #6ee7b7; cursor: pointer;
+      background: rgba(16, 185, 129, 0.12);
     }
+    .btn-wa:hover { background: rgba(16, 185, 129, 0.22); }
     .btn-screen {
-      width: 100%; border: 1px solid #00ff41; border-radius: 8px; padding: 12px;
-      font-size: 13px; font-weight: bold; color: #eaffef; cursor: pointer;
-      background: rgba(0, 255, 65, 0.08);
+      width: 100%; border: 1px solid #2dd4bf; border-radius: 8px; padding: 12px;
+      font-size: 13px; font-weight: bold; color: #ecfdf5; cursor: pointer;
+      background: rgba(45, 212, 191, 0.08);
     }
     .btn-screen:hover {
-      background: rgba(0, 255, 65, 0.2);
+      background: rgba(45, 212, 191, 0.16);
+    }
+    .approval-box {
+      display: none;
+      margin-top: 6px;
+      padding: 12px;
+      border: 1px dashed #2dd4bf;
+      border-radius: 8px;
+      background: #0b1117;
+    }
+    .approval-box.show {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-request {
+      width: 100%; border: 1px solid #10b981; border-radius: 8px; padding: 11px;
+      font-size: 13px; font-weight: bold; color: #6ee7b7; cursor: pointer;
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .btn-solver {
+      width: 100%; border: 1px solid #34d399; border-radius: 8px; padding: 12px;
+      font-size: 13px; font-weight: bold; color: #080c10; cursor: pointer;
+      background: #6ee7b7;
     }
     .terminal {
-      margin-top: 14px; background: #010402; border: 1px solid #00ff41;
-      border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.8; display: none; color: #4ade80;
+      margin-top: 14px; background: #090e13; border: 1px solid #2dd4bf;
+      border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.8; display: none; color: #a7f3d0;
     }
     .terminal.error {
-      border-color: #ef4444;
-      color: #fca5a5;
+      border-color: #f87171;
+      color: #fecaca;
     }
     .win-banner {
       margin-top: 8px;
       padding: 8px 10px;
-      border: 1px solid #00ff41;
-      background: rgba(0, 255, 65, 0.14);
-      color: #eaffef;
+      border: 1px solid #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      color: #ecfdf5;
       border-radius: 6px;
       font-weight: bold;
     }
     .cash-notice {
       padding: 12px;
-      border: 1px solid #00ff41;
-      background: rgba(0, 255, 65, 0.08);
+      border: 1px solid #2dd4bf;
+      background: rgba(45, 212, 191, 0.08);
       border-radius: 8px;
-      color: #eaffef;
+      color: #ecfdf5;
     }
     .cash-row {
       margin-top: 8px;
@@ -261,9 +286,9 @@
       flex-wrap: wrap;
     }
     .copy-link-btn {
-      background: rgba(0, 255, 65, 0.18);
-      border: 1px solid #00ff41;
-      color: #00ff41;
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid #34d399;
+      color: #6ee7b7;
       padding: 4px 12px;
       border-radius: 5px;
       font-size: 12px;
@@ -271,14 +296,14 @@
       cursor: pointer;
     }
     .copy-link-btn:hover, .send-after-copy-btn:hover {
-      background: #00ff41;
-      color: #020503;
+      background: #34d399;
+      color: #080c10;
     }
     .send-after-copy-btn {
       margin-top: 10px;
-      background: #00ff41;
-      border: 1px solid #00ff41;
-      color: #020503;
+      background: #34d399;
+      border: 1px solid #34d399;
+      color: #080c10;
       padding: 7px 14px;
       border-radius: 6px;
       font-size: 12px;
@@ -292,27 +317,27 @@
     .copy-feedback {
       margin-top: 6px;
       font-size: 12px;
-      color: #86efac;
+      color: #94a3b8;
       min-height: 18px;
     }
     .exams-box {
       border-style: dashed;
-      border-color: #166534;
+      border-color: #234941;
     }
     .exams-title {
       margin: 0 0 10px;
       font-size: 15px;
-      color: #eaffef;
+      color: #ecfdf5;
     }
     .exams-list {
       display: flex;
       flex-direction: column;
       gap: 6px;
       font-size: 13px;
-      color: #86efac;
+      color: #94a3b8;
     }
     .exams-item b {
-      color: #00ff41;
+      color: #6ee7b7;
     }
   </style>
 </head>
@@ -411,6 +436,15 @@
           <button class="btn-wa" type="button" id="waBtn">[ إرسال التفاصيل على واتساب ]</button>
           <button class="btn-screen" type="button" id="screenBtn">[ إرسال سكرين التحويل ]</button>
         </div>
+
+        <div class="approval-box" id="approvalBox">
+          <button class="btn-request" type="button" id="requestApprovalBtn">[ طلب كود الدخول بعد إرسال السكرين ]</button>
+          <div class="field" style="margin-bottom: 0;">
+            <label for="approvalCodeInput" id="approvalCodeLabel">&gt; أدخل كود الدخول لمرة واحدة الذي أرسله لك 3MK_Shedid:</label>
+            <input type="text" id="approvalCodeInput" placeholder="مثال: 3MK-918472" />
+          </div>
+          <button class="btn-solver" type="button" id="solverBtn">[ تأكيد الكود وفتح الحل ]</button>
+        </div>
       </div>
 
       <div class="terminal" id="terminalBox"></div>
@@ -430,9 +464,24 @@
     const DEMO_WHATSAPP_NUMBER = "201224183343";
     const SCREENSHOT_WHATSAPP_NUMBER = "201224183343";
     const ORANGE_CASH_NUMBER = "01224183343";
+    const SOLVER_URL = atob("aHR0cHM6Ly9xdXJlb3NvbHZlci5uZXQv");
     const SECRET_WIN_CODE = "77";
     const MAX_WINNERS = 2;
     const WIN_COUNT_STORAGE_KEY = "3mk_shedid_code77_discount20_winners_v1";
+    const USED_CODES_STORAGE_KEY = "3mk_shedid_used_single_codes_v1";
+
+    const SINGLE_USE_CODES = [
+      "3MK-918472",
+      "3MK-504819",
+      "3MK-736291",
+      "3MK-284910",
+      "3MK-651938",
+      "3MK-829104",
+      "3MK-419283",
+      "3MK-950182",
+      "3MK-372819",
+      "3MK-604917"
+    ];
 
     const joinLinkEl = document.getElementById("joinChannelLink");
     joinLinkEl.href = WHATSAPP_CHANNEL_URL;
@@ -452,24 +501,42 @@
     }
 
     function drawMatrix() {
-      ctx.fillStyle = "rgba(1, 3, 2, 0.08)";
+      ctx.fillStyle = "rgba(8, 12, 16, 0.12)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#00ff41";
+      ctx.fillStyle = "#34d399";
       ctx.font = `${fontSize}px monospace`;
 
       for (let i = 0; i < drops.length; i++) {
         const text = glyphs[Math.floor(Math.random() * glyphs.length)];
         ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.98) {
           drops[i] = 0;
         }
-        drops[i] += 0.65;
+        drops[i] += 0.55;
       }
     }
 
     initMatrix();
     window.addEventListener("resize", initMatrix);
-    setInterval(drawMatrix, 45);
+    setInterval(drawMatrix, 55);
+
+    function getUsedCodes() {
+      try {
+        const raw = localStorage.getItem(USED_CODES_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function markCodeAsUsed(code) {
+      const used = getUsedCodes();
+      if (!used.includes(code)) {
+        used.push(code);
+        localStorage.setItem(USED_CODES_STORAGE_KEY, JSON.stringify(used));
+      }
+    }
 
     let siteLang = "ar";
     let channelClicked = false;
@@ -479,6 +546,7 @@
     let lastCode = "3MK-102938";
     let wonFreeSolution = false;
     let cashNumberCopied = false;
+    let screenshotSent = false;
 
     const i18n = {
       ar: {
@@ -514,6 +582,14 @@
         startBtn: "[ تجهيز بيانات الجلسة ]",
         waBtn: "[ إرسال التفاصيل على واتساب ]",
         screenBtn: "[ إرسال سكرين التحويل ]",
+        requestApprovalBtn: "[ طلب كود الدخول بعد إرسال السكرين ]",
+        approvalCodeLabel: "> أدخل كود الدخول لمرة واحدة الذي أرسله لك 3MK_Shedid:",
+        approvalCodePh: "مثال: 3MK-918472",
+        solverBtn: "[ تأكيد الكود وفتح الحل ]",
+        reqGreet: "طلب كود دخول لمرة واحدة بعد إرسال السكرين:",
+        requestSentMsg: "تم إرسال طلبك على واتساب. انتظر إرسال كود الدخول لمرة واحدة من 3MK_Shedid بعد تأكيد التحويل.",
+        codeAlreadyUsed: "هذا الكود مستخدم من قبل ولا يعمل إلا لمرة واحدة فقط!",
+        badApproval: "الكود غير صحيح! راجع 3MK_Shedid بعد تأكيد التحويل.",
         noPass: "لم يُدخل رمز",
         outTrack: "المسار",
         outProg: "لغة البرمجة",
@@ -529,6 +605,7 @@
         waWinLine: "العرض: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
         payCashMsg: "يرجى دفع الكاش",
         mustCopyFirst: "لا يمكن إرسال أي شيء على واتساب قبل نسخ الرقم أولاً!",
+        solverSentMsg: "تم تفعيل الكود لمرة واحدة وفتح الحل للبيانات التالية:",
         copyText: "نسخ",
         copiedText: "تم النسخ",
         sendNowText: "[ إرسال على واتساب الآن ]",
@@ -569,6 +646,14 @@
         startBtn: "[ Prepare Session Data ]",
         waBtn: "[ Send Details on WhatsApp ]",
         screenBtn: "[ Send Transfer Screenshot ]",
+        requestApprovalBtn: "[ Request One-Time Code After Screenshot ]",
+        approvalCodeLabel: "> Enter the one-time access code sent by 3MK_Shedid:",
+        approvalCodePh: "Example: 3MK-918472",
+        solverBtn: "[ Verify Code & Open Solution ]",
+        reqGreet: "One-time access code request after sending screenshot:",
+        requestSentMsg: "Your request was sent on WhatsApp. Wait for your one-time code from 3MK_Shedid after payment check.",
+        codeAlreadyUsed: "This code has already been used and is valid for one use only!",
+        badApproval: "Invalid code! Contact 3MK_Shedid after payment verification.",
         noPass: "Not entered",
         outTrack: "Track",
         outProg: "Language",
@@ -584,6 +669,7 @@
         waWinLine: "Offer: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
         payCashMsg: "يرجى دفع الكاش",
         mustCopyFirst: "Cannot send anything on WhatsApp until you copy the number first!",
+        solverSentMsg: "One-time code activated and solution opened for:",
         copyText: "نسخ",
         copiedText: "تم النسخ",
         sendNowText: "[ Send on WhatsApp Now ]",
@@ -598,6 +684,10 @@
     const terminalBox = document.getElementById("terminalBox");
     const accInput = document.getElementById("accInput");
     const passInput = document.getElementById("passInput");
+    const approvalBox = document.getElementById("approvalBox");
+    const approvalCodeInput = document.getElementById("approvalCodeInput");
+    const requestApprovalBtn = document.getElementById("requestApprovalBtn");
+    const solverBtn = document.getElementById("solverBtn");
     const arabicRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
 
     function showArabicError() {
@@ -744,6 +834,10 @@
       document.getElementById("startBtn").textContent = t.startBtn;
       document.getElementById("waBtn").textContent = t.waBtn;
       document.getElementById("screenBtn").textContent = t.screenBtn;
+      requestApprovalBtn.textContent = t.requestApprovalBtn;
+      document.getElementById("approvalCodeLabel").textContent = t.approvalCodeLabel;
+      approvalCodeInput.placeholder = t.approvalCodePh;
+      solverBtn.textContent = t.solverBtn;
       document.getElementById("examsTitle").textContent = t.examsTitle;
       document.getElementById("examGovPrice").innerHTML = t.examGov;
       document.getElementById("examLangPrice").innerHTML = t.examLang;
@@ -876,7 +970,66 @@
       const tofasLabel = t.tofasTypes[selectedTofasKey];
       const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
       const msg = encodeURIComponent(`${t.screenGreet}\n${t.outTrack}: ${trackLabel}${tofasPart}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`);
+      screenshotSent = true;
+      approvalBox.classList.add("show");
       window.open(`https://wa.me/${SCREENSHOT_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    });
+
+    requestApprovalBtn.addEventListener("click", () => {
+      if (!screenshotSent) return;
+      const t = i18n[siteLang];
+      const user = accInput.value.trim() || "guest_session";
+      const trackLabel = t.tracks[selectedTrackKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
+
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `&gt; <b>${t.requestSentMsg}</b>`;
+
+      const reqMsg = encodeURIComponent(
+        `${t.reqGreet}\n${t.outTrack}: ${trackLabel}${tofasPart}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`
+      );
+      window.open(`https://wa.me/${SCREENSHOT_WHATSAPP_NUMBER}?text=${reqMsg}`, "_blank");
+    });
+
+    solverBtn.addEventListener("click", () => {
+      const t = i18n[siteLang];
+      if (!screenshotSent) return;
+      const enteredApproval = approvalCodeInput.value.trim().toUpperCase();
+      const usedCodes = getUsedCodes();
+
+      if (!SINGLE_USE_CODES.includes(enteredApproval)) {
+        terminalBox.classList.add("error");
+        terminalBox.style.display = "block";
+        terminalBox.innerHTML = `&gt; ${t.badApproval}`;
+        return;
+      }
+
+      if (usedCodes.includes(enteredApproval)) {
+        terminalBox.classList.add("error");
+        terminalBox.style.display = "block";
+        terminalBox.innerHTML = `&gt; ${t.codeAlreadyUsed}`;
+        return;
+      }
+
+      markCodeAsUsed(enteredApproval);
+      approvalCodeInput.value = "";
+
+      const user = accInput.value.trim() || "guest_session";
+      const trackLabel = t.tracks[selectedTrackKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const extraInfo = selectedTrackKey === "tofas" ? ` (${tofasLabel})` : "";
+
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `
+        &gt; <b>${t.solverSentMsg}</b><br>
+        &gt; ${t.outTrack}: <b>${trackLabel}${extraInfo}</b><br>
+        &gt; ${t.outUser}: <b>${user}</b><br>
+        &gt; ${t.outCode}: <b>${lastCode}</b>
+      `;
+      window.open(SOLVER_URL, "_blank", "noopener,noreferrer");
     });
   </script>
 </body>
