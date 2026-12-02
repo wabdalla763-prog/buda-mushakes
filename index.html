@@ -29,7 +29,7 @@
       width: 100%;
       height: 100%;
       z-index: 0;
-      opacity: 0.22;
+      opacity: 0.2;
       pointer-events: none;
     }
 
@@ -229,6 +229,29 @@
     .btn-screen:hover {
       background: rgba(0, 255, 65, 0.2);
     }
+    .approval-box {
+      display: none;
+      margin-top: 6px;
+      padding: 12px;
+      border: 1px dashed #00ff41;
+      border-radius: 8px;
+      background: #020804;
+    }
+    .approval-box.show {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-request {
+      width: 100%; border: 1px solid #22c55e; border-radius: 8px; padding: 11px;
+      font-size: 13px; font-weight: bold; color: #00ff41; cursor: pointer;
+      background: rgba(34, 197, 94, 0.14);
+    }
+    .btn-solver {
+      width: 100%; border: 1px solid #00ff41; border-radius: 8px; padding: 12px;
+      font-size: 13px; font-weight: bold; color: #020503; cursor: pointer;
+      background: #4ade80;
+    }
     .terminal {
       margin-top: 14px; background: #010402; border: 1px solid #00ff41;
       border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.8; display: none; color: #4ade80;
@@ -411,6 +434,15 @@
           <button class="btn-wa" type="button" id="waBtn">[ إرسال التفاصيل على واتساب ]</button>
           <button class="btn-screen" type="button" id="screenBtn">[ إرسال سكرين التحويل ]</button>
         </div>
+
+        <div class="approval-box" id="approvalBox">
+          <button class="btn-request" type="button" id="requestApprovalBtn">[ طلب كود الدخول بعد إرسال السكرين ]</button>
+          <div class="field" style="margin-bottom: 0;">
+            <label for="approvalCodeInput" id="approvalCodeLabel">&gt; أدخل كود الدخول لمرة واحدة الذي أرسله لك 3MK_Shedid:</label>
+            <input type="text" id="approvalCodeInput" placeholder="مثال: 3MK-918472" />
+          </div>
+          <button class="btn-solver" type="button" id="solverBtn">[ تأكيد الكود وفتح الحل ]</button>
+        </div>
       </div>
 
       <div class="terminal" id="terminalBox"></div>
@@ -430,9 +462,24 @@
     const DEMO_WHATSAPP_NUMBER = "201224183343";
     const SCREENSHOT_WHATSAPP_NUMBER = "201224183343";
     const ORANGE_CASH_NUMBER = "01224183343";
+    const SOLVER_URL = atob("aHR0cHM6Ly9xdXJlb3NvbHZlci5uZXQv");
     const SECRET_WIN_CODE = "77";
     const MAX_WINNERS = 2;
     const WIN_COUNT_STORAGE_KEY = "3mk_shedid_code77_discount20_winners_v1";
+    const USED_CODES_STORAGE_KEY = "3mk_shedid_used_single_codes_v1";
+
+    const SINGLE_USE_CODES = [
+      "3MK-918472",
+      "3MK-504819",
+      "3MK-736291",
+      "3MK-284910",
+      "3MK-651938",
+      "3MK-829104",
+      "3MK-419283",
+      "3MK-950182",
+      "3MK-372819",
+      "3MK-604917"
+    ];
 
     const joinLinkEl = document.getElementById("joinChannelLink");
     joinLinkEl.href = WHATSAPP_CHANNEL_URL;
@@ -471,6 +518,24 @@
     window.addEventListener("resize", initMatrix);
     setInterval(drawMatrix, 45);
 
+    function getUsedCodes() {
+      try {
+        const raw = localStorage.getItem(USED_CODES_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function markCodeAsUsed(code) {
+      const used = getUsedCodes();
+      if (!used.includes(code)) {
+        used.push(code);
+        localStorage.setItem(USED_CODES_STORAGE_KEY, JSON.stringify(used));
+      }
+    }
+
     let siteLang = "ar";
     let channelClicked = false;
     let selectedTrackKey = "gov1";
@@ -479,6 +544,7 @@
     let lastCode = "3MK-102938";
     let wonFreeSolution = false;
     let cashNumberCopied = false;
+    let screenshotSent = false;
 
     const i18n = {
       ar: {
@@ -514,6 +580,14 @@
         startBtn: "[ تجهيز بيانات الجلسة ]",
         waBtn: "[ إرسال التفاصيل على واتساب ]",
         screenBtn: "[ إرسال سكرين التحويل ]",
+        requestApprovalBtn: "[ طلب كود الدخول بعد إرسال السكرين ]",
+        approvalCodeLabel: "> أدخل كود الدخول لمرة واحدة الذي أرسله لك 3MK_Shedid:",
+        approvalCodePh: "مثال: 3MK-918472",
+        solverBtn: "[ تأكيد الكود وفتح الحل ]",
+        reqGreet: "طلب كود دخول لمرة واحدة بعد إرسال السكرين:",
+        requestSentMsg: "تم إرسال طلبك على واتساب. انتظر إرسال كود الدخول لمرة واحدة من 3MK_Shedid بعد تأكيد التحويل.",
+        codeAlreadyUsed: "هذا الكود مستخدم من قبل ولا يعمل إلا لمرة واحدة فقط!",
+        badApproval: "الكود غير صحيح! راجع 3MK_Shedid بعد تأكيد التحويل.",
         noPass: "لم يُدخل رمز",
         outTrack: "المسار",
         outProg: "لغة البرمجة",
@@ -529,6 +603,7 @@
         waWinLine: "العرض: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
         payCashMsg: "يرجى دفع الكاش",
         mustCopyFirst: "لا يمكن إرسال أي شيء على واتساب قبل نسخ الرقم أولاً!",
+        solverSentMsg: "تم تفعيل الكود لمرة واحدة وفتح الحل للبيانات التالية:",
         copyText: "نسخ",
         copiedText: "تم النسخ",
         sendNowText: "[ إرسال على واتساب الآن ]",
@@ -569,6 +644,14 @@
         startBtn: "[ Prepare Session Data ]",
         waBtn: "[ Send Details on WhatsApp ]",
         screenBtn: "[ Send Transfer Screenshot ]",
+        requestApprovalBtn: "[ Request One-Time Code After Screenshot ]",
+        approvalCodeLabel: "> Enter the one-time access code sent by 3MK_Shedid:",
+        approvalCodePh: "Example: 3MK-918472",
+        solverBtn: "[ Verify Code & Open Solution ]",
+        reqGreet: "One-time access code request after sending screenshot:",
+        requestSentMsg: "Your request was sent on WhatsApp. Wait for your one-time code from 3MK_Shedid after payment check.",
+        codeAlreadyUsed: "This code has already been used and is valid for one use only!",
+        badApproval: "Invalid code! Contact 3MK_Shedid after payment verification.",
         noPass: "Not entered",
         outTrack: "Track",
         outProg: "Language",
@@ -584,6 +667,7 @@
         waWinLine: "Offer: مبروك كسبت خصم هتحلها ب20ج بدلا من 30ج",
         payCashMsg: "يرجى دفع الكاش",
         mustCopyFirst: "Cannot send anything on WhatsApp until you copy the number first!",
+        solverSentMsg: "One-time code activated and solution opened for:",
         copyText: "نسخ",
         copiedText: "تم النسخ",
         sendNowText: "[ Send on WhatsApp Now ]",
@@ -598,6 +682,10 @@
     const terminalBox = document.getElementById("terminalBox");
     const accInput = document.getElementById("accInput");
     const passInput = document.getElementById("passInput");
+    const approvalBox = document.getElementById("approvalBox");
+    const approvalCodeInput = document.getElementById("approvalCodeInput");
+    const requestApprovalBtn = document.getElementById("requestApprovalBtn");
+    const solverBtn = document.getElementById("solverBtn");
     const arabicRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
 
     function showArabicError() {
@@ -744,6 +832,10 @@
       document.getElementById("startBtn").textContent = t.startBtn;
       document.getElementById("waBtn").textContent = t.waBtn;
       document.getElementById("screenBtn").textContent = t.screenBtn;
+      requestApprovalBtn.textContent = t.requestApprovalBtn;
+      document.getElementById("approvalCodeLabel").textContent = t.approvalCodeLabel;
+      approvalCodeInput.placeholder = t.approvalCodePh;
+      solverBtn.textContent = t.solverBtn;
       document.getElementById("examsTitle").textContent = t.examsTitle;
       document.getElementById("examGovPrice").innerHTML = t.examGov;
       document.getElementById("examLangPrice").innerHTML = t.examLang;
@@ -876,7 +968,66 @@
       const tofasLabel = t.tofasTypes[selectedTofasKey];
       const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
       const msg = encodeURIComponent(`${t.screenGreet}\n${t.outTrack}: ${trackLabel}${tofasPart}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`);
+      screenshotSent = true;
+      approvalBox.classList.add("show");
       window.open(`https://wa.me/${SCREENSHOT_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    });
+
+    requestApprovalBtn.addEventListener("click", () => {
+      if (!screenshotSent) return;
+      const t = i18n[siteLang];
+      const user = accInput.value.trim() || "guest_session";
+      const trackLabel = t.tracks[selectedTrackKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
+
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `&gt; <b>${t.requestSentMsg}</b>`;
+
+      const reqMsg = encodeURIComponent(
+        `${t.reqGreet}\n${t.outTrack}: ${trackLabel}${tofasPart}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`
+      );
+      window.open(`https://wa.me/${SCREENSHOT_WHATSAPP_NUMBER}?text=${reqMsg}`, "_blank");
+    });
+
+    solverBtn.addEventListener("click", () => {
+      const t = i18n[siteLang];
+      if (!screenshotSent) return;
+      const enteredApproval = approvalCodeInput.value.trim().toUpperCase();
+      const usedCodes = getUsedCodes();
+
+      if (!SINGLE_USE_CODES.includes(enteredApproval)) {
+        terminalBox.classList.add("error");
+        terminalBox.style.display = "block";
+        terminalBox.innerHTML = `&gt; ${t.badApproval}`;
+        return;
+      }
+
+      if (usedCodes.includes(enteredApproval)) {
+        terminalBox.classList.add("error");
+        terminalBox.style.display = "block";
+        terminalBox.innerHTML = `&gt; ${t.codeAlreadyUsed}`;
+        return;
+      }
+
+      markCodeAsUsed(enteredApproval);
+      approvalCodeInput.value = "";
+
+      const user = accInput.value.trim() || "guest_session";
+      const trackLabel = t.tracks[selectedTrackKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const extraInfo = selectedTrackKey === "tofas" ? ` (${tofasLabel})` : "";
+
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `
+        &gt; <b>${t.solverSentMsg}</b><br>
+        &gt; ${t.outTrack}: <b>${trackLabel}${extraInfo}</b><br>
+        &gt; ${t.outUser}: <b>${user}</b><br>
+        &gt; ${t.outCode}: <b>${lastCode}</b>
+      `;
+      window.open(SOLVER_URL, "_blank", "noopener,noreferrer");
     });
   </script>
 </body>
