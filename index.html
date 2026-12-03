@@ -105,86 +105,6 @@
       z-index: 1;
     }
 
-    .gate-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 7, 14, 0.88);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-    .gate-overlay.hidden { display: none; }
-
-    .gate-modal {
-      width: 100%;
-      max-width: 450px;
-      background: var(--card-grad);
-      border: 1px solid var(--border-accent);
-      box-shadow: var(--shadow-card);
-      border-radius: 14px;
-      padding: 26px 22px;
-      text-align: center;
-    }
-    .gate-modal h2 {
-      margin: 0 0 10px;
-      color: var(--text-main);
-      font-size: 20px;
-    }
-    .gate-modal p {
-      margin: 0 0 20px;
-      color: var(--text-muted);
-      font-size: 13px;
-      line-height: 1.75;
-    }
-    .gate-btns { display: flex; gap: 10px; }
-    .gate-stack { display: flex; flex-direction: column; gap: 10px; }
-    .gate-btn {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border-accent);
-      background: rgba(139, 92, 246, 0.14);
-      color: var(--text-main);
-      font-weight: bold;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .gate-btn:hover {
-      background: var(--violet);
-      color: #ffffff;
-    }
-    .gate-btn-primary {
-      padding: 12px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--cyan);
-      background: linear-gradient(90deg, #22d3ee, #38bdf8);
-      color: #05070e;
-      font-weight: bold;
-      font-size: 14px;
-      text-decoration: none;
-      display: block;
-    }
-    .gate-btn-confirm {
-      padding: 12px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-weight: bold;
-      font-size: 13.5px;
-      cursor: pointer;
-      width: 100%;
-    }
-    .gate-status {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--cyan-soft);
-    }
-
     .wrap {
       width: 100%;
       max-width: 740px;
@@ -378,10 +298,34 @@
       color: var(--cyan-soft);
     }
     .hero p {
-      margin: 0;
+      margin: 0 0 12px;
       color: var(--text-muted);
       font-size: 13px;
       line-height: 1.75;
+    }
+
+    .quick-cash-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg-input);
+      border: 1px solid var(--border-accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+    }
+    .quick-cash-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+    }
+    .quick-cash-info b {
+      color: var(--cyan-soft);
+      font-size: 13.5px;
     }
 
     .card-head {
@@ -529,6 +473,11 @@
       border-color: var(--cyan);
       box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
     }
+    .field-hint {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
 
     .actions {
       display: flex;
@@ -633,10 +582,9 @@
       box-shadow: 0 6px 18px rgba(34, 211, 238, 0.2);
       transition: all 0.2s ease;
     }
-    .btn-solver:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      box-shadow: none;
+    .btn-solver:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
 
     .terminal {
@@ -652,14 +600,6 @@
     }
     .terminal b {
       color: var(--cyan-soft);
-    }
-    .terminal.error {
-      border-color: rgba(251, 113, 133, 0.7);
-      background: rgba(127, 29, 29, 0.14);
-      color: #e11d48;
-    }
-    [data-theme="dark"] .terminal.error {
-      color: #fecdd3;
     }
 
     .summary-actions {
@@ -681,20 +621,6 @@
       font-size: 12.5px;
     }
 
-    .cash-notice {
-      padding: 13px;
-      border: 1px solid var(--border-accent);
-      background: rgba(139, 92, 246, 0.1);
-      border-radius: 9px;
-      color: var(--text-main);
-    }
-    .cash-row {
-      margin-top: 9px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
     .copy-link-btn {
       background: rgba(34, 211, 238, 0.15);
       border: 1px solid var(--border-cyan);
@@ -705,62 +631,14 @@
       font-weight: bold;
       cursor: pointer;
     }
-    .copy-link-btn:hover, .send-after-copy-btn:hover {
+    .copy-link-btn:hover {
       background: var(--cyan);
       color: #05070e;
-    }
-    .send-after-copy-btn {
-      margin-top: 11px;
-      background: var(--violet);
-      border: 1px solid var(--violet-bright);
-      color: #ffffff;
-      padding: 8px 15px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .send-after-copy-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-    .copy-feedback {
-      margin-top: 7px;
-      font-size: 12px;
-      color: var(--violet-bright);
-      min-height: 18px;
     }
   </style>
 </head>
 <body>
   <canvas id="matrixBg"></canvas>
-
-  <div class="gate-overlay" id="langOverlay">
-    <div class="gate-modal">
-      <h2>اختر اللغة // Choose Language</h2>
-      <p>حدد لغة عرض الواجهة للمتابعة<br>Select interface language to continue</p>
-      <div class="gate-btns">
-        <button type="button" class="gate-btn" onclick="chooseInitialLang('ar')">العربية</button>
-        <button type="button" class="gate-btn" onclick="chooseInitialLang('en')">English</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="gate-overlay hidden" id="channelOverlay">
-    <div class="gate-modal">
-      <h2 id="gateTitle">مطلوب الانضمام لجروب الواتساب</h2>
-      <p id="gateDesc">لا يمكنك فتح الواجهة إلا بعد الانضمام لجروب 3MK_Shedid على واتساب أولاً.</p>
-      <div class="gate-stack">
-        <a id="joinChannelLink" href="https://chat.whatsapp.com/Dx6QJfeFaJYH2DixWXYrhm?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="gate-btn-primary" onclick="markChannelClicked()">
-          [ الانضمام إلى جروب الواتساب ]
-        </a>
-        <button type="button" id="confirmJoinBtn" class="gate-btn-confirm" onclick="unlockTerminal()">
-          [ لقد انضممت // فتح التيرمنال ]
-        </button>
-      </div>
-      <div class="gate-status" id="gateStatus">لو منضم بالفعل اضغط على "لقد انضممت" للدخول فوراً.</div>
-    </div>
-  </div>
 
   <div class="wrap">
     <div class="topbar">
@@ -781,12 +659,12 @@
     <div class="how-card">
       <div class="how-head">
         <h2 id="howTitle">إزاي بيشتغل؟</h2>
-        <span class="pill" id="howBadge">ONLINE // 24/7</span>
+        <span class="pill" id="howBadge">سهل وسريع</span>
       </div>
       <div class="stats-row">
         <div class="stat-box">
           <strong>4</strong>
-          <span id="stat1Text">خطوات وبس</span>
+          <span id="stat1Text">خطوات سهلة</span>
         </div>
         <div class="stat-box">
           <strong>+42</strong>
@@ -794,21 +672,29 @@
         </div>
         <div class="stat-box">
           <strong>100%</strong>
-          <span id="stat3Text">سريع ومباشر</span>
+          <span id="stat3Text">تواصل مباشر</span>
         </div>
       </div>
       <div class="steps-list">
         <div class="step-item"><span class="step-num">01</span><span id="step1Text">اختار المسار ونوع مدرستك: حكومي، لغات، فني، أو TOFAS</span></div>
-        <div class="step-item"><span class="step-num">02</span><span id="step2Text">راجع السعر التلقائي المناسب لمسارك المختار</span></div>
-        <div class="step-item"><span class="step-num">03</span><span id="step3Text">اكتب معرف الجلسة وكلمة السر التجريبية</span></div>
-        <div class="step-item"><span class="step-num">04</span><span id="step4Text">حوّل الكاش وابعت السكرين لتفعيل طلب الحل فوراً</span></div>
+        <div class="step-item"><span class="step-num">02</span><span id="step2Text">شوف السعر الظاهر تلقائياً لمسارك المختار</span></div>
+        <div class="step-item"><span class="step-num">03</span><span id="step3Text">اكتب الكود أو الباسورد (أو اضغط إرسال مباشرة لو مستعجل)</span></div>
+        <div class="step-item"><span class="step-num">04</span><span id="step4Text">حوّل على أورانج كاش، ابعت السكرين، واطلب الحل فوراً</span></div>
       </div>
     </div>
 
     <div class="hero">
       <div class="pill" id="welcomePill">[ مرحباً بك في 3MK_Shedid ]</div>
       <h1 id="heroHeading">واجهة الجلسات. <span>تحكم سريع.</span> وتواصل مباشر.</h1>
-      <p id="heroDesc">&gt; اختر المسار، اكتب معرف الجلسة ورمزها التجريبي، وجهّز رسالة واتساب بضغطة واحدة.</p>
+      <p id="heroDesc">&gt; اختار المسار، اكتب بياناتك ببساطة، وابعت على واتساب في خطوة واحدة.</p>
+
+      <div class="quick-cash-bar">
+        <div class="quick-cash-info">
+          <span id="quickCashLabel">&gt; رقم أورانج كاش للتحويل:</span>
+          <b dir="ltr">01224183343</b>
+        </div>
+        <button type="button" class="copy-link-btn" id="quickCopyCashBtn">نسخ الرقم</button>
+      </div>
     </div>
 
     <div class="card">
@@ -853,12 +739,14 @@
       <div class="inputs-grid">
         <div class="field" style="margin-bottom: 0;">
           <label for="accInput" id="accLabel">&gt; معرف الجلسة أو الكود:</label>
-          <input type="text" id="accInput" placeholder="مثال: 3mk_shedid_01" />
+          <input type="text" id="accInput" placeholder="مثال: student_code_01" />
+          <div class="field-hint" id="accHint">اختياري — لو سبته فاضي هنجهّز كود تجريبي تلقائي</div>
         </div>
 
         <div class="field" style="margin-bottom: 0;">
           <label for="passInput" id="passLabel">&gt; رمز الجلسة / باسورد تجريبي:</label>
-          <input type="password" id="passInput" placeholder="مثال: demo_pass_123" />
+          <input type="text" id="passInput" placeholder="مثال: pass_123" />
+          <div class="field-hint" id="passHint">اختياري — اكتب أي رمز أو باسورد للجلسة</div>
         </div>
       </div>
 
@@ -871,7 +759,7 @@
           <button class="btn-wa" type="button" id="waBtn">[ إرسال التفاصيل على واتساب ]</button>
           <button class="btn-screen" type="button" id="screenBtn">[ إرسال سكرين التحويل ]</button>
         </div>
-        <button class="btn-solver" type="button" id="solverBtn" disabled>[ طلب الحل بعد إرسال السكرين ]</button>
+        <button class="btn-solver" type="button" id="solverBtn">[ طلب الحل بعد إرسال السكرين ]</button>
       </div>
 
       <div class="terminal" id="terminalBox"></div>
@@ -879,23 +767,17 @@
   </div>
 
   <script>
-    const WHATSAPP_CHANNEL_URL = "https://chat.whatsapp.com/Dx6QJfeFaJYH2DixWXYrhm?s=cl&p=a&iam=2";
     const DEMO_WHATSAPP_NUMBER = "201224183343";
     const SCREENSHOT_WHATSAPP_NUMBER = "201224183343";
     const ORANGE_CASH_NUMBER = "01224183343";
     const SOLVER_URL = atob("aHR0cHM6Ly9xdXJlb3NvbHZlci5uZXQv");
 
-    document.getElementById("joinChannelLink").href = WHATSAPP_CHANNEL_URL;
-
     let currentTheme = localStorage.getItem("3mk_theme") || "dark";
     let siteLang = "ar";
-    let channelClicked = false;
     let selectedTrackKey = "gov1";
     let selectedProgKey = "python";
     let selectedTofasKey = "gov";
     let lastCode = "3MK-102938";
-    let cashNumberCopied = false;
-    let screenshotSent = false;
 
     const canvas = document.getElementById("matrixBg");
     const ctx = canvas.getContext("2d");
@@ -941,22 +823,18 @@
         themeToDark: "ليلي",
         livePill: "مباشر",
         howTitle: "إزاي بيشتغل؟",
-        stat1: "خطوات وبس",
+        howBadge: "سهل وسريع",
+        stat1: "خطوات سهلة",
         stat2: "فصل وتدريب",
-        stat3: "سريع ومباشر",
+        stat3: "تواصل مباشر",
         step1: "اختار المسار ونوع مدرستك: حكومي، لغات، فني، أو TOFAS",
-        step2: "راجع السعر التلقائي المناسب لمسارك المختار",
-        step3: "اكتب معرف الجلسة وكلمة السر التجريبية",
-        step4: "حوّل الكاش وابعت السكرين لتفعيل طلب الحل فوراً",
-        gateTitle: "مطلوب الانضمام لجروب الواتساب",
-        gateDesc: "لا يمكنك فتح الواجهة إلا بعد الانضمام لجروب 3MK_Shedid على واتساب أولاً.",
-        joinBtn: "[ الانضمام إلى جروب الواتساب ]",
-        confirmBtn: "[ لقد انضممت // فتح التيرمنال ]",
-        statusLocked: "لو منضم بالفعل اضغط على \"لقد انضممت\" للدخول فوراً.",
-        statusReady: "تم فتح رابط الجروب. اضغط على زر التأكيد لدخول التيرمنال.",
+        step2: "شوف السعر الظاهر تلقائياً لمسارك المختار",
+        step3: "اكتب الكود أو الباسورد (أو اضغط إرسال مباشرة لو مستعجل)",
+        step4: "حوّل على أورانج كاش، ابعت السكرين، واطلب الحل فوراً",
         welcome: "[ مرحباً بك في 3MK_Shedid ]",
         heroHtml: "واجهة الجلسات. <span>تحكم سريع.</span> وتواصل مباشر.",
-        heroDesc: "> اختر المسار، اكتب معرف الجلسة ورمزها التجريبي، وجهّز رسالة واتساب بضغطة واحدة.",
+        heroDesc: "> اختار المسار، اكتب بياناتك ببساطة، وابعت على واتساب في خطوة واحدة.",
+        quickCashLabel: "> رقم أورانج كاش للتحويل:",
         cardHead: ">_ إعداد الجلسة والتواصل",
         trackSectionLabel: "> 01 // تحديد المسار والتسعير",
         tracks: {
@@ -983,16 +861,17 @@
         tofasTitle: "> اختار نوع اختبار TOFAS:",
         tofasTypes: { gov: "حكومي", lang: "لغات", tech: "فني" },
         accLabel: "> معرف الجلسة أو الكود:",
-        accPh: "مثال: 3mk_shedid_01",
+        accPh: "مثال: student_code_01",
+        accHint: "اختياري — لو سبته فاضي هنجهّز كود تجريبي تلقائي",
         passLabel: "> رمز الجلسة / باسورد تجريبي:",
-        passPh: "مثال: demo_pass_123",
+        passPh: "مثال: pass_123",
+        passHint: "اختياري — اكتب أي رمز أو باسورد للجلسة",
         startBtn: "[ تجهيز بيانات الجلسة ]",
         resetBtn: "[ جلسة جديدة ]",
         waBtn: "[ إرسال التفاصيل على واتساب ]",
         screenBtn: "[ إرسال سكرين التحويل ]",
         solverBtn: "[ طلب الحل بعد إرسال السكرين ]",
-        missingCredsErr: "لا يمكنك الإرسال على واتساب قبل كتابة معرف الجلسة/الكود والرمز/الباسورد معاً!",
-        noPass: "لم يُدخل رمز",
+        noPass: "رمز تجريبي",
         outTrack: "المسار",
         outProg: "لغة البرمجة",
         outTofas: "نوع اختبار TOFAS",
@@ -1000,20 +879,16 @@
         outUser: "الحساب/الكود",
         outPass: "رمز الجلسة",
         outCode: "كود الجلسة",
-        outPhone: "رقم التواصل المهيأ",
+        outPhone: "رقم التواصل",
         waGreet: "مرحباً 3MK_Shedid،",
         screenGreet: "مرحباً 3MK_Shedid، هذه سكرين التحويل الخاصة بي:",
-        screenDoneMsg: "تم فتح واتساب لإرسال السكرين. زرار «طلب الحل بعد إرسال السكرين» أصبح مفعّلاً الآن.",
+        screenDoneMsg: "تم فتح واتساب لإرسال السكرين. يمكنك الآن الضغط على «طلب الحل بعد إرسال السكرين».",
         copySummaryBtn: "[ نسخ الملخص ]",
         summaryCopiedMsg: "تم نسخ ملخص الجلسة بالكامل.",
         resetDoneMsg: "تم بدء جلسة جديدة وتوليد كود جلسة جديد.",
-        arabicErr: "حدث خطأ يرجى اعاده المحاوله",
-        payCashMsg: "يرجى دفع الكاش",
-        mustCopyFirst: "لا يمكن إرسال أي شيء على واتساب قبل نسخ الرقم أولاً!",
         solverSentMsg: "تم إرسال طلب الحل للبيانات التالية:",
-        copyText: "نسخ",
-        copiedText: "تم النسخ",
-        sendNowText: "[ إرسال على واتساب الآن ]"
+        copyText: "نسخ الرقم",
+        copiedText: "تم النسخ ✓"
       },
       en: {
         dir: "ltr",
@@ -1024,22 +899,18 @@
         themeToDark: "Dark",
         livePill: "LIVE",
         howTitle: "How It Works?",
-        stat1: "Simple Steps",
+        howBadge: "Easy & Fast",
+        stat1: "Easy Steps",
         stat2: "Modules & Labs",
-        stat3: "Fast & Direct",
-        step1: "Select your track & school type: Public, Languages, Technical, or TOFAS",
-        step2: "Check the automatic price for your chosen track",
-        step3: "Enter your session ID and demo password",
-        step4: "Transfer cash & send screenshot to unlock the solution button",
-        gateTitle: "WhatsApp Group Required",
-        gateDesc: "You cannot open the interface until you join 3MK_Shedid WhatsApp group first.",
-        joinBtn: "[ Join WhatsApp Group ]",
-        confirmBtn: "[ I Joined // Open Terminal ]",
-        statusLocked: "Already joined? Tap \"I Joined\" to enter immediately.",
-        statusReady: "Group link opened. Tap confirm to enter the terminal.",
+        stat3: "Direct Support",
+        step1: "Pick your track & type: Public, Languages, Technical, or TOFAS",
+        step2: "Check the automatic price shown for your selection",
+        step3: "Enter your code/password (or send right away if in a hurry)",
+        step4: "Transfer to Orange Cash, send screenshot, and request solution",
         welcome: "[ Welcome to 3MK_Shedid ]",
         heroHtml: "Session Interface. <span>Fast Control.</span> Direct Contact.",
-        heroDesc: "> Select your track, enter your session ID and demo pass, and prepare a WhatsApp message in one click.",
+        heroDesc: "> Select your track, enter your info easily, and send on WhatsApp in one tap.",
+        quickCashLabel: "> Orange Cash Number:",
         cardHead: ">_ Session Setup & Contact",
         trackSectionLabel: "> 01 // Track Selection & Pricing",
         tracks: {
@@ -1066,16 +937,17 @@
         tofasTitle: "> Choose TOFAS exam type:",
         tofasTypes: { gov: "Public", lang: "Languages", tech: "Technical" },
         accLabel: "> Session ID or Code:",
-        accPh: "Example: 3mk_shedid_01",
+        accPh: "Example: student_code_01",
+        accHint: "Optional — a demo code is generated if left empty",
         passLabel: "> Session Code / Demo Password:",
-        passPh: "Example: demo_pass_123",
+        passPh: "Example: pass_123",
+        passHint: "Optional — enter any session code or password",
         startBtn: "[ Prepare Session Data ]",
         resetBtn: "[ New Session ]",
         waBtn: "[ Send Details on WhatsApp ]",
         screenBtn: "[ Send Transfer Screenshot ]",
         solverBtn: "[ Request Solution After Screenshot ]",
-        missingCredsErr: "You cannot send anything on WhatsApp until both the ID/code and password fields are filled!",
-        noPass: "Not entered",
+        noPass: "demo_pass",
         outTrack: "Track",
         outProg: "Language",
         outTofas: "TOFAS Exam Type",
@@ -1083,20 +955,16 @@
         outUser: "Account/Code",
         outPass: "Session Pass",
         outCode: "Session Code",
-        outPhone: "Configured Contact",
+        outPhone: "Contact Number",
         waGreet: "Hello 3MK_Shedid,",
         screenGreet: "Hello 3MK_Shedid, here is my transfer screenshot:",
-        screenDoneMsg: "WhatsApp opened for your screenshot. \"Request Solution After Screenshot\" is now enabled.",
+        screenDoneMsg: "WhatsApp opened for your screenshot. You can now click \"Request Solution After Screenshot\".",
         copySummaryBtn: "[ Copy Summary ]",
         summaryCopiedMsg: "Full session summary copied.",
         resetDoneMsg: "Started a fresh session with a new session code.",
-        arabicErr: "حدث خطأ يرجى اعاده المحاوله",
-        payCashMsg: "يرجى دفع الكاش",
-        mustCopyFirst: "Cannot send anything on WhatsApp until you copy the number first!",
         solverSentMsg: "Solution request submitted for:",
-        copyText: "نسخ",
-        copiedText: "تم النسخ",
-        sendNowText: "[ Send on WhatsApp Now ]"
+        copyText: "Copy Number",
+        copiedText: "Copied ✓"
       }
     };
 
@@ -1127,7 +995,7 @@
     const passInput = document.getElementById("passInput");
     const solverBtn = document.getElementById("solverBtn");
     const priceValueEl = document.getElementById("priceValue");
-    const arabicRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
+    const quickCopyCashBtn = document.getElementById("quickCopyCashBtn");
 
     function getCurrentPriceText() {
       const t = i18n[siteLang];
@@ -1140,38 +1008,6 @@
     function updatePriceDisplay() {
       priceValueEl.textContent = getCurrentPriceText();
     }
-
-    function showErrorMessage(msg) {
-      terminalBox.classList.add("error");
-      terminalBox.style.display = "block";
-      terminalBox.innerHTML = `&gt; ${msg}`;
-    }
-
-    function showArabicError() {
-      showErrorMessage(i18n[siteLang].arabicErr);
-    }
-
-    function hasRequiredCredentials() {
-      const hasAcc = accInput.value.trim().length > 0;
-      const hasPass = passInput.value.trim().length > 0;
-      if (!hasAcc || !hasPass) {
-        showErrorMessage(i18n[siteLang].missingCredsErr);
-        return false;
-      }
-      return true;
-    }
-
-    function sanitizeNoArabic(inputEl) {
-      if (arabicRegex.test(inputEl.value)) {
-        inputEl.value = inputEl.value.replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+/g, "");
-        showArabicError();
-        return true;
-      }
-      return false;
-    }
-
-    accInput.addEventListener("input", () => sanitizeNoArabic(accInput));
-    passInput.addEventListener("input", () => sanitizeNoArabic(passInput));
 
     function copyViaTextarea(text) {
       const temp = document.createElement("textarea");
@@ -1194,10 +1030,27 @@
       return Promise.resolve(copyViaTextarea(text));
     }
 
+    quickCopyCashBtn.addEventListener("click", () => {
+      copyTextFallback(ORANGE_CASH_NUMBER).then(() => {
+        quickCopyCashBtn.textContent = i18n[siteLang].copiedText;
+        setTimeout(() => {
+          quickCopyCashBtn.textContent = i18n[siteLang].copyText;
+        }, 1800);
+      });
+    });
+
+    function getCleanUser() {
+      return accInput.value.trim() || "student_01";
+    }
+
+    function getCleanPass() {
+      return passInput.value.trim() || i18n[siteLang].noPass;
+    }
+
     function buildPlainSummary() {
       const t = i18n[siteLang];
-      const user = accInput.value.trim() || "guest_session";
-      const pass = passInput.value.trim() || t.noPass;
+      const user = getCleanUser();
+      const pass = getCleanPass();
       const trackLabel = t.tracks[selectedTrackKey];
       const progLabel = t.progs[selectedProgKey];
       const tofasLabel = t.tofasTypes[selectedTofasKey];
@@ -1214,8 +1067,8 @@
 
     function buildDetailsMessage() {
       const t = i18n[siteLang];
-      const user = accInput.value.trim();
-      const pass = passInput.value.trim();
+      const user = getCleanUser();
+      const pass = getCleanPass();
       const trackLabel = t.tracks[selectedTrackKey];
       const progLabel = t.progs[selectedProgKey];
       const tofasLabel = t.tofasTypes[selectedTofasKey];
@@ -1227,54 +1080,6 @@
       );
     }
 
-    function openDetailsWhatsapp() {
-      if (!hasRequiredCredentials()) return;
-      if (!cashNumberCopied) {
-        const fb = document.getElementById("copyFeedback");
-        if (fb) fb.textContent = `> ${i18n[siteLang].mustCopyFirst}`;
-        return;
-      }
-      const text = buildDetailsMessage();
-      window.open(`https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${text}`, "_blank");
-    }
-
-    function renderCashPromptBox() {
-      const t = i18n[siteLang];
-      const priceText = getCurrentPriceText();
-      terminalBox.classList.remove("error");
-      terminalBox.style.display = "block";
-      terminalBox.innerHTML = `
-        <div class="cash-notice">
-          <div>&gt; <b>${t.payCashMsg} (${priceText})</b></div>
-          <div class="cash-row">
-            <b dir="ltr" id="cashNumberText">${ORANGE_CASH_NUMBER}</b>
-            <button type="button" class="copy-link-btn" id="copyCashBtn">${cashNumberCopied ? t.copiedText : t.copyText}</button>
-          </div>
-          <div class="copy-feedback" id="copyFeedback">${cashNumberCopied ? `> ${ORANGE_CASH_NUMBER}` : `> ${t.mustCopyFirst}`}</div>
-          <button type="button" class="send-after-copy-btn" id="sendAfterCopyBtn" ${cashNumberCopied ? "" : "disabled"}>${t.sendNowText}</button>
-        </div>
-      `;
-
-      const copyBtn = document.getElementById("copyCashBtn");
-      const copyFeedback = document.getElementById("copyFeedback");
-      const sendAfterCopyBtn = document.getElementById("sendAfterCopyBtn");
-
-      if (copyBtn) {
-        copyBtn.addEventListener("click", () => {
-          copyTextFallback(ORANGE_CASH_NUMBER).then(() => {
-            cashNumberCopied = true;
-            copyBtn.textContent = i18n[siteLang].copiedText;
-            if (copyFeedback) copyFeedback.textContent = `> ${ORANGE_CASH_NUMBER}`;
-            if (sendAfterCopyBtn) sendAfterCopyBtn.disabled = false;
-          });
-        });
-      }
-
-      if (sendAfterCopyBtn) {
-        sendAfterCopyBtn.addEventListener("click", openDetailsWhatsapp);
-      }
-    }
-
     function applyTranslations() {
       const t = i18n[siteLang];
       document.documentElement.lang = siteLang;
@@ -1284,6 +1089,7 @@
       document.getElementById("toggleLangBtn").textContent = t.toggleBtn;
       document.getElementById("livePill").textContent = t.livePill;
       document.getElementById("howTitle").textContent = t.howTitle;
+      document.getElementById("howBadge").textContent = t.howBadge;
       document.getElementById("stat1Text").textContent = t.stat1;
       document.getElementById("stat2Text").textContent = t.stat2;
       document.getElementById("stat3Text").textContent = t.stat3;
@@ -1291,14 +1097,11 @@
       document.getElementById("step2Text").textContent = t.step2;
       document.getElementById("step3Text").textContent = t.step3;
       document.getElementById("step4Text").textContent = t.step4;
-      document.getElementById("gateTitle").textContent = t.gateTitle;
-      document.getElementById("gateDesc").textContent = t.gateDesc;
-      document.getElementById("joinChannelLink").textContent = t.joinBtn;
-      document.getElementById("confirmJoinBtn").textContent = t.confirmBtn;
-      document.getElementById("gateStatus").textContent = channelClicked ? t.statusReady : t.statusLocked;
       document.getElementById("welcomePill").textContent = t.welcome;
       document.getElementById("heroHeading").innerHTML = t.heroHtml;
       document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("quickCashLabel").textContent = t.quickCashLabel;
+      quickCopyCashBtn.textContent = t.copyText;
       document.getElementById("cardHeading").textContent = t.cardHead;
       document.getElementById("trackSectionLabel").textContent = t.trackSectionLabel;
       document.getElementById("priceLabel").textContent = t.priceLabel;
@@ -1306,8 +1109,10 @@
       document.getElementById("tofasTitle").textContent = t.tofasTitle;
       document.getElementById("accLabel").textContent = t.accLabel;
       accInput.placeholder = t.accPh;
+      document.getElementById("accHint").textContent = t.accHint;
       document.getElementById("passLabel").textContent = t.passLabel;
       passInput.placeholder = t.passPh;
+      document.getElementById("passHint").textContent = t.passHint;
       document.getElementById("startBtn").textContent = t.startBtn;
       document.getElementById("resetBtn").textContent = t.resetBtn;
       document.getElementById("waBtn").textContent = t.waBtn;
@@ -1326,22 +1131,6 @@
 
       applyTheme();
       updatePriceDisplay();
-    }
-
-    function chooseInitialLang(lang) {
-      siteLang = lang;
-      applyTranslations();
-      document.getElementById("langOverlay").classList.add("hidden");
-      document.getElementById("channelOverlay").classList.remove("hidden");
-    }
-
-    function markChannelClicked() {
-      channelClicked = true;
-      document.getElementById("gateStatus").textContent = i18n[siteLang].statusReady;
-    }
-
-    function unlockTerminal() {
-      document.getElementById("channelOverlay").classList.add("hidden");
     }
 
     function toggleSiteLang() {
@@ -1369,13 +1158,6 @@
         document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
         selectedTrackKey = chip.dataset.key;
-
-        if (selectedTrackKey === "lang1") {
-          siteLang = "en";
-        } else {
-          siteLang = "ar";
-        }
-        applyTranslations();
         updateSubBoxesVisibility();
       });
     });
@@ -1410,12 +1192,9 @@
     }
 
     document.getElementById("startBtn").addEventListener("click", () => {
-      if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
-
       const t = i18n[siteLang];
-      const rawUser = accInput.value.trim();
-      const user = rawUser || "guest_session";
-      const pass = passInput.value.trim() || t.noPass;
+      const user = getCleanUser();
+      const pass = getCleanPass();
       const trackLabel = t.tracks[selectedTrackKey];
       const progLabel = t.progs[selectedProgKey];
       const tofasLabel = t.tofasTypes[selectedTofasKey];
@@ -1424,7 +1203,6 @@
       const tofasLine = selectedTrackKey === "tofas" ? `&gt; ${t.outTofas}: <b>${tofasLabel}</b><br>` : "";
       lastCode = "3MK-" + Math.floor(100000 + Math.random() * 900000);
 
-      terminalBox.classList.remove("error");
       terminalBox.style.display = "block";
       terminalBox.innerHTML = `
         &gt; ${t.outTrack}: <b>${trackLabel}</b><br>
@@ -1447,37 +1225,26 @@
       const t = i18n[siteLang];
       accInput.value = "";
       passInput.value = "";
-      cashNumberCopied = false;
-      screenshotSent = false;
-      solverBtn.disabled = true;
       lastCode = "3MK-" + Math.floor(100000 + Math.random() * 900000);
 
-      terminalBox.classList.remove("error");
       terminalBox.style.display = "block";
       terminalBox.innerHTML = `&gt; <b>${t.resetDoneMsg}</b><br>&gt; ${t.outCode}: <b>${lastCode}</b>`;
     });
 
     document.getElementById("waBtn").addEventListener("click", () => {
-      if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
-      if (!hasRequiredCredentials()) return;
-      renderCashPromptBox();
+      const text = buildDetailsMessage();
+      window.open(`https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${text}`, "_blank");
     });
 
     document.getElementById("screenBtn").addEventListener("click", () => {
-      if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
-      if (!hasRequiredCredentials()) return;
       const t = i18n[siteLang];
-      const user = accInput.value.trim();
+      const user = getCleanUser();
       const trackLabel = t.tracks[selectedTrackKey];
       const tofasLabel = t.tofasTypes[selectedTofasKey];
       const priceText = getCurrentPriceText();
       const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
       const msg = encodeURIComponent(`${t.screenGreet}\n${t.outTrack}: ${trackLabel}${tofasPart}\n${t.outPrice}: ${priceText}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`);
 
-      screenshotSent = true;
-      solverBtn.disabled = false;
-
-      terminalBox.classList.remove("error");
       terminalBox.style.display = "block";
       terminalBox.innerHTML = `
         <div class="screen-badge">&gt; <b>${t.screenDoneMsg}</b></div>
@@ -1487,15 +1254,12 @@
     });
 
     solverBtn.addEventListener("click", () => {
-      if (!screenshotSent) return;
-      if (!hasRequiredCredentials()) return;
       const t = i18n[siteLang];
-      const user = accInput.value.trim();
+      const user = getCleanUser();
       const trackLabel = t.tracks[selectedTrackKey];
       const tofasLabel = t.tofasTypes[selectedTofasKey];
       const extraInfo = selectedTrackKey === "tofas" ? ` (${tofasLabel})` : "";
 
-      terminalBox.classList.remove("error");
       terminalBox.style.display = "block";
       terminalBox.innerHTML = `
         &gt; <b>${t.solverSentMsg}</b><br>
