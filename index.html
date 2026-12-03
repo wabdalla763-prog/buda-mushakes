@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3MK_Shedid // ROOT TERMINAL</title>
   <style>
-    :root {
+    :root,
+    [data-theme="dark"] {
       --bg-void: #05070e;
       --bg-surface: #0e1322;
       --bg-elevated: #141b30;
       --bg-input: #080b14;
+      --bg-glass: rgba(14, 19, 34, 0.92);
+      --card-grad: linear-gradient(180deg, rgba(20, 27, 48, 0.95), rgba(14, 19, 34, 0.97));
       --border-subtle: rgba(148, 163, 184, 0.16);
       --border-accent: rgba(139, 92, 246, 0.55);
       --border-cyan: rgba(34, 211, 238, 0.55);
@@ -19,7 +22,36 @@
       --cyan-soft: #67e8f9;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --danger: #fb7185;
+      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.42);
+      --grid-line: rgba(148, 163, 184, 0.03);
+      --matrix-opacity: 0.13;
+      --scanline-opacity: 1;
+      --chip-active-bg: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(34, 211, 238, 0.12));
+      --chip-active-text: #ffffff;
+    }
+
+    [data-theme="light"] {
+      --bg-void: #eef2ff;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-input: #f1f5f9;
+      --bg-glass: rgba(255, 255, 255, 0.9);
+      --card-grad: linear-gradient(180deg, #ffffff, #f8fafc);
+      --border-subtle: rgba(99, 102, 241, 0.16);
+      --border-accent: rgba(124, 58, 237, 0.42);
+      --border-cyan: rgba(8, 145, 178, 0.42);
+      --violet: #7c3aed;
+      --violet-bright: #6d28d9;
+      --cyan: #0891b2;
+      --cyan-soft: #0284c7;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --shadow-card: 0 12px 30px rgba(30, 41, 59, 0.08);
+      --grid-line: rgba(99, 102, 241, 0.05);
+      --matrix-opacity: 0.05;
+      --scanline-opacity: 0;
+      --chip-active-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(8, 145, 178, 0.12));
+      --chip-active-text: #4c1d95;
     }
 
     * {
@@ -32,17 +64,18 @@
       min-height: 100vh;
       background-color: var(--bg-void);
       background-image:
-        radial-gradient(ellipse 75% 45% at 50% -5%, rgba(139, 92, 246, 0.22), transparent 65%),
-        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.11), transparent 45%),
-        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+        radial-gradient(ellipse 75% 45% at 50% -5%, rgba(139, 92, 246, 0.18), transparent 65%),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.1), transparent 45%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
       color: var(--text-main);
-      padding: 24px 14px 36px;
+      padding: 22px 14px 38px;
       display: flex;
       justify-content: center;
       position: relative;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     #matrixBg {
@@ -51,14 +84,16 @@
       width: 100%;
       height: 100%;
       z-index: 0;
-      opacity: 0.14;
+      opacity: var(--matrix-opacity);
       pointer-events: none;
+      transition: opacity 0.25s ease;
     }
 
     body::after {
       content: "";
       position: fixed;
       inset: 0;
+      opacity: var(--scanline-opacity);
       background: repeating-linear-gradient(
         to bottom,
         rgba(241, 245, 249, 0.015) 0px,
@@ -73,7 +108,7 @@
     .gate-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(5, 7, 14, 0.94);
+      background: rgba(5, 7, 14, 0.88);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
@@ -86,9 +121,9 @@
     .gate-modal {
       width: 100%;
       max-width: 450px;
-      background: linear-gradient(180deg, var(--bg-elevated), var(--bg-surface));
+      background: var(--card-grad);
       border: 1px solid var(--border-accent);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(139, 92, 246, 0.18);
+      box-shadow: var(--shadow-card);
       border-radius: 14px;
       padding: 26px 22px;
       text-align: center;
@@ -97,7 +132,6 @@
       margin: 0 0 10px;
       color: var(--text-main);
       font-size: 20px;
-      letter-spacing: 0.3px;
     }
     .gate-modal p {
       margin: 0 0 20px;
@@ -117,14 +151,11 @@
       font-weight: bold;
       font-size: 14px;
       cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
       transition: all 0.2s ease;
     }
     .gate-btn:hover {
       background: var(--violet);
-      border-color: var(--violet-bright);
-      transform: translateY(-1px);
+      color: #ffffff;
     }
     .gate-btn-primary {
       padding: 12px 14px;
@@ -134,30 +165,19 @@
       color: #05070e;
       font-weight: bold;
       font-size: 14px;
-      cursor: pointer;
       text-decoration: none;
       display: block;
-      transition: all 0.2s ease;
-    }
-    .gate-btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
     }
     .gate-btn-confirm {
       padding: 12px 14px;
       border-radius: 9px;
       border: 1px solid var(--border-subtle);
-      background: rgba(148, 163, 184, 0.08);
+      background: var(--bg-input);
       color: var(--text-main);
       font-weight: bold;
       font-size: 13.5px;
       cursor: pointer;
       width: 100%;
-      transition: all 0.2s ease;
-    }
-    .gate-btn-confirm:hover {
-      border-color: var(--border-accent);
-      background: rgba(139, 92, 246, 0.18);
     }
     .gate-status {
       margin-top: 12px;
@@ -176,21 +196,21 @@
     }
 
     .topbar {
-      background: rgba(14, 19, 34, 0.92);
+      background: var(--bg-glass);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 13px 18px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      gap: 10px;
+      box-shadow: var(--shadow-card);
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       font-weight: bold;
       font-size: 18px;
       color: var(--text-main);
@@ -198,7 +218,7 @@
     .logo-box {
       width: 36px;
       height: 36px;
-      border-radius: 8px;
+      border-radius: 9px;
       background: linear-gradient(135deg, var(--violet), #5b21b6);
       border: 1px solid var(--violet-bright);
       color: #ffffff;
@@ -206,35 +226,50 @@
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.4);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.35);
     }
     .top-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+    .icon-toggle {
+      background: var(--bg-input);
+      border: 1px solid var(--border-accent);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .icon-toggle:hover {
+      border-color: var(--cyan);
+      color: var(--cyan-soft);
     }
     .switch-lang {
       background: var(--bg-input);
       border: 1px solid var(--border-cyan);
       color: var(--cyan-soft);
-      padding: 6px 12px;
-      border-radius: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
       font-size: 12px;
       font-weight: bold;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .switch-lang:hover {
-      background: rgba(34, 211, 238, 0.16);
-      color: #ffffff;
-    }
     .pill {
-      background: rgba(34, 211, 238, 0.1);
-      border: 1px solid rgba(34, 211, 238, 0.32);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
       color: var(--cyan-soft);
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: bold;
       display: inline-flex;
       align-items: center;
@@ -245,16 +280,78 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
     }
 
-    .hero, .card {
-      background: linear-gradient(180deg, rgba(20, 27, 48, 0.94), rgba(14, 19, 34, 0.96));
+    .hero, .card, .how-card {
+      background: var(--card-grad);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
-      border-radius: 14px;
-      padding: 22px;
+      box-shadow: var(--shadow-card);
+      border-radius: 15px;
+      padding: 20px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .how-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .how-head h2 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--text-main);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 18px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .stat-box span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .step-num {
+      min-width: 26px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      color: var(--cyan-soft);
+      font-size: 11px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hero {
@@ -272,8 +369,8 @@
       opacity: 0.85;
     }
     .hero h1 {
-      margin: 12px 0 8px;
-      font-size: 23px;
+      margin: 10px 0 8px;
+      font-size: 22px;
       line-height: 1.35;
       color: var(--text-main);
     }
@@ -291,7 +388,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -301,7 +398,7 @@
       color: var(--text-main);
     }
     .step-badge {
-      background: rgba(139, 92, 246, 0.16);
+      background: rgba(139, 92, 246, 0.15);
       border: 1px solid var(--border-accent);
       color: var(--violet-bright);
       padding: 4px 11px;
@@ -311,7 +408,7 @@
     }
 
     .section-block {
-      background: rgba(8, 11, 20, 0.65);
+      background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: 11px;
       padding: 15px;
@@ -337,7 +434,7 @@
     }
 
     .chip, .lang-chip, .tofas-chip {
-      background: var(--bg-input);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
       padding: 9px 12px;
@@ -351,13 +448,12 @@
     .chip:hover, .lang-chip:hover, .tofas-chip:hover {
       border-color: var(--border-accent);
       color: var(--text-main);
-      background: rgba(139, 92, 246, 0.08);
     }
     .chip.active, .lang-chip.active, .tofas-chip.active {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(34, 211, 238, 0.12));
+      background: var(--chip-active-bg);
       border-color: var(--violet-bright);
-      color: #ffffff;
-      box-shadow: 0 0 14px rgba(139, 92, 246, 0.22);
+      color: var(--chip-active-text);
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.2);
     }
 
     .price-strip {
@@ -365,8 +461,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: rgba(34, 211, 238, 0.06);
-      border: 1px solid rgba(34, 211, 238, 0.26);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.28);
       border-radius: 8px;
       padding: 10px 14px;
       font-size: 12.5px;
@@ -379,7 +475,7 @@
 
     .sub-box {
       display: none;
-      background: rgba(14, 19, 34, 0.85);
+      background: var(--bg-surface);
       border: 1px dashed var(--border-accent);
       border-radius: 9px;
       padding: 12px;
@@ -406,7 +502,7 @@
     }
 
     .field {
-      background: rgba(8, 11, 20, 0.65);
+      background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 12px;
@@ -420,7 +516,7 @@
     }
     .field input {
       width: 100%;
-      background: var(--bg-input);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
       padding: 10px 12px;
@@ -465,7 +561,7 @@
       color: #ffffff;
       cursor: pointer;
       background: linear-gradient(135deg, #7c3aed, #6d28d9);
-      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.3);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28);
       transition: all 0.2s ease;
     }
     .btn-main:hover {
@@ -482,36 +578,34 @@
       font-weight: bold;
       color: var(--text-muted);
       cursor: pointer;
-      background: rgba(15, 23, 42, 0.75);
+      background: var(--bg-input);
       transition: all 0.2s ease;
     }
     .btn-reset:hover {
       border-color: var(--border-accent);
       color: var(--text-main);
-      background: rgba(139, 92, 246, 0.14);
     }
 
     .btn-wa {
       width: 100%;
-      border: 1px solid rgba(34, 211, 238, 0.45);
+      border: 1px solid var(--border-cyan);
       border-radius: 9px;
       padding: 12px 14px;
       font-size: 13px;
       font-weight: bold;
       color: var(--cyan-soft);
       cursor: pointer;
-      background: rgba(34, 211, 238, 0.1);
+      background: rgba(34, 211, 238, 0.12);
       transition: all 0.2s ease;
     }
     .btn-wa:hover {
       background: rgba(34, 211, 238, 0.2);
-      border-color: var(--cyan);
       transform: translateY(-1px);
     }
 
     .btn-screen {
       width: 100%;
-      border: 1px solid rgba(167, 139, 250, 0.45);
+      border: 1px solid var(--border-accent);
       border-radius: 9px;
       padding: 12px 14px;
       font-size: 13px;
@@ -523,7 +617,6 @@
     }
     .btn-screen:hover {
       background: rgba(139, 92, 246, 0.24);
-      border-color: var(--violet-bright);
       transform: translateY(-1px);
     }
 
@@ -539,10 +632,6 @@
       background: linear-gradient(90deg, #22d3ee, #67e8f9);
       box-shadow: 0 6px 18px rgba(34, 211, 238, 0.2);
       transition: all 0.2s ease;
-    }
-    .btn-solver:hover:not(:disabled) {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
     }
     .btn-solver:disabled {
       opacity: 0.4;
@@ -566,7 +655,10 @@
     }
     .terminal.error {
       border-color: rgba(251, 113, 133, 0.7);
-      background: rgba(127, 29, 29, 0.16);
+      background: rgba(127, 29, 29, 0.14);
+      color: #e11d48;
+    }
+    [data-theme="dark"] .terminal.error {
       color: #fecdd3;
     }
 
@@ -583,7 +675,7 @@
     .screen-badge {
       padding: 10px 12px;
       border-radius: 8px;
-      border: 1px solid rgba(34, 211, 238, 0.45);
+      border: 1px solid var(--border-cyan);
       background: rgba(34, 211, 238, 0.1);
       color: var(--text-main);
       font-size: 12.5px;
@@ -612,7 +704,6 @@
       font-size: 12px;
       font-weight: bold;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
     .copy-link-btn:hover, .send-after-copy-btn:hover {
       background: var(--cyan);
@@ -628,7 +719,6 @@
       font-size: 12px;
       font-weight: bold;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
     .send-after-copy-btn:disabled {
       opacity: 0.4;
@@ -679,8 +769,39 @@
         <span id="brandTitle">3MK_Shedid</span>
       </div>
       <div class="top-actions">
+        <button type="button" class="icon-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="تبديل الوضع الليلي والنهاري">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">نهاري</span>
+        </button>
         <button type="button" class="switch-lang" id="toggleLangBtn" onclick="toggleSiteLang()">EN</button>
-        <span class="pill">ROOT // ONLINE</span>
+        <span class="pill" id="livePill">مباشر</span>
+      </div>
+    </div>
+
+    <div class="how-card">
+      <div class="how-head">
+        <h2 id="howTitle">إزاي بيشتغل؟</h2>
+        <span class="pill" id="howBadge">ONLINE // 24/7</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <strong>4</strong>
+          <span id="stat1Text">خطوات وبس</span>
+        </div>
+        <div class="stat-box">
+          <strong>+42</strong>
+          <span id="stat2Text">فصل وتدريب</span>
+        </div>
+        <div class="stat-box">
+          <strong>100%</strong>
+          <span id="stat3Text">سريع ومباشر</span>
+        </div>
+      </div>
+      <div class="steps-list">
+        <div class="step-item"><span class="step-num">01</span><span id="step1Text">اختار المسار ونوع مدرستك: حكومي، لغات، فني، أو TOFAS</span></div>
+        <div class="step-item"><span class="step-num">02</span><span id="step2Text">راجع السعر التلقائي المناسب لمسارك المختار</span></div>
+        <div class="step-item"><span class="step-num">03</span><span id="step3Text">اكتب معرف الجلسة وكلمة السر التجريبية</span></div>
+        <div class="step-item"><span class="step-num">04</span><span id="step4Text">حوّل الكاش وابعت السكرين لتفعيل طلب الحل فوراً</span></div>
       </div>
     </div>
 
@@ -764,8 +885,17 @@
     const ORANGE_CASH_NUMBER = "01224183343";
     const SOLVER_URL = atob("aHR0cHM6Ly9xdXJlb3NvbHZlci5uZXQv");
 
-    const joinLinkEl = document.getElementById("joinChannelLink");
-    joinLinkEl.href = WHATSAPP_CHANNEL_URL;
+    document.getElementById("joinChannelLink").href = WHATSAPP_CHANNEL_URL;
+
+    let currentTheme = localStorage.getItem("3mk_theme") || "dark";
+    let siteLang = "ar";
+    let channelClicked = false;
+    let selectedTrackKey = "gov1";
+    let selectedProgKey = "python";
+    let selectedTofasKey = "gov";
+    let lastCode = "3MK-102938";
+    let cashNumberCopied = false;
+    let screenshotSent = false;
 
     const canvas = document.getElementById("matrixBg");
     const ctx = canvas.getContext("2d");
@@ -782,12 +912,12 @@
     }
 
     function drawMatrix() {
-      ctx.fillStyle = "rgba(5, 7, 14, 0.11)";
+      ctx.fillStyle = currentTheme === "dark" ? "rgba(5, 7, 14, 0.11)" : "rgba(238, 242, 255, 0.16)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.font = `${fontSize}px monospace`;
 
       for (let i = 0; i < drops.length; i++) {
-        ctx.fillStyle = i % 2 === 0 ? "#8b5cf6" : "#22d3ee";
+        ctx.fillStyle = i % 2 === 0 ? "#8b5cf6" : "#0891b2";
         const text = glyphs[Math.floor(Math.random() * glyphs.length)];
         ctx.fillText(text, i * fontSize, drops[i] * fontSize);
         if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
@@ -801,21 +931,23 @@
     window.addEventListener("resize", initMatrix);
     setInterval(drawMatrix, 50);
 
-    let siteLang = "ar";
-    let channelClicked = false;
-    let selectedTrackKey = "gov1";
-    let selectedProgKey = "python";
-    let selectedTofasKey = "gov";
-    let lastCode = "3MK-102938";
-    let cashNumberCopied = false;
-    let screenshotSent = false;
-
     const i18n = {
       ar: {
         dir: "rtl",
         title: "3MK_Shedid // ROOT TERMINAL",
         brand: "3MK_Shedid",
         toggleBtn: "EN",
+        themeToLight: "نهاري",
+        themeToDark: "ليلي",
+        livePill: "مباشر",
+        howTitle: "إزاي بيشتغل؟",
+        stat1: "خطوات وبس",
+        stat2: "فصل وتدريب",
+        stat3: "سريع ومباشر",
+        step1: "اختار المسار ونوع مدرستك: حكومي، لغات، فني، أو TOFAS",
+        step2: "راجع السعر التلقائي المناسب لمسارك المختار",
+        step3: "اكتب معرف الجلسة وكلمة السر التجريبية",
+        step4: "حوّل الكاش وابعت السكرين لتفعيل طلب الحل فوراً",
         gateTitle: "مطلوب الانضمام لجروب الواتساب",
         gateDesc: "لا يمكنك فتح الواجهة إلا بعد الانضمام لجروب 3MK_Shedid على واتساب أولاً.",
         joinBtn: "[ الانضمام إلى جروب الواتساب ]",
@@ -888,6 +1020,17 @@
         title: "3MK_Shedid // ROOT TERMINAL",
         brand: "3MK_Shedid",
         toggleBtn: "عربي",
+        themeToLight: "Light",
+        themeToDark: "Dark",
+        livePill: "LIVE",
+        howTitle: "How It Works?",
+        stat1: "Simple Steps",
+        stat2: "Modules & Labs",
+        stat3: "Fast & Direct",
+        step1: "Select your track & school type: Public, Languages, Technical, or TOFAS",
+        step2: "Check the automatic price for your chosen track",
+        step3: "Enter your session ID and demo password",
+        step4: "Transfer cash & send screenshot to unlock the solution button",
         gateTitle: "WhatsApp Group Required",
         gateDesc: "You cannot open the interface until you join 3MK_Shedid WhatsApp group first.",
         joinBtn: "[ Join WhatsApp Group ]",
@@ -956,6 +1099,26 @@
         sendNowText: "[ Send on WhatsApp Now ]"
       }
     };
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      const t = i18n[siteLang];
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+      if (currentTheme === "dark") {
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = t.themeToLight;
+      } else {
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = t.themeToDark;
+      }
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === "dark" ? "light" : "dark";
+      localStorage.setItem("3mk_theme", currentTheme);
+      applyTheme();
+    }
 
     const sec2Box = document.getElementById("sec2Box");
     const tofasBox = document.getElementById("tofasBox");
@@ -1039,9 +1202,7 @@
       const progLabel = t.progs[selectedProgKey];
       const tofasLabel = t.tofasTypes[selectedTofasKey];
       const priceText = getCurrentPriceText();
-      const lines = [
-        `${t.outTrack}: ${trackLabel}`
-      ];
+      const lines = [`${t.outTrack}: ${trackLabel}`];
       if (selectedTrackKey === "gov2") lines.push(`${t.outProg}: ${progLabel}`);
       if (selectedTrackKey === "tofas") lines.push(`${t.outTofas}: ${tofasLabel}`);
       lines.push(`${t.outPrice}: ${priceText}`);
@@ -1103,12 +1264,8 @@
           copyTextFallback(ORANGE_CASH_NUMBER).then(() => {
             cashNumberCopied = true;
             copyBtn.textContent = i18n[siteLang].copiedText;
-            if (copyFeedback) {
-              copyFeedback.textContent = `> ${ORANGE_CASH_NUMBER}`;
-            }
-            if (sendAfterCopyBtn) {
-              sendAfterCopyBtn.disabled = false;
-            }
+            if (copyFeedback) copyFeedback.textContent = `> ${ORANGE_CASH_NUMBER}`;
+            if (sendAfterCopyBtn) sendAfterCopyBtn.disabled = false;
           });
         });
       }
@@ -1125,6 +1282,15 @@
       document.title = t.title;
       document.getElementById("brandTitle").textContent = t.brand;
       document.getElementById("toggleLangBtn").textContent = t.toggleBtn;
+      document.getElementById("livePill").textContent = t.livePill;
+      document.getElementById("howTitle").textContent = t.howTitle;
+      document.getElementById("stat1Text").textContent = t.stat1;
+      document.getElementById("stat2Text").textContent = t.stat2;
+      document.getElementById("stat3Text").textContent = t.stat3;
+      document.getElementById("step1Text").textContent = t.step1;
+      document.getElementById("step2Text").textContent = t.step2;
+      document.getElementById("step3Text").textContent = t.step3;
+      document.getElementById("step4Text").textContent = t.step4;
       document.getElementById("gateTitle").textContent = t.gateTitle;
       document.getElementById("gateDesc").textContent = t.gateDesc;
       document.getElementById("joinChannelLink").textContent = t.joinBtn;
@@ -1158,6 +1324,7 @@
         tchip.textContent = t.tofasTypes[tchip.dataset.t];
       });
 
+      applyTheme();
       updatePriceDisplay();
     }
 
@@ -1253,12 +1420,8 @@
       const progLabel = t.progs[selectedProgKey];
       const tofasLabel = t.tofasTypes[selectedTofasKey];
       const priceText = getCurrentPriceText();
-      const progLine = selectedTrackKey === "gov2"
-        ? `&gt; ${t.outProg}: <b>${progLabel}</b><br>`
-        : "";
-      const tofasLine = selectedTrackKey === "tofas"
-        ? `&gt; ${t.outTofas}: <b>${tofasLabel}</b><br>`
-        : "";
+      const progLine = selectedTrackKey === "gov2" ? `&gt; ${t.outProg}: <b>${progLabel}</b><br>` : "";
+      const tofasLine = selectedTrackKey === "tofas" ? `&gt; ${t.outTofas}: <b>${tofasLabel}</b><br>` : "";
       lastCode = "3MK-" + Math.floor(100000 + Math.random() * 900000);
 
       terminalBox.classList.remove("error");
@@ -1274,7 +1437,7 @@
         &gt; ${t.outPhone}: <b dir="ltr">+${DEMO_WHATSAPP_NUMBER}</b>
         <div class="summary-actions">
           <button type="button" class="copy-link-btn" id="copySummaryBtn">${t.copySummaryBtn}</button>
-          <span id="summaryCopyStatus" style="font-size:12px;color:#c4b5fd;"></span>
+          <span id="summaryCopyStatus" style="font-size:12px;color:var(--violet-bright);"></span>
         </div>
       `;
       bindSummaryCopyButton();
@@ -1343,6 +1506,7 @@
       window.open(SOLVER_URL, "_blank", "noopener,noreferrer");
     });
 
+    applyTheme();
     updatePriceDisplay();
   </script>
 </body>
