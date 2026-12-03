@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3MK_Shedid // تحت الإصلاحات</title>
+  <title>3MK_Shedid // ROOT TERMINAL</title>
   <style>
     :root {
       --bg-void: #05070e;
@@ -19,7 +19,7 @@
       --cyan-soft: #67e8f9;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --warn: #fbbf24;
+      --danger: #fb7185;
     }
 
     * {
@@ -32,8 +32,8 @@
       min-height: 100vh;
       background-color: var(--bg-void);
       background-image:
-        radial-gradient(ellipse 75% 45% at 50% -5%, rgba(139, 92, 246, 0.24), transparent 65%),
-        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.12), transparent 45%),
+        radial-gradient(ellipse 75% 45% at 50% -5%, rgba(139, 92, 246, 0.22), transparent 65%),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.11), transparent 45%),
         linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
@@ -41,7 +41,6 @@
       padding: 24px 14px 36px;
       display: flex;
       justify-content: center;
-      align-items: center;
       position: relative;
       overflow-x: hidden;
     }
@@ -71,6 +70,101 @@
       z-index: 1;
     }
 
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 14, 0.94);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .gate-overlay.hidden { display: none; }
+
+    .gate-modal {
+      width: 100%;
+      max-width: 450px;
+      background: linear-gradient(180deg, var(--bg-elevated), var(--bg-surface));
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(139, 92, 246, 0.18);
+      border-radius: 14px;
+      padding: 26px 22px;
+      text-align: center;
+    }
+    .gate-modal h2 {
+      margin: 0 0 10px;
+      color: var(--text-main);
+      font-size: 20px;
+      letter-spacing: 0.3px;
+    }
+    .gate-modal p {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .gate-btns { display: flex; gap: 10px; }
+    .gate-stack { display: flex; flex-direction: column; gap: 10px; }
+    .gate-btn {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-accent);
+      background: rgba(139, 92, 246, 0.14);
+      color: var(--text-main);
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s ease;
+    }
+    .gate-btn:hover {
+      background: var(--violet);
+      border-color: var(--violet-bright);
+      transform: translateY(-1px);
+    }
+    .gate-btn-primary {
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--cyan);
+      background: linear-gradient(90deg, #22d3ee, #38bdf8);
+      color: #05070e;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      transition: all 0.2s ease;
+    }
+    .gate-btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .gate-btn-confirm {
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--text-main);
+      font-weight: bold;
+      font-size: 13.5px;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s ease;
+    }
+    .gate-btn-confirm:hover {
+      border-color: var(--border-accent);
+      background: rgba(139, 92, 246, 0.18);
+    }
+    .gate-status {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--cyan-soft);
+    }
+
     .wrap {
       width: 100%;
       max-width: 740px;
@@ -93,7 +187,6 @@
       gap: 12px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
-
     .brand {
       display: flex;
       align-items: center;
@@ -102,7 +195,6 @@
       font-size: 18px;
       color: var(--text-main);
     }
-
     .logo-box {
       width: 36px;
       height: 36px;
@@ -116,14 +208,11 @@
       font-weight: bold;
       box-shadow: 0 0 16px rgba(139, 92, 246, 0.4);
     }
-
     .top-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
-
     .switch-lang {
       background: var(--bg-input);
       border: 1px solid var(--border-cyan);
@@ -135,16 +224,14 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
     .switch-lang:hover {
       background: rgba(34, 211, 238, 0.16);
       color: #ffffff;
     }
-
-    .pill-warn {
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      color: var(--warn);
+    .pill {
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      color: var(--cyan-soft);
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 11.5px;
@@ -153,173 +240,437 @@
       align-items: center;
       gap: 6px;
     }
-
-    .pill-warn::before {
+    .pill::before {
       content: "";
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--warn);
-      box-shadow: 0 0 8px var(--warn);
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
     }
 
-    .maintenance-card {
+    .hero, .card {
+      background: linear-gradient(180deg, rgba(20, 27, 48, 0.94), rgba(14, 19, 34, 0.96));
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .hero {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, rgba(20, 27, 48, 0.96), rgba(14, 19, 34, 0.98));
-      border: 1px solid var(--border-accent);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 28px rgba(139, 92, 246, 0.14);
-      border-radius: 16px;
-      padding: 28px 22px;
-      text-align: center;
     }
-
-    .maintenance-card::before {
+    .hero::before {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--warn), var(--violet-bright), var(--cyan), transparent);
+      background: linear-gradient(90deg, transparent, var(--violet-bright), var(--cyan), transparent);
+      opacity: 0.85;
     }
-
-    .icon-badge {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 14px;
-      border-radius: 14px;
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: var(--warn);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: bold;
-      box-shadow: 0 0 20px rgba(251, 191, 36, 0.14);
-    }
-
-    .maintenance-card h1 {
-      margin: 0 0 10px;
-      font-size: 24px;
+    .hero h1 {
+      margin: 12px 0 8px;
+      font-size: 23px;
+      line-height: 1.35;
       color: var(--text-main);
     }
-
-    .maintenance-card h1 span {
-      color: var(--warn);
-    }
-
-    .maintenance-card p {
-      margin: 0 auto 20px;
-      max-width: 540px;
-      color: var(--text-muted);
-      font-size: 13.5px;
-      line-height: 1.8;
-    }
-
-    .status-panel {
-      background: rgba(8, 11, 20, 0.78);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 20px;
-      text-align: start;
-      font-size: 13px;
-      line-height: 1.85;
-      color: var(--text-main);
-    }
-
-    .status-panel b {
+    .hero h1 span {
       color: var(--cyan-soft);
     }
+    .hero p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
 
-    .status-panel .warn-text {
-      color: var(--warn);
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--text-main);
+    }
+    .step-badge {
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid var(--border-accent);
+      color: var(--violet-bright);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
       font-weight: bold;
     }
 
-    .locked-preview {
-      opacity: 0.42;
-      pointer-events: none;
-      user-select: none;
-      filter: grayscale(0.25);
-      background: rgba(8, 11, 20, 0.6);
-      border: 1px dashed var(--border-subtle);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
-      text-align: start;
+    .section-block {
+      background: rgba(8, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 15px;
+      margin-bottom: 16px;
     }
-
-    .locked-title {
+    .section-label {
       font-size: 12px;
       font-weight: bold;
       color: var(--violet-bright);
       margin-bottom: 10px;
+      display: block;
     }
 
-    .locked-grid {
+    .chips {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .chips.compact {
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      margin-bottom: 0;
     }
 
-    .locked-chip {
+    .chip, .lang-chip, .tofas-chip {
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      padding: 8px 10px;
+      padding: 9px 12px;
       border-radius: 8px;
       font-size: 12px;
-      text-align: center;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-group {
-      padding: 12px 18px;
-      border-radius: 9px;
-      border: 1px solid var(--border-cyan);
-      background: linear-gradient(90deg, #22d3ee, #38bdf8);
-      color: #05070e;
       font-weight: bold;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .chip:hover, .lang-chip:hover, .tofas-chip:hover {
+      border-color: var(--border-accent);
+      color: var(--text-main);
+      background: rgba(139, 92, 246, 0.08);
+    }
+    .chip.active, .lang-chip.active, .tofas-chip.active {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(34, 211, 238, 0.12));
+      border-color: var(--violet-bright);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.22);
+    }
+
+    .price-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(34, 211, 238, 0.06);
+      border: 1px solid rgba(34, 211, 238, 0.26);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .price-strip b {
+      color: var(--cyan-soft);
+      font-size: 14px;
+    }
+
+    .sub-box {
+      display: none;
+      background: rgba(14, 19, 34, 0.85);
+      border: 1px dashed var(--border-accent);
+      border-radius: 9px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .sub-box.show { display: block; }
+    .sub-title {
+      font-size: 12px;
+      color: var(--cyan-soft);
+      margin-bottom: 9px;
+      font-weight: bold;
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      background: rgba(8, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--violet-bright);
+      margin-bottom: 7px;
+    }
+    .field input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 8px;
       font-size: 13.5px;
-      text-decoration: none;
-      display: inline-block;
+      outline: none;
       transition: all 0.2s ease;
     }
+    .field input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+    }
 
-    .btn-group:hover {
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .top-action-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+    }
+    .wa-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .top-action-row, .wa-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-main {
+      width: 100%;
+      border: 1px solid var(--violet-bright);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: bold;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.3);
+      transition: all 0.2s ease;
+    }
+    .btn-main:hover {
       filter: brightness(1.08);
       transform: translateY(-1px);
     }
 
-    .btn-refresh {
-      padding: 12px 18px;
+    .btn-reset {
+      width: 100%;
+      border: 1px solid var(--border-subtle);
       border-radius: 9px;
-      border: 1px solid var(--border-accent);
-      background: rgba(139, 92, 246, 0.16);
-      color: var(--text-main);
+      padding: 12px 14px;
+      font-size: 13px;
       font-weight: bold;
-      font-size: 13.5px;
+      color: var(--text-muted);
       cursor: pointer;
+      background: rgba(15, 23, 42, 0.75);
       transition: all 0.2s ease;
     }
+    .btn-reset:hover {
+      border-color: var(--border-accent);
+      color: var(--text-main);
+      background: rgba(139, 92, 246, 0.14);
+    }
 
-    .btn-refresh:hover {
-      background: rgba(139, 92, 246, 0.28);
+    .btn-wa {
+      width: 100%;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--cyan-soft);
+      cursor: pointer;
+      background: rgba(34, 211, 238, 0.1);
+      transition: all 0.2s ease;
+    }
+    .btn-wa:hover {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: var(--cyan);
       transform: translateY(-1px);
+    }
+
+    .btn-screen {
+      width: 100%;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--text-main);
+      cursor: pointer;
+      background: rgba(139, 92, 246, 0.14);
+      transition: all 0.2s ease;
+    }
+    .btn-screen:hover {
+      background: rgba(139, 92, 246, 0.24);
+      border-color: var(--violet-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-solver {
+      width: 100%;
+      border: 1px solid var(--cyan);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: bold;
+      color: #05070e;
+      cursor: pointer;
+      background: linear-gradient(90deg, #22d3ee, #67e8f9);
+      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.2);
+      transition: all 0.2s ease;
+    }
+    .btn-solver:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .btn-solver:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .terminal {
+      margin-top: 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-accent);
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 13px;
+      line-height: 1.85;
+      display: none;
+      color: var(--text-main);
+    }
+    .terminal b {
+      color: var(--cyan-soft);
+    }
+    .terminal.error {
+      border-color: rgba(251, 113, 133, 0.7);
+      background: rgba(127, 29, 29, 0.16);
+      color: #fecdd3;
+    }
+
+    .summary-actions {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .screen-badge {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--text-main);
+      font-size: 12.5px;
+    }
+
+    .cash-notice {
+      padding: 13px;
+      border: 1px solid var(--border-accent);
+      background: rgba(139, 92, 246, 0.1);
+      border-radius: 9px;
+      color: var(--text-main);
+    }
+    .cash-row {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .copy-link-btn {
+      background: rgba(34, 211, 238, 0.15);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan-soft);
+      padding: 5px 13px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .copy-link-btn:hover, .send-after-copy-btn:hover {
+      background: var(--cyan);
+      color: #05070e;
+    }
+    .send-after-copy-btn {
+      margin-top: 11px;
+      background: var(--violet);
+      border: 1px solid var(--violet-bright);
+      color: #ffffff;
+      padding: 8px 15px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .send-after-copy-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .copy-feedback {
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--violet-bright);
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
   <canvas id="matrixBg"></canvas>
+
+  <div class="gate-overlay" id="langOverlay">
+    <div class="gate-modal">
+      <h2>اختر اللغة // Choose Language</h2>
+      <p>حدد لغة عرض الواجهة للمتابعة<br>Select interface language to continue</p>
+      <div class="gate-btns">
+        <button type="button" class="gate-btn" onclick="chooseInitialLang('ar')">العربية</button>
+        <button type="button" class="gate-btn" onclick="chooseInitialLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gate-overlay hidden" id="channelOverlay">
+    <div class="gate-modal">
+      <h2 id="gateTitle">مطلوب الانضمام لجروب الواتساب</h2>
+      <p id="gateDesc">لا يمكنك فتح الواجهة إلا بعد الانضمام لجروب 3MK_Shedid على واتساب أولاً.</p>
+      <div class="gate-stack">
+        <a id="joinChannelLink" href="https://chat.whatsapp.com/Dx6QJfeFaJYH2DixWXYrhm?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="gate-btn-primary" onclick="markChannelClicked()">
+          [ الانضمام إلى جروب الواتساب ]
+        </a>
+        <button type="button" id="confirmJoinBtn" class="gate-btn-confirm" onclick="unlockTerminal()">
+          [ لقد انضممت // فتح التيرمنال ]
+        </button>
+      </div>
+      <div class="gate-status" id="gateStatus">لو منضم بالفعل اضغط على "لقد انضممت" للدخول فوراً.</div>
+    </div>
+  </div>
 
   <div class="wrap">
     <div class="topbar">
@@ -328,41 +679,81 @@
         <span id="brandTitle">3MK_Shedid</span>
       </div>
       <div class="top-actions">
-        <button type="button" class="switch-lang" id="toggleLangBtn" onclick="toggleLang()">EN</button>
-        <span class="pill-warn" id="statusPill">MAINTENANCE // LOCKED</span>
+        <button type="button" class="switch-lang" id="toggleLangBtn" onclick="toggleSiteLang()">EN</button>
+        <span class="pill">ROOT // ONLINE</span>
       </div>
     </div>
 
-    <div class="maintenance-card">
-      <div class="icon-badge">[!]</div>
-      <h1 id="mainHeading">الموقع مغلق حالياً <span>للإصلاحات</span></h1>
-      <p id="mainDesc">نقوم حالياً بإجراء تحديثات وإصلاحات على نظام الجلسات والتسعير لضمان أفضل تجربة وأعلى كفاءة. سنعود للعمل قريباً.</p>
+    <div class="hero">
+      <div class="pill" id="welcomePill">[ مرحباً بك في 3MK_Shedid ]</div>
+      <h1 id="heroHeading">واجهة الجلسات. <span>تحكم سريع.</span> وتواصل مباشر.</h1>
+      <p id="heroDesc">&gt; اختر المسار، اكتب معرف الجلسة ورمزها التجريبي، وجهّز رسالة واتساب بضغطة واحدة.</p>
+    </div>
 
-      <div class="status-panel" id="statusPanel">
-        &gt; <span class="warn-text" id="lineState">حالة النظام: متوقف مؤقتاً للإصلاحات والصيانة</span><br>
-        &gt; <span id="lineSessions">إرسال الجلسات وطلبات الحل: معطّل مؤقتاً</span><br>
-        &gt; <span id="lineUpdates">التحديثات: جاري العمل عليها بواسطة 3MK_Shedid</span>
+    <div class="card">
+      <div class="card-head">
+        <h2 id="cardHeading">&gt;_ إعداد الجلسة والتواصل</h2>
+        <span class="step-badge">STEP 01</span>
       </div>
 
-      <div class="locked-preview" aria-hidden="true">
-        <div class="locked-title" id="lockedTitle">&gt; المسارات والخدمات متوقفة مؤقتاً</div>
-        <div class="locked-grid">
-          <div class="locked-chip">حكومي · أولى</div>
-          <div class="locked-chip">لغات · أولى</div>
-          <div class="locked-chip">فني · أولى</div>
-          <div class="locked-chip">تانيه · حكومي</div>
-          <div class="locked-chip">اختبارات TOFAS</div>
+      <div class="section-block">
+        <span class="section-label" id="trackSectionLabel">&gt; 01 // تحديد المسار والتسعير</span>
+        <div class="chips" id="tracks">
+          <div class="chip active" data-key="gov1">حكومي · أولى</div>
+          <div class="chip" data-key="lang1">لغات · أولى</div>
+          <div class="chip" data-key="tech1">فني · أولى</div>
+          <div class="chip" data-key="gov2">تانيه · حكومي</div>
+          <div class="chip" data-key="tofas">اختبارات TOFAS</div>
+        </div>
+
+        <div class="price-strip" id="priceStrip">
+          <span id="priceLabel">&gt; السعر المقدر للجلسة الحالية:</span>
+          <b id="priceValue">30 جنيه</b>
+        </div>
+
+        <div class="sub-box" id="sec2Box">
+          <div class="sub-title" id="subTitle">&gt; اختار لغة البرمجة لثانية ثانوي: بايثون ولا جافاسكربت؟</div>
+          <div class="chips compact" id="langChoices">
+            <div class="lang-chip active" data-p="python">بايثون</div>
+            <div class="lang-chip" data-p="js">جافاسكربت</div>
+          </div>
+        </div>
+
+        <div class="sub-box" id="tofasBox">
+          <div class="sub-title" id="tofasTitle">&gt; اختار نوع اختبار TOFAS:</div>
+          <div class="chips compact" id="tofasChoices">
+            <div class="tofas-chip active" data-t="gov">حكومي</div>
+            <div class="tofas-chip" data-t="lang">لغات</div>
+            <div class="tofas-chip" data-t="tech">فني</div>
+          </div>
         </div>
       </div>
 
-      <div class="cta-row">
-        <a id="waGroupBtn" href="https://chat.whatsapp.com/Dx6QJfeFaJYH2DixWXYrhm?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-group">
-          [ متابعة التحديثات على جروب واتساب ]
-        </a>
-        <button type="button" class="btn-refresh" id="refreshBtn" onclick="location.reload()">
-          [ إعادة تحديث الصفحة ]
-        </button>
+      <div class="inputs-grid">
+        <div class="field" style="margin-bottom: 0;">
+          <label for="accInput" id="accLabel">&gt; معرف الجلسة أو الكود:</label>
+          <input type="text" id="accInput" placeholder="مثال: 3mk_shedid_01" />
+        </div>
+
+        <div class="field" style="margin-bottom: 0;">
+          <label for="passInput" id="passLabel">&gt; رمز الجلسة / باسورد تجريبي:</label>
+          <input type="password" id="passInput" placeholder="مثال: demo_pass_123" />
+        </div>
       </div>
+
+      <div class="actions">
+        <div class="top-action-row">
+          <button class="btn-main" type="button" id="startBtn">[ تجهيز بيانات الجلسة ]</button>
+          <button class="btn-reset" type="button" id="resetBtn">[ جلسة جديدة ]</button>
+        </div>
+        <div class="wa-row">
+          <button class="btn-wa" type="button" id="waBtn">[ إرسال التفاصيل على واتساب ]</button>
+          <button class="btn-screen" type="button" id="screenBtn">[ إرسال سكرين التحويل ]</button>
+        </div>
+        <button class="btn-solver" type="button" id="solverBtn" disabled>[ طلب الحل بعد إرسال السكرين ]</button>
+      </div>
+
+      <div class="terminal" id="terminalBox"></div>
     </div>
   </div>
 
@@ -373,7 +764,8 @@
     const ORANGE_CASH_NUMBER = "01224183343";
     const SOLVER_URL = atob("aHR0cHM6Ly9xdXJlb3NvbHZlci5uZXQv");
 
-    document.getElementById("waGroupBtn").href = WHATSAPP_CHANNEL_URL;
+    const joinLinkEl = document.getElementById("joinChannelLink");
+    joinLinkEl.href = WHATSAPP_CHANNEL_URL;
 
     const canvas = document.getElementById("matrixBg");
     const ctx = canvas.getContext("2d");
@@ -409,59 +801,549 @@
     window.addEventListener("resize", initMatrix);
     setInterval(drawMatrix, 50);
 
-    let lang = "ar";
-    const copy = {
+    let siteLang = "ar";
+    let channelClicked = false;
+    let selectedTrackKey = "gov1";
+    let selectedProgKey = "python";
+    let selectedTofasKey = "gov";
+    let lastCode = "3MK-102938";
+    let cashNumberCopied = false;
+    let screenshotSent = false;
+
+    const i18n = {
       ar: {
         dir: "rtl",
-        title: "3MK_Shedid // تحت الإصلاحات",
+        title: "3MK_Shedid // ROOT TERMINAL",
+        brand: "3MK_Shedid",
         toggleBtn: "EN",
-        statusPill: "MAINTENANCE // LOCKED",
-        heading: "الموقع مغلق حالياً <span>للإصلاحات</span>",
-        desc: "نقوم حالياً بإجراء تحديثات وإصلاحات على نظام الجلسات والتسعير لضمان أفضل تجربة وأعلى كفاءة. سنعود للعمل قريباً.",
-        lineState: "حالة النظام: متوقف مؤقتاً للإصلاحات والصيانة",
-        lineSessions: "إرسال الجلسات وطلبات الحل: معطّل مؤقتاً",
-        lineUpdates: "التحديثات: جاري العمل عليها بواسطة 3MK_Shedid",
-        lockedTitle: "> المسارات والخدمات متوقفة مؤقتاً",
-        groupBtn: "[ متابعة التحديثات على جروب واتساب ]",
-        refreshBtn: "[ إعادة تحديث الصفحة ]"
+        gateTitle: "مطلوب الانضمام لجروب الواتساب",
+        gateDesc: "لا يمكنك فتح الواجهة إلا بعد الانضمام لجروب 3MK_Shedid على واتساب أولاً.",
+        joinBtn: "[ الانضمام إلى جروب الواتساب ]",
+        confirmBtn: "[ لقد انضممت // فتح التيرمنال ]",
+        statusLocked: "لو منضم بالفعل اضغط على \"لقد انضممت\" للدخول فوراً.",
+        statusReady: "تم فتح رابط الجروب. اضغط على زر التأكيد لدخول التيرمنال.",
+        welcome: "[ مرحباً بك في 3MK_Shedid ]",
+        heroHtml: "واجهة الجلسات. <span>تحكم سريع.</span> وتواصل مباشر.",
+        heroDesc: "> اختر المسار، اكتب معرف الجلسة ورمزها التجريبي، وجهّز رسالة واتساب بضغطة واحدة.",
+        cardHead: ">_ إعداد الجلسة والتواصل",
+        trackSectionLabel: "> 01 // تحديد المسار والتسعير",
+        tracks: {
+          gov1: "حكومي · أولى",
+          lang1: "لغات · أولى",
+          tech1: "فني · أولى",
+          gov2: "تانيه · حكومي",
+          tofas: "اختبارات TOFAS"
+        },
+        priceLabel: "> السعر المقدر للجلسة الحالية:",
+        prices: {
+          gov1: "30 جنيه",
+          lang1: "35 جنيه",
+          tech1: "30 جنيه",
+          gov2: "40 جنيه",
+          tofas: {
+            gov: "25 جنيه",
+            lang: "30 جنيه",
+            tech: "25 جنيه"
+          }
+        },
+        subTitle: "> اختار لغة البرمجة لثانية ثانوي: بايثون ولا جافاسكربت؟",
+        progs: { python: "بايثون", js: "جافاسكربت" },
+        tofasTitle: "> اختار نوع اختبار TOFAS:",
+        tofasTypes: { gov: "حكومي", lang: "لغات", tech: "فني" },
+        accLabel: "> معرف الجلسة أو الكود:",
+        accPh: "مثال: 3mk_shedid_01",
+        passLabel: "> رمز الجلسة / باسورد تجريبي:",
+        passPh: "مثال: demo_pass_123",
+        startBtn: "[ تجهيز بيانات الجلسة ]",
+        resetBtn: "[ جلسة جديدة ]",
+        waBtn: "[ إرسال التفاصيل على واتساب ]",
+        screenBtn: "[ إرسال سكرين التحويل ]",
+        solverBtn: "[ طلب الحل بعد إرسال السكرين ]",
+        missingCredsErr: "لا يمكنك الإرسال على واتساب قبل كتابة معرف الجلسة/الكود والرمز/الباسورد معاً!",
+        noPass: "لم يُدخل رمز",
+        outTrack: "المسار",
+        outProg: "لغة البرمجة",
+        outTofas: "نوع اختبار TOFAS",
+        outPrice: "السعر المقرر",
+        outUser: "الحساب/الكود",
+        outPass: "رمز الجلسة",
+        outCode: "كود الجلسة",
+        outPhone: "رقم التواصل المهيأ",
+        waGreet: "مرحباً 3MK_Shedid،",
+        screenGreet: "مرحباً 3MK_Shedid، هذه سكرين التحويل الخاصة بي:",
+        screenDoneMsg: "تم فتح واتساب لإرسال السكرين. زرار «طلب الحل بعد إرسال السكرين» أصبح مفعّلاً الآن.",
+        copySummaryBtn: "[ نسخ الملخص ]",
+        summaryCopiedMsg: "تم نسخ ملخص الجلسة بالكامل.",
+        resetDoneMsg: "تم بدء جلسة جديدة وتوليد كود جلسة جديد.",
+        arabicErr: "حدث خطأ يرجى اعاده المحاوله",
+        payCashMsg: "يرجى دفع الكاش",
+        mustCopyFirst: "لا يمكن إرسال أي شيء على واتساب قبل نسخ الرقم أولاً!",
+        solverSentMsg: "تم إرسال طلب الحل للبيانات التالية:",
+        copyText: "نسخ",
+        copiedText: "تم النسخ",
+        sendNowText: "[ إرسال على واتساب الآن ]"
       },
       en: {
         dir: "ltr",
-        title: "3MK_Shedid // Under Maintenance",
+        title: "3MK_Shedid // ROOT TERMINAL",
+        brand: "3MK_Shedid",
         toggleBtn: "عربي",
-        statusPill: "MAINTENANCE // LOCKED",
-        heading: "Site Temporarily Closed <span>For Repairs</span>",
-        desc: "We are currently applying updates and fixes to the session and pricing system. Service will resume shortly.",
-        lineState: "System Status: Temporarily paused for maintenance & fixes",
-        lineSessions: "Session Submissions & Solution Requests: Temporarily disabled",
-        lineUpdates: "Updates: In progress by 3MK_Shedid",
-        lockedTitle: "> Tracks & services are temporarily paused",
-        groupBtn: "[ Follow Updates on WhatsApp Group ]",
-        refreshBtn: "[ Refresh Page ]"
+        gateTitle: "WhatsApp Group Required",
+        gateDesc: "You cannot open the interface until you join 3MK_Shedid WhatsApp group first.",
+        joinBtn: "[ Join WhatsApp Group ]",
+        confirmBtn: "[ I Joined // Open Terminal ]",
+        statusLocked: "Already joined? Tap \"I Joined\" to enter immediately.",
+        statusReady: "Group link opened. Tap confirm to enter the terminal.",
+        welcome: "[ Welcome to 3MK_Shedid ]",
+        heroHtml: "Session Interface. <span>Fast Control.</span> Direct Contact.",
+        heroDesc: "> Select your track, enter your session ID and demo pass, and prepare a WhatsApp message in one click.",
+        cardHead: ">_ Session Setup & Contact",
+        trackSectionLabel: "> 01 // Track Selection & Pricing",
+        tracks: {
+          gov1: "Public · 1st Year",
+          lang1: "Languages · 1st Year",
+          tech1: "Technical · 1st Year",
+          gov2: "Public · 2nd Year",
+          tofas: "TOFAS Exams"
+        },
+        priceLabel: "> Estimated Price for Selected Session:",
+        prices: {
+          gov1: "30 EGP",
+          lang1: "35 EGP",
+          tech1: "30 EGP",
+          gov2: "40 EGP",
+          tofas: {
+            gov: "25 EGP",
+            lang: "30 EGP",
+            tech: "25 EGP"
+          }
+        },
+        subTitle: "> Choose 2nd Year programming language: Python or JavaScript?",
+        progs: { python: "Python", js: "JavaScript" },
+        tofasTitle: "> Choose TOFAS exam type:",
+        tofasTypes: { gov: "Public", lang: "Languages", tech: "Technical" },
+        accLabel: "> Session ID or Code:",
+        accPh: "Example: 3mk_shedid_01",
+        passLabel: "> Session Code / Demo Password:",
+        passPh: "Example: demo_pass_123",
+        startBtn: "[ Prepare Session Data ]",
+        resetBtn: "[ New Session ]",
+        waBtn: "[ Send Details on WhatsApp ]",
+        screenBtn: "[ Send Transfer Screenshot ]",
+        solverBtn: "[ Request Solution After Screenshot ]",
+        missingCredsErr: "You cannot send anything on WhatsApp until both the ID/code and password fields are filled!",
+        noPass: "Not entered",
+        outTrack: "Track",
+        outProg: "Language",
+        outTofas: "TOFAS Exam Type",
+        outPrice: "Session Price",
+        outUser: "Account/Code",
+        outPass: "Session Pass",
+        outCode: "Session Code",
+        outPhone: "Configured Contact",
+        waGreet: "Hello 3MK_Shedid,",
+        screenGreet: "Hello 3MK_Shedid, here is my transfer screenshot:",
+        screenDoneMsg: "WhatsApp opened for your screenshot. \"Request Solution After Screenshot\" is now enabled.",
+        copySummaryBtn: "[ Copy Summary ]",
+        summaryCopiedMsg: "Full session summary copied.",
+        resetDoneMsg: "Started a fresh session with a new session code.",
+        arabicErr: "حدث خطأ يرجى اعاده المحاوله",
+        payCashMsg: "يرجى دفع الكاش",
+        mustCopyFirst: "Cannot send anything on WhatsApp until you copy the number first!",
+        solverSentMsg: "Solution request submitted for:",
+        copyText: "نسخ",
+        copiedText: "تم النسخ",
+        sendNowText: "[ Send on WhatsApp Now ]"
       }
     };
 
-    function applyLang() {
-      const t = copy[lang];
-      document.documentElement.lang = lang;
-      document.documentElement.dir = t.dir;
-      document.title = t.title;
-      document.getElementById("toggleLangBtn").textContent = t.toggleBtn;
-      document.getElementById("statusPill").textContent = t.statusPill;
-      document.getElementById("mainHeading").innerHTML = t.heading;
-      document.getElementById("mainDesc").textContent = t.desc;
-      document.getElementById("lineState").textContent = t.lineState;
-      document.getElementById("lineSessions").textContent = t.lineSessions;
-      document.getElementById("lineUpdates").textContent = t.lineUpdates;
-      document.getElementById("lockedTitle").textContent = t.lockedTitle;
-      document.getElementById("waGroupBtn").textContent = t.groupBtn;
-      document.getElementById("refreshBtn").textContent = t.refreshBtn;
+    const sec2Box = document.getElementById("sec2Box");
+    const tofasBox = document.getElementById("tofasBox");
+    const terminalBox = document.getElementById("terminalBox");
+    const accInput = document.getElementById("accInput");
+    const passInput = document.getElementById("passInput");
+    const solverBtn = document.getElementById("solverBtn");
+    const priceValueEl = document.getElementById("priceValue");
+    const arabicRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
+
+    function getCurrentPriceText() {
+      const t = i18n[siteLang];
+      if (selectedTrackKey === "tofas") {
+        return t.prices.tofas[selectedTofasKey] || t.prices.tofas.gov;
+      }
+      return t.prices[selectedTrackKey] || t.prices.gov1;
     }
 
-    function toggleLang() {
-      lang = lang === "ar" ? "en" : "ar";
-      applyLang();
+    function updatePriceDisplay() {
+      priceValueEl.textContent = getCurrentPriceText();
     }
+
+    function showErrorMessage(msg) {
+      terminalBox.classList.add("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `&gt; ${msg}`;
+    }
+
+    function showArabicError() {
+      showErrorMessage(i18n[siteLang].arabicErr);
+    }
+
+    function hasRequiredCredentials() {
+      const hasAcc = accInput.value.trim().length > 0;
+      const hasPass = passInput.value.trim().length > 0;
+      if (!hasAcc || !hasPass) {
+        showErrorMessage(i18n[siteLang].missingCredsErr);
+        return false;
+      }
+      return true;
+    }
+
+    function sanitizeNoArabic(inputEl) {
+      if (arabicRegex.test(inputEl.value)) {
+        inputEl.value = inputEl.value.replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+/g, "");
+        showArabicError();
+        return true;
+      }
+      return false;
+    }
+
+    accInput.addEventListener("input", () => sanitizeNoArabic(accInput));
+    passInput.addEventListener("input", () => sanitizeNoArabic(passInput));
+
+    function copyViaTextarea(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(temp);
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => copyViaTextarea(text));
+      }
+      return Promise.resolve(copyViaTextarea(text));
+    }
+
+    function buildPlainSummary() {
+      const t = i18n[siteLang];
+      const user = accInput.value.trim() || "guest_session";
+      const pass = passInput.value.trim() || t.noPass;
+      const trackLabel = t.tracks[selectedTrackKey];
+      const progLabel = t.progs[selectedProgKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const priceText = getCurrentPriceText();
+      const lines = [
+        `${t.outTrack}: ${trackLabel}`
+      ];
+      if (selectedTrackKey === "gov2") lines.push(`${t.outProg}: ${progLabel}`);
+      if (selectedTrackKey === "tofas") lines.push(`${t.outTofas}: ${tofasLabel}`);
+      lines.push(`${t.outPrice}: ${priceText}`);
+      lines.push(`${t.outUser}: ${user}`);
+      lines.push(`${t.outPass}: ${pass}`);
+      lines.push(`${t.outCode}: ${lastCode}`);
+      return lines.join("\n");
+    }
+
+    function buildDetailsMessage() {
+      const t = i18n[siteLang];
+      const user = accInput.value.trim();
+      const pass = passInput.value.trim();
+      const trackLabel = t.tracks[selectedTrackKey];
+      const progLabel = t.progs[selectedProgKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const priceText = getCurrentPriceText();
+      const progPart = selectedTrackKey === "gov2" ? `\n${t.outProg}: ${progLabel}` : "";
+      const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
+      return encodeURIComponent(
+        `${t.waGreet}\n${t.outTrack}: ${trackLabel}${progPart}${tofasPart}\n${t.outPrice}: ${priceText}\n${t.outUser}: ${user}\n${t.outPass}: ${pass}\n${t.outCode}: ${lastCode}`
+      );
+    }
+
+    function openDetailsWhatsapp() {
+      if (!hasRequiredCredentials()) return;
+      if (!cashNumberCopied) {
+        const fb = document.getElementById("copyFeedback");
+        if (fb) fb.textContent = `> ${i18n[siteLang].mustCopyFirst}`;
+        return;
+      }
+      const text = buildDetailsMessage();
+      window.open(`https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    }
+
+    function renderCashPromptBox() {
+      const t = i18n[siteLang];
+      const priceText = getCurrentPriceText();
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `
+        <div class="cash-notice">
+          <div>&gt; <b>${t.payCashMsg} (${priceText})</b></div>
+          <div class="cash-row">
+            <b dir="ltr" id="cashNumberText">${ORANGE_CASH_NUMBER}</b>
+            <button type="button" class="copy-link-btn" id="copyCashBtn">${cashNumberCopied ? t.copiedText : t.copyText}</button>
+          </div>
+          <div class="copy-feedback" id="copyFeedback">${cashNumberCopied ? `> ${ORANGE_CASH_NUMBER}` : `> ${t.mustCopyFirst}`}</div>
+          <button type="button" class="send-after-copy-btn" id="sendAfterCopyBtn" ${cashNumberCopied ? "" : "disabled"}>${t.sendNowText}</button>
+        </div>
+      `;
+
+      const copyBtn = document.getElementById("copyCashBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+      const sendAfterCopyBtn = document.getElementById("sendAfterCopyBtn");
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          copyTextFallback(ORANGE_CASH_NUMBER).then(() => {
+            cashNumberCopied = true;
+            copyBtn.textContent = i18n[siteLang].copiedText;
+            if (copyFeedback) {
+              copyFeedback.textContent = `> ${ORANGE_CASH_NUMBER}`;
+            }
+            if (sendAfterCopyBtn) {
+              sendAfterCopyBtn.disabled = false;
+            }
+          });
+        });
+      }
+
+      if (sendAfterCopyBtn) {
+        sendAfterCopyBtn.addEventListener("click", openDetailsWhatsapp);
+      }
+    }
+
+    function applyTranslations() {
+      const t = i18n[siteLang];
+      document.documentElement.lang = siteLang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+      document.getElementById("brandTitle").textContent = t.brand;
+      document.getElementById("toggleLangBtn").textContent = t.toggleBtn;
+      document.getElementById("gateTitle").textContent = t.gateTitle;
+      document.getElementById("gateDesc").textContent = t.gateDesc;
+      document.getElementById("joinChannelLink").textContent = t.joinBtn;
+      document.getElementById("confirmJoinBtn").textContent = t.confirmBtn;
+      document.getElementById("gateStatus").textContent = channelClicked ? t.statusReady : t.statusLocked;
+      document.getElementById("welcomePill").textContent = t.welcome;
+      document.getElementById("heroHeading").innerHTML = t.heroHtml;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("cardHeading").textContent = t.cardHead;
+      document.getElementById("trackSectionLabel").textContent = t.trackSectionLabel;
+      document.getElementById("priceLabel").textContent = t.priceLabel;
+      document.getElementById("subTitle").textContent = t.subTitle;
+      document.getElementById("tofasTitle").textContent = t.tofasTitle;
+      document.getElementById("accLabel").textContent = t.accLabel;
+      accInput.placeholder = t.accPh;
+      document.getElementById("passLabel").textContent = t.passLabel;
+      passInput.placeholder = t.passPh;
+      document.getElementById("startBtn").textContent = t.startBtn;
+      document.getElementById("resetBtn").textContent = t.resetBtn;
+      document.getElementById("waBtn").textContent = t.waBtn;
+      document.getElementById("screenBtn").textContent = t.screenBtn;
+      solverBtn.textContent = t.solverBtn;
+
+      document.querySelectorAll(".chip").forEach((chip) => {
+        chip.textContent = t.tracks[chip.dataset.key];
+      });
+      document.querySelectorAll(".lang-chip").forEach((lchip) => {
+        lchip.textContent = t.progs[lchip.dataset.p];
+      });
+      document.querySelectorAll(".tofas-chip").forEach((tchip) => {
+        tchip.textContent = t.tofasTypes[tchip.dataset.t];
+      });
+
+      updatePriceDisplay();
+    }
+
+    function chooseInitialLang(lang) {
+      siteLang = lang;
+      applyTranslations();
+      document.getElementById("langOverlay").classList.add("hidden");
+      document.getElementById("channelOverlay").classList.remove("hidden");
+    }
+
+    function markChannelClicked() {
+      channelClicked = true;
+      document.getElementById("gateStatus").textContent = i18n[siteLang].statusReady;
+    }
+
+    function unlockTerminal() {
+      document.getElementById("channelOverlay").classList.add("hidden");
+    }
+
+    function toggleSiteLang() {
+      siteLang = siteLang === "ar" ? "en" : "ar";
+      applyTranslations();
+    }
+
+    function updateSubBoxesVisibility() {
+      if (selectedTrackKey === "gov2") {
+        sec2Box.classList.add("show");
+      } else {
+        sec2Box.classList.remove("show");
+      }
+
+      if (selectedTrackKey === "tofas") {
+        tofasBox.classList.add("show");
+      } else {
+        tofasBox.classList.remove("show");
+      }
+      updatePriceDisplay();
+    }
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedTrackKey = chip.dataset.key;
+
+        if (selectedTrackKey === "lang1") {
+          siteLang = "en";
+        } else {
+          siteLang = "ar";
+        }
+        applyTranslations();
+        updateSubBoxesVisibility();
+      });
+    });
+
+    document.querySelectorAll(".lang-chip").forEach((lchip) => {
+      lchip.addEventListener("click", () => {
+        document.querySelectorAll(".lang-chip").forEach((c) => c.classList.remove("active"));
+        lchip.classList.add("active");
+        selectedProgKey = lchip.dataset.p;
+      });
+    });
+
+    document.querySelectorAll(".tofas-chip").forEach((tchip) => {
+      tchip.addEventListener("click", () => {
+        document.querySelectorAll(".tofas-chip").forEach((c) => c.classList.remove("active"));
+        tchip.classList.add("active");
+        selectedTofasKey = tchip.dataset.t;
+        updatePriceDisplay();
+      });
+    });
+
+    function bindSummaryCopyButton() {
+      const copyBtn = document.getElementById("copySummaryBtn");
+      const statusEl = document.getElementById("summaryCopyStatus");
+      if (!copyBtn) return;
+      copyBtn.addEventListener("click", () => {
+        copyTextFallback(buildPlainSummary()).then(() => {
+          copyBtn.textContent = i18n[siteLang].copiedText;
+          if (statusEl) statusEl.textContent = `> ${i18n[siteLang].summaryCopiedMsg}`;
+        });
+      });
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
+
+      const t = i18n[siteLang];
+      const rawUser = accInput.value.trim();
+      const user = rawUser || "guest_session";
+      const pass = passInput.value.trim() || t.noPass;
+      const trackLabel = t.tracks[selectedTrackKey];
+      const progLabel = t.progs[selectedProgKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const priceText = getCurrentPriceText();
+      const progLine = selectedTrackKey === "gov2"
+        ? `&gt; ${t.outProg}: <b>${progLabel}</b><br>`
+        : "";
+      const tofasLine = selectedTrackKey === "tofas"
+        ? `&gt; ${t.outTofas}: <b>${tofasLabel}</b><br>`
+        : "";
+      lastCode = "3MK-" + Math.floor(100000 + Math.random() * 900000);
+
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `
+        &gt; ${t.outTrack}: <b>${trackLabel}</b><br>
+        ${progLine}
+        ${tofasLine}
+        &gt; ${t.outPrice}: <b>${priceText}</b><br>
+        &gt; ${t.outUser}: <b>${user}</b><br>
+        &gt; ${t.outPass}: <b>${pass}</b><br>
+        &gt; ${t.outCode}: <b>${lastCode}</b><br>
+        &gt; ${t.outPhone}: <b dir="ltr">+${DEMO_WHATSAPP_NUMBER}</b>
+        <div class="summary-actions">
+          <button type="button" class="copy-link-btn" id="copySummaryBtn">${t.copySummaryBtn}</button>
+          <span id="summaryCopyStatus" style="font-size:12px;color:#c4b5fd;"></span>
+        </div>
+      `;
+      bindSummaryCopyButton();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const t = i18n[siteLang];
+      accInput.value = "";
+      passInput.value = "";
+      cashNumberCopied = false;
+      screenshotSent = false;
+      solverBtn.disabled = true;
+      lastCode = "3MK-" + Math.floor(100000 + Math.random() * 900000);
+
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `&gt; <b>${t.resetDoneMsg}</b><br>&gt; ${t.outCode}: <b>${lastCode}</b>`;
+    });
+
+    document.getElementById("waBtn").addEventListener("click", () => {
+      if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
+      if (!hasRequiredCredentials()) return;
+      renderCashPromptBox();
+    });
+
+    document.getElementById("screenBtn").addEventListener("click", () => {
+      if (sanitizeNoArabic(accInput) || sanitizeNoArabic(passInput)) return;
+      if (!hasRequiredCredentials()) return;
+      const t = i18n[siteLang];
+      const user = accInput.value.trim();
+      const trackLabel = t.tracks[selectedTrackKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const priceText = getCurrentPriceText();
+      const tofasPart = selectedTrackKey === "tofas" ? `\n${t.outTofas}: ${tofasLabel}` : "";
+      const msg = encodeURIComponent(`${t.screenGreet}\n${t.outTrack}: ${trackLabel}${tofasPart}\n${t.outPrice}: ${priceText}\n${t.outUser}: ${user}\n${t.outCode}: ${lastCode}`);
+
+      screenshotSent = true;
+      solverBtn.disabled = false;
+
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `
+        <div class="screen-badge">&gt; <b>${t.screenDoneMsg}</b></div>
+      `;
+
+      window.open(`https://wa.me/${SCREENSHOT_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    });
+
+    solverBtn.addEventListener("click", () => {
+      if (!screenshotSent) return;
+      if (!hasRequiredCredentials()) return;
+      const t = i18n[siteLang];
+      const user = accInput.value.trim();
+      const trackLabel = t.tracks[selectedTrackKey];
+      const tofasLabel = t.tofasTypes[selectedTofasKey];
+      const extraInfo = selectedTrackKey === "tofas" ? ` (${tofasLabel})` : "";
+
+      terminalBox.classList.remove("error");
+      terminalBox.style.display = "block";
+      terminalBox.innerHTML = `
+        &gt; <b>${t.solverSentMsg}</b><br>
+        &gt; ${t.outTrack}: <b>${trackLabel}${extraInfo}</b><br>
+        &gt; ${t.outUser}: <b>${user}</b><br>
+        &gt; ${t.outCode}: <b>${lastCode}</b>
+      `;
+      window.open(SOLVER_URL, "_blank", "noopener,noreferrer");
+    });
+
+    updatePriceDisplay();
   </script>
 </body>
 </html>
